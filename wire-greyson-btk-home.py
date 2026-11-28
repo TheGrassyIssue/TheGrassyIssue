@@ -19,7 +19,7 @@ CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "greyson"
 
 SLIDES = [
-    ("card-hero", "A man in Greyson's wolf-and-pine jacquard shawl cardigan",
+    ("card-hero", "A man in a Greyson Gothic G cap and Detroit hoodie writing in a notebook on a frozen shore",
      "Brand to Know", "Greyson Clothiers",
      "A Ralph Lauren designer, a wolf and the joggers that went to the golf course. 27 picks."),
     ("p5-1", "A man in Greyson's gray Koko cashmere-blend hoodie",

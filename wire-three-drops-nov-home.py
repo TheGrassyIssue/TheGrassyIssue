@@ -19,7 +19,7 @@ CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "three-drops-nov"
 
 SLIDES = [
-    ("card-hero", "A model in Metalwood Studio's bone Striper Bomber Jacket",
+    ("card-hero", "A golfer in Golden Hour's All Weather Jacket carrying his bag on the course",
      "The Edit", "Three Fresh Drops",
      "Metalwood's second fall drop, Sugarloaf x The Skins Game and Golden Hour's rain set. 25 picks."),
     ("band-metalwood-2", "A model in Metalwood's plaid microfleece mock neck",
