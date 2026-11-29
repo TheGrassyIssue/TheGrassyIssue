@@ -30,6 +30,13 @@ time and it will fail loudly rather than quietly shipping history.
 After this: gen-post-thumbs.py --apply, then generate-search-index.py and
 build-ig.py --apply. No brands chain — this post adds no brands.
 """
+import sys as _sys
+# 28 Nov 2026: SUPERSEDED. Its event data is stale and listed an NCAA regional at UT Golf Club that the NCAA never
+# awarded to Austin. The homepage module is now built by update-home-events-nov26.py and kept current on every deploy
+# by refresh-home-events.py. Do not re-run this.
+if "--force-stale" not in _sys.argv:
+    raise SystemExit("wire-austin-events.py is superseded by update-home-events-nov26.py (28 Nov 2026)")
+
 import re, json, sys, datetime
 
 SLUG = "austin-golf-events-calendar"

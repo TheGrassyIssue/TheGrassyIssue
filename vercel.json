@@ -101,6 +101,11 @@
       "source": "/drops/muni-kids-10-years",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/drops/walker-golf-the-par-tec-drop",
+      "destination": "/drops/brand-revisited-walker-golf-things",
+      "permanent": true
     }
   ]
 }

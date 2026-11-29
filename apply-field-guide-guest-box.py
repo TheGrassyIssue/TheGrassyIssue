@@ -12,8 +12,8 @@ M0, M1 = "<!--TGI-GUEST-BOX-->", "<!--/TGI-GUEST-BOX-->"
 C0, C1 = "<!--TGI-GUEST-BOX-CSS-->", "<!--/TGI-GUEST-BOX-CSS-->"
 GUIDE = {
     "url": "/drops/guest-field-guide-san-francisco-sloat",
-    "img": "/images/guest-sf-sloat/hero.jpg",
-    "alt": "A surfer at the end of a coastal path in San Francisco",
+    "img": "/images/special/sloat-sf-golf2.jpg",
+    "alt": "A golfer in SLOAT lining up a putt on a foggy coastal course at Half Moon Bay",
     "kicker": "New &middot; Guest Field Guide No. 01",
     "title": "San Francisco, according to SLOAT.",
     "dek": "The founders of SLOAT on the courses they play, where they eat after, and an interview. A new city with a new brand each time.",

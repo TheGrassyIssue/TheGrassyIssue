@@ -110,7 +110,7 @@ P = {
    'Sugarloaf puts an oversized Golf Technologies graphic on the back of a blue spruce pocket tee, part spec sheet and part travel poster. Blue spruce is a muted green that suits the season. Ours in <a href="/drops/sugarloaf-autumn-layers-2026">Sugarloaf&rsquo;s Autumn Layers</a>.'),
  "F36": ("Walker Golf Things", "Cursive T-Shirt, Forest", "A$60 (~$40)",
    "https://www.walkergolfthings.com/products/cursive-t-shirt",
-   'From Walker&rsquo;s fourth-quarter drop, which landed this week: an everyday 200gsm cotton tee in forest green with a small chest print and a 28cm gold Walker Golf Things script across the back. More in <a href="/drops/walker-golf-the-par-tec-drop">our Walker Par-Tec post</a>.'),
+   'From Walker&rsquo;s fourth-quarter drop, which landed this week: an everyday 200gsm cotton tee in forest green with a small chest print and a 28cm gold Walker Golf Things script across the back. More in <a href="/drops/brand-revisited-walker-golf-things">our Walker Par-Tec post</a>.'),
  "F08": ("Freddy Tyler Paul", "&lsquo;Spooky Arbys&rsquo; Tee, Faded Grey", "$36",
    "https://freddytylerpaul.com/products/lexapro-laced-iced-coffee-tee-copy",
    "Freddy Tyler Paul supplies the wild card and the only Halloween shirt here, made with Spooky Foodie: an &ldquo;I Miss The Meats&rdquo; memorial graphic for a Hollywood Arby&rsquo;s, printed on a soft-washed, garment-dyed faded grey tee. Wear it to the October scramble."),

@@ -28,7 +28,8 @@ def end_date(label, today):
 def main(apply_):
     today = datetime.date.today()
     h = HOME.read_text(encoding="utf-8")
-    i = h.find('<section class="events">'); j = h.find("</section>", i)
+    m = re.search(r'<section class="events"[^>]*>', h)  # 28 Nov 2026: tag gained data-nosnippet, the exact-match find silently missed it
+    i = m.start() if m else -1; j = h.find("</section>", i)
     if i < 0:
         sys.exit("no events module")
     block = h[i:j]

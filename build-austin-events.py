@@ -44,7 +44,7 @@ DELIBERATELY NOT ASSERTED:
 
 WINTER IS GENUINELY THIN, and the post says so rather than padding. The City's
 season ends 10/3, Austin Amateur's ends in early October, and neither UT team
-plays a home event before the NCAA regional at UT Golf Club in May 2027. From
+plays a home event this season (the NCAA regional once listed here was not awarded to Austin; corrected 28 Nov 2026). From
 December the calendar is carried by the indoor and social side.
 
 IMAGERY is reused from the existing library — these are venue photographs we
@@ -126,7 +126,7 @@ SECTIONS = [
 
 INTRO = f"""<div class="writeup">
   <div class="writeup-body">
-    <p>Austin&rsquo;s golf calendar is front-loaded and then it falls off a cliff. The City of Austin&rsquo;s tournament season ends on 10/3. Austin Amateur Golf&rsquo;s runs out in early October. Neither University of Texas team plays a single home event this season until an NCAA regional lands at UT Golf Club in May 2027. From December to March the calendar belongs to the indoor and social side, which is better than it sounds.</p>
+    <p>Austin&rsquo;s golf calendar is front-loaded and then it falls off a cliff. The City of Austin&rsquo;s tournament season ends on 10/3. Austin Amateur Golf&rsquo;s runs out in early October. Neither University of Texas team plays a single home event this season. From December to March the calendar belongs to the indoor and social side, which is better than it sounds.</p>
     <p>In between there is a six-week run in October and November that is the best stretch of the year, including the PGA Tour&rsquo;s first visit to Austin since 2023. Which brings us to the thing everyone has wrong.</p>
     <p><strong>The November Tour event is not called the Good Good Championship any more.</strong> Good Good Golf announced on 8/27 that it was stepping away as title sponsor. The official tournament site now presents the event as <strong>the Austin Championship</strong> and states that ticket sales and volunteer registration are temporarily paused, with existing tickets still valid for the dates purchased. No replacement sponsor has been announced. The PGA Tour&rsquo;s own page still sits at the old URL and every resale site is still selling it under the old name, so if you are searching for tickets you will find a lot of confidently wrong listings. This is where things stood on 9/16/26.</p>
     <p>Everything below carries the date its source page states. Where a thing happens annually but has no announced date, it is in the last section without one, because a calendar that guesses is not a calendar.</p>
@@ -136,11 +136,11 @@ INTRO = f"""<div class="writeup">
 
 UT = """<section class="products">
   <h2 class="products-hdr">Already on the 2027 Calendar</h2>
-  <p class="cat-kicker">One date outside this window that is large enough to plan around.</p>
+  <p class="cat-kicker">One date outside this window to plan around.</p>
   <div class="writeup-body">
-    <p><strong>NCAA Men&rsquo;s Regional Championship &mdash; 5/17&ndash;19/27, The University of Texas Golf Club.</strong> A regional, in Austin, on campus. It is the single biggest piece of golf coming to this city after November, and it is the only home date on either Longhorn schedule.</p>
-    <p>That is not a figure of speech. We read both 2026&ndash;27 schedules line by line. The men&rsquo;s team plays Grand Haven, Frisco, Fort Worth, St Andrews, Westlake Village, Waimea, Cabo San Lucas, Daly City, Palm City, Augusta, Richmond Hill and Saint Simons Island &mdash; and then comes home for the regional. The women, ranked third in the country to start the season, play Frisco, St Andrews, Kailua-Kona, Palos Verdes, Houston, Palm Desert, Hilton Head, Fort Worth, Birmingham and Belleair, with nothing in Austin at all.</p>
-    <p>One caveat we will not paper over: the women&rsquo;s NCAA regional on 5/10&ndash;12/27 has its site listed as TBA. Austin is not ruled out. It simply has not been assigned, and we are not going to assign it for them.</p>
+    <p><strong>26th Hill Country Amateur Championship &mdash; 5/15&ndash;16/27, Crystal Falls Golf Club, Leander.</strong> The 2027 dates are already posted for one of the Austin area&rsquo;s best amateur events, and Augustine Zuccaro comes back as the defending champion. <a href="https://www.crystalfallsgolf.com/hill-country-championship/?utm_source=thegrassyissue&amp;utm_medium=referral&amp;utm_campaign=editorial&amp;utm_content=austin-golf-events-calendar" target="_blank" rel="noopener">Details &#8599;</a></p>
+    <p>That is not a figure of speech. We read both 2026&ndash;27 schedules line by line. The men&rsquo;s team plays Grand Haven, Frisco, Fort Worth, St Andrews, Westlake Village, Waimea, Cabo San Lucas, Daly City, Palm City, Augusta, Richmond Hill and Saint Simons Island. The women, ranked third in the country to start the season, play Frisco, St Andrews, Kailua-Kona, Palos Verdes, Houston, Palm Desert, Hilton Head, Fort Worth, Birmingham and Belleair, with nothing in Austin at all.</p>
+    <p><strong>Correction, 28 November 2026.</strong> An earlier version of this list said an NCAA men&rsquo;s regional would be played at The University of Texas Golf Club on 5/17&ndash;19/27. That was wrong. The NCAA&rsquo;s six 2027 men&rsquo;s regionals are at TPC Myrtle Beach, Pfau, Karsten Creek, the Rawls Course, Gallery Golf Club and Tennessee National, and none of the 2027 women&rsquo;s regionals is in Austin either.</p>
   </div>
 </section>
 """
@@ -291,8 +291,10 @@ for past in ("Firecracker Open", "117th Texas Amateur", "Austin City Championshi
         raise SystemExit(f"'{past}' already happened in 2026 — it must not be on a forward calendar")
 if "randomgolfclub.com/products" in body:
     raise SystemExit("the RGC meetup URL is unverified — link the brand, not a page we could not read")
-if "5/17&ndash;19/27" not in body or "University of Texas Golf Club" not in body:
-    raise SystemExit("the NCAA regional date/venue is the one big 2027 anchor — keep both")
+# 28 Nov 2026: the NCAA men's regional was NOT awarded to Austin (2027 hosts: TPC Myrtle Beach, Pfau, Karsten Creek,
+# Rawls, Gallery, Tennessee National). Never state it again.
+if re.search(r"regional[^.]{0,60}(lands|in Austin|at The University of Texas Golf Club)", _txt, re.I) and "Correction" not in _txt:
+    raise SystemExit("no 2027 NCAA regional in Austin — do not claim one")
 # The women's regional site is listed TBA on the official schedule. Never state
 # or imply it lands in Austin.
 if re.search(r"women[^.]{0,80}regional[^.]{0,80}(Austin|UT Golf)", _txt, re.I):

@@ -26,7 +26,7 @@ import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent
 PAGE = ROOT / "drops/brand-to-know-hiroki-golf.html"
 BAD  = '/drops/brand-to-know-walker-golf'
-GOOD = '/drops/walker-golf-the-par-tec-drop'
+GOOD = '/drops/brand-revisited-walker-golf-things'
 
 
 def run(apply_):

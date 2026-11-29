@@ -33,7 +33,7 @@ E = [
    ("walker-1.jpg", "A golfer in a Walker cap and white tee with the Kooka embroidered at the chest")],
   ["A kookaburra perched on top of a golf club. Walker was started by Jack Fardell, the Australian pro skater, and the bird is two things at once: about as Australian a symbol as there is, and his own family&rsquo;s emblem.",
    "It has been on every Walker drop since the first. Sometimes it sits small on a sleeve, sometimes it dances across a whole leather headcover, and the core line, Kooka Classics, is named for it."],
-  None, "Walker Golf Things", "/drops/walker-golf-the-par-tec-drop"),
+  None, "Walker Golf Things", "/drops/brand-revisited-walker-golf-things"),
  ("threeputt", "The Cow Caddie", "Three Putt Golf Clothing", "Horsforth, West Yorkshire", "https://threeputtgolfclothing.co.uk/",
   [("threeputt-1.jpg", "Three Putt's cow caddie: a dairy cow on two legs with a golf bag over its shoulder"),
    ("threeputt-2.jpg", "A navy Three Putt polo sweatshirt with the cow caddie at the chest")],

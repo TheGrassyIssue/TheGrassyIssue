@@ -35,7 +35,7 @@ P = {
    'Jones put its Flying J on a glove and kept everything else simple. It is all Cabretta leather, made for Jones by North Coast Golf Co., with the J in cobalt blue on the strap so it matches a Jones bag from across the range. The full size run is in stock. More in our <a href="/drops/brand-revisited-jones-sports-co">Jones revisit</a>.'),
  "G05": ("Walker Golf Things", "Par-Tec Kooka Glove, White", "A$35 (~$23)",
    "https://walkergolfthings.com/products/par-tec-kooka-glove",
-   'The Australian brand cut this one from select Cabretta with flush-sewn seams and engineered perforations, and printed its new kookaburra across the back. It comes in left and right hand, and it is the cheapest glove here once the dollar conversion is done. It launched with the <a href="/drops/walker-golf-the-par-tec-drop">Par-Tec drop</a>.'),
+   'The Australian brand cut this one from select Cabretta with flush-sewn seams and engineered perforations, and printed its new kookaburra across the back. It comes in left and right hand, and it is the cheapest glove here once the dollar conversion is done. It launched with the <a href="/drops/brand-revisited-walker-golf-things">Par-Tec drop</a>.'),
  "G06": ("Students Golf", "Lesson 2 Cabretta Glove, White", "$24",
    "https://studentsgolf.com/products/lesson-2-cabretta-gloves",
    'Students does the plain white glove well. The Lesson 2 is all Cabretta leather with a hot-melt Students logo and an adjustable velcro closure, and at $24 it is the one to buy three of. Sizes M to XL are in stock. See <a href="/drops/students-golf-our-15-favorites">our 15 Students favourites</a>.'),

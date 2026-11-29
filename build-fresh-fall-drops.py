@@ -152,7 +152,7 @@ TAKE = """
   </aside>
 </section>
 <section class="products" style="border-top:none;padding-top:0">
-  <p class="cat-kicker">The first wave: <a href="/drops/fall-drops-eastside-students-devereux">Three Fall Drops We Dig</a>. More from these brands: <a href="/drops/sugarloaf-autumn-layers-2026">Sugarloaf Autumn Layers</a> and <a href="/drops/walker-golf-the-par-tec-drop">Walker&rsquo;s Par-Tec drop</a>.</p>
+  <p class="cat-kicker">The first wave: <a href="/drops/fall-drops-eastside-students-devereux">Three Fall Drops We Dig</a>. More from these brands: <a href="/drops/sugarloaf-autumn-layers-2026">Sugarloaf Autumn Layers</a> and <a href="/drops/brand-revisited-walker-golf-things">Walker&rsquo;s Par-Tec drop</a>.</p>
 </section>
 """
 FAQ = [
