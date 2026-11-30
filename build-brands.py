@@ -822,7 +822,11 @@ def brand_page(b):
                (f'<div class="bp2-box"><div class="bp2-lab">On TGI</div><div class="bp-actions"></div>'
                 f'<div class="bp2-count" style="margin-top:0">{n} TGI stor{"ies" if n != 1 else "y"}</div></div>')
     feat = ""
-    rest = [e for e in men if not (prof and e["url"] == prof["url"])]
+    # Featured non-profile posts (brand-mentions "feature": label), e.g. SLOAT's Guest Field Guide (Lenny 30 Nov
+    # 2026: "I want SLOAT's field guide to be formatted on their brand page similar to the brand to know profile").
+    feats = [e for e in men if e.get("feature") and not (prof and e["url"] == prof["url"])]
+    fset = {e["url"] for e in feats}
+    rest = [e for e in men if not (prof and e["url"] == prof["url"]) and e["url"] not in fset]
     rest.sort(key=lambda e: _post_date(e["url"]), reverse=True)
     if prof:
         ft = THUMBS.get(prof["url"], {}).get("img")
@@ -841,6 +845,19 @@ def brand_page(b):
                 + f'<div class="b"><div class="c">The Profile &middot; {_fmt_date(_post_date(prof["url"]))}</div>'
                 f'<div class="t">{H.escape(ptitle)}</div>' + (f'<div class="d">{H.escape(_clip(pdesc, 170))}</div>' if pdesc else "")
                 + '<div class="r">Read the profile &rarr;</div></div></a>')
+    for fe in feats:
+        fimg = fe.get("feature_img") or THUMBS.get(fe["url"], {}).get("img")
+        ftitle = H.unescape(fe["title"])
+        fdesc = ""
+        fpth = _page_of(fe["url"])
+        if fpth:
+            dm = re.search(r'<meta name="description" content="([^"]*)"', open(fpth, encoding="utf-8").read())
+            fdesc = H.unescape(dm.group(1)) if dm else ""
+            fdesc = re.sub(r"^(Brand to Know|Guest Field Guide)[^.]*\.(\s*\d+\.)?\s*", "", fdesc)
+        feat += (f'<a class="bp2-feat" href="{fe["url"]}">' + (f'<img src="{fimg}" alt="{H.escape(ftitle)}" loading="lazy">' if fimg else "")
+                 + f'<div class="b"><div class="c">{H.escape(fe["feature"])} &middot; {_fmt_date(_post_date(fe["url"]))}</div>'
+                 f'<div class="t">{H.escape(ftitle)}</div>' + (f'<div class="d">{H.escape(_clip(fdesc, 170))}</div>' if fdesc else "")
+                 + f'<div class="r">{H.escape(fe.get("feature_cta", "Read it"))} &rarr;</div></div></a>')
     tiles = []
     for e in rest:
         t = THUMBS.get(e["url"], {})
