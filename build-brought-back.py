@@ -1,14 +1,11 @@
 #!/usr/bin/env python3
-"""build-brought-back.py — Brought Back: six revived golf brands, 30 November 2026.
-Lenny: "let's revisit 3 as an updated post" -> angle "Brought back", "2-3 picks per brand". Facts from TGI's own verified brand posts + mackenziegolfbags.com story page; prices checked Nov 30 (Jones: last check Aug 14, its site blocks our checker).
-Lenny: "Let's just do a brand to know- https://www.forrestersouterwear.com/" then "build the brand to know page" (no picks given; 23 chosen by Claude, on-model first).
-FACTS: forrestersouterwear.com (about-us, layering-system, product pages, products.json Nov 30 2026); Just Style (Jun 2002 Yoshida deal); Hypebeast/Magzoid (2025 relaunch, Lemman quote); The Golf Wire press releases (RS1/RS2 Lemman quotes). No links to other golf publications.
-OLD NOTES (Greyson template):
-Lenny: "Let's do a brand to know - https://greysonclothiers.com/" / "Are they independently owned?" -> VC-backed ($20M Series A, Feb 2025), said so in the post.
-Lenny: "push as much on model and lifestyle images as possible and find some good pull quotes" (no picks given; 22 chosen by Claude, on-model first).
-FACTS: greysonclothiers.com/pages/our-story; GOLF.com (Apr 2023) for Schaefer's Duke / Polo Ralph Lauren story and Morgan Hoffmann co-founding;
-TRENDYGOLF interview (wolf, joggers, Eastside Golf); WWD / PR Newswire / DBusiness (Feb 2025 raise). Prices/stock: products.json Nov 28, 2026.
-No links to other golf publications. Photos: Greyson's own (product pages + site banners); no athlete/celebrity images used.
+"""build-brought-back.py — Brought Back: six revived golf brands. 30 November 2026 (v2).
+Lenny: "let's revisit 3 as an updated post" -> "Brought back", "2-3 picks per brand".
+v2 (Lenny, 30 Nov): "formatting is terrible. needs to be tighter and formatted similar to the Mind, Body, Spirit post"
+-> editorial layout cloned from build-mind-body-spirit.py: single hero, intro with epigraph, numbered TOC strip,
+one spread per brand (numbered header, wide lead image, story + facts panel with the picks, three-image mosaic), at-a-glance table.
+Facts: TGI's own brand posts (Penfold, Forrester's, Jones, Sounder, Ashworth) + mackenziegolfbags.com story page.
+Prices checked Nov 30, 2026 (Jones: last check Aug 14, its site blocks our checker). v1 kept in research/brought-back/.
 """
 import html as H
 import json
@@ -18,57 +15,133 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DONOR = ROOT / "drops/brand-to-know-manors.html"
-exec(open(ROOT / 'research/brought-back/content.py', encoding='utf-8').read())
-CSS = ('<style>/*TGI-BROUGHT-BACK*/'
-       '.products-grid[data-n]{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}'
-       '@media(max-width:1024px){.products-grid[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}}'
-       '.fb-h{font-family:var(--serif);font-weight:600;font-size:clamp(22px,2.4vw,28px);margin:36px 0 12px}'
-       '.fb-tbl{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:14.5px}.fb-tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:#2D4A2B;padding:8px 10px;border-bottom:.5px solid var(--ink)}'
-       '.fb-tbl td{padding:10px;border-bottom:.5px solid rgba(20,20,20,.18);vertical-align:top;line-height:1.45}.fb-tbl td:first-child{font-family:var(--serif);font-size:17px;white-space:nowrap}'
-       '.fb-pq{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);line-height:1.35;color:#2D4A2B;margin:24px 0;padding:4px 0 4px 20px;border-left:2px solid #2D4A2B}'
-       '.fb-src{font-family:var(--mono);font-size:10px;letter-spacing:.06em;opacity:.6;line-height:1.7;margin-top:22px}'
-       '@media(max-width:820px){.fb-tbl .hm{display:none}.fb-tbl td:first-child{white-space:normal}}'
-       '@media(max-width:820px){.bk-founder{grid-template-columns:1fr!important}.bk-look{grid-template-columns:repeat(2,1fr)!important}.gy-stats{grid-template-columns:repeat(2,1fr)!important}.gy-mini{grid-template-columns:1fr!important}}'
-       '@media(max-width:640px){.products-grid.products-grid[data-n]{grid-template-columns:1fr!important;gap:22px;max-width:440px;margin-left:auto;margin-right:auto}.bk-look.bk-look{grid-template-columns:1fr!important}}'
-       '.bb-story{max-width:760px;margin:0 auto 26px;font-size:17px;line-height:1.7}.bb-story p{margin:0 0 14px}.bb-more{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase}'
-       '</style>\n')
+exec(open(ROOT / "research/brought-back/content.py", encoding="utf-8").read())
+exec(open(ROOT / "research/brought-back/css.py", encoding="utf-8").read())
+OUT = ROOT / f"drops/{SLUG}.html"
+BC = "Brought Back"
+
+# per brand: place line, lead alt, lead caption, facts, mosaic [(img, alt, caption, link or None)]
+L = lambda k, n: f"life-{k}-{n}.jpg"
+X = {
+ "penfold": ("Birmingham, England &rarr; Pennsylvania", "A golfer in Penfold walking toward the hills with a Sunday bag", "Penfold &times; Sweetens Cove. Photo: Penfold Golf",
+   {"Founded": "1927, by A. E. Penfold, in Birmingham", "Went quiet": "After being sold, and sold again", "Came back": "January 2020, from an attic in Pennsylvania", "Brought back by": "Gavin Perrett, a licensee"},
+   [(L("penfold", 2), "A golfer in a Penfold polo walking a fairway with a Sunday bag", "On course, Stoke Park"),
+    (L("penfold", 6), "Golfers sitting in a shelter beside the course", "Between rounds"),
+    (L("penfold", 4), "A golfer lacing his shoes in a wood-paneled locker room beside a Penfold bag", "The locker room")],
+   [(L("penfold", 5), "A Penfold striped rugby hung over a wooden gate at sunset", "The rugby"),
+    (L("penfold", 7), "The tan waxed canvas of a Penfold Sunday bag up close", "Millerain waxed canvas"),
+    ("band-penfold.jpg", "A vintage Penfold advertisement for the Penfold 75 ball", "From the archive")]),
+ "forresters": ("Portland, Oregon", "Two golfers carrying bags through tall dune grass, one in a mustard Forrester's vest", "Forrester&rsquo;s Fall/Winter 2026. Photo: Forrester&rsquo;s",
+   {"Founded": "1951, by Fiske Forrester", "Went quiet": "After a 2002 merger into Jones Golf", "Came back": "2025", "Brought back by": "Matt Lemman, who had revived Jones"},
+   [(L("forresters", 1), "A man in a blue Forrester's quarter-zip holding a carry bag in dune grass", "Range Quarter Zip"),
+    (L("forresters", 2), "A man in a mustard Forrester's windblocker vest walking on a boardwalk", "Windblocker Vest"),
+    (L("forresters", 3), "A man in a brown Forrester's pile fleece vest walking away through dune grass", "Fleece Vest")],
+   [(L("forresters", 4), "A man in a loden Forrester's rain suit with a carry bag on wooden steps", "The Weather Proof suit"),
+    (L("forresters", 5), "A man in a Forrester's script F snapback", "Monotype F Snapback"),
+    (L("forresters", 6), "A man in a black Forrester's merino hoodie in dune grass", "Range Sweater Hoodie")]),
+ "jones": ("Portland, Oregon", "A golfer carrying an Original Jones bag up a fairway", "The Original, carried. Photo: Jones Sports Co.",
+   {"Founded": "1971, by George Jones, a Portland taxi driver", "Went quiet": "Sold in 1990; effectively gone by the early 2000s", "Came back": "2011", "Brought back by": "The Lemman family and Chris Carnahan"},
+   [(L("jones", 1), "A Jones Texas Trouper bag in front of a locker room bench", "The Trouper, in the locker room"),
+    (L("jones", 2), "A man in a gray sweater beside a black Jones bag in a barn doorway", "At the barn"),
+    (L("jones", 3), "An Original Jones bag lying in the fairway of a links course", "The Original on the links")],
+   [(L("jones", 4), "A golfer walking a fairway with a white Original Jones bag on his shoulder", "The Original, collegiate edition"),
+    (L("jones", 5), "A man in a denim jacket beside a Jones Rover against a stone wall", "The Rover"),
+    (L("jones", 6), "A golfer leaning on a Jones Rover stand bag on the course", "Rover, at rest")]),
+ "sounder": ("Ivoryton, Connecticut &rarr; London", "Golfers walking up a links fairway in Sounder clothes", "Sounder on the links. Photo: Sounder",
+   {"Founded": "The 1970s, as Pratt-Read&rsquo;s club brand", "Went quiet": "1982, when a dam burst and flooded the warehouse", "Came back": "March 2021, as clothing", "Brought back by": "Cathal McAteer and James Day"},
+   [(L("sounder", 1), "A golfer in a striped Sounder polo carrying a bag past a red flag", "Carrying in Spain"),
+    (L("sounder", 2), "A golfer in a Sounder stripe sweater mid-swing on a links course", "Mid-swing"),
+    (L("sounder", 3), "A golfer in a Sounder polo walking off a green with a club", "Trevose")],
+   [(L("sounder", 4), "A golfer bent over a putt at sunset under trees", "Late light"),
+    (L("sounder", 5), "Golfers with bags on a links course at sunset", "First tee, last light"),
+    (L("sounder", 6), "A golfer in a red Sounder Pac Mach jacket on a beach with a club", "Pac Mach jacket")]),
+ "mackenzie": ("St Andrews &rarr; Oregon", "A golfer carrying a MacKenzie carry bag across a course", "The Walker in use. Photo: MacKenzie Golf Bags",
+   {"Founded": "1985, after a round with caddie Rick MacKenzie", "Came back": "2006", "Brought back by": "Todd Rohrer", "Made": "By hand in Oregon; about ten weeks to order"},
+   [(L("mackenzie", 1), "A golfer carrying a MacKenzie bag on his shoulder on a hill", "Out on the hill"),
+    (L("mackenzie", 2), "A MacKenzie carry bag standing in the dunes", "In the dunes"),
+    (L("mackenzie", 3), "A MacKenzie bag standing on a links course above the sea", "On the links")],
+   [(L("mackenzie", 4), "A MacKenzie carry bag leaning on an old car with the door open", "Fyfe &times; MacKenzie"),
+    (L("mackenzie", 5), "MacKenzie carry bags leaning on a vintage car", "Fyfe &times; MacKenzie"),
+    (L("mackenzie", 6), "A navy MacKenzie carry bag lying on a putting green", "Quiet Golf &times; Sugarloaf &times; MacKenzie")]),
+ "ashworth": ("California", "A golfer carrying his bag under a big oak on a hillside course", "Ashworth, 2026. Photo: Ashworth",
+   {"Founded": "1987, by John Ashworth", "Drifted": "Ashworth left in 1997; sold in 2008 and again after", "Came back": "US relaunch, 2023", "Brought back by": "Eddie Fadel, then John Ashworth himself (December 2024)"},
+   [(L("ashworth", 1), "A golfer in a cream Ashworth sweater mid-swing in low sun", "The swing"),
+    (L("ashworth", 2), "A golfer in an Ashworth polo walking under palm trees", "Under the palms"),
+    (L("ashworth", 3), "A golfer in Ashworth walking a wide fairway toward the dunes", "The walk")],
+   [(L("ashworth", 4), "A smiling golfer in an Ashworth sweater vest over a striped polo", "Sweater vest, striped polo"),
+    (L("ashworth", 5), "A golfer in a striped Ashworth polo carrying his bag", "Carrying"),
+    (L("ashworth", 6), "A golfer in a pale yellow Ashworth polo", "The polo")]),
+}
+FOCAL = {"life-mackenzie-2.jpg": "50% 68%", "life-mackenzie-3.jpg": "50% 88%", "life-penfold-6.jpg": "50% 85%", "life-jones-3.jpg": "30% 95%"}  # default 50% 20% keeps heads in frame; override per image after checking renders
+PQ = {
+ "penfold": ("People don&rsquo;t realize that we weren&rsquo;t revived&mdash;we just weren&rsquo;t really doing anything.", "Gavin Perrett, Penfold Golf"),
+ "jones": ("Just the name, that was all.", "Matt Lemman, on what came with Jones in 2011"),
+ "mackenzie": ("The MacKenzie mantra has always been simple, beautiful, useful.", "Todd Rohrer, who revived MacKenzie in 2006"),
+}
+
+INTRO = """
+<section class="bb-intro">
+  <div class="bb-epi">Old golf brands rarely die. They wait for someone who remembers them.<span>Six comebacks, oldest first</span></div>
+  <div class="bb-lede">
+    <p>Old golf brands get sold, sold again and left in a drawer, and every so often someone who remembers them buys the name and starts over. Sometimes that person gets the archive. More often they get the name and very little else.</p>
+    <p>These six came back, and each one came back differently: from an attic, from a dam that washed a warehouse away, from bags rebuilt by hand because nobody kept the patterns, and from a founder who walked back in the door 27 years after he left. Each spread has the story, the facts and the two or three things we would buy from each brand today.</p>
+  </div>
+</section>
+"""
 
 
-def card(k):
-    brand, name, price, url, copy = P[k]
-    fr = FRAMES[k]
-    label = H.escape(H.unescape(re.sub(r"<[^>]+>", "", f"{brand} {name}")).replace('"', ""), quote=True)
-    imgs = "".join(f'<div class="pg-frame"><img src="{IMG}/{f}" alt="{label}{f" &middot; view {j+1} of {len(fr)}" if len(fr) > 1 else ""}" loading="lazy" /></div>' for j, f in enumerate(fr))
-    nav = ""
-    if len(fr) > 1:
-        dots = "".join(f'<button class="pg-dot{" on" if j == 0 else ""}" data-i="{j}" aria-label="View image {j+1}"></button>' for j in range(len(fr)))
-        nav = (f'<button class="pg-arw prev" aria-label="Previous image">&#8249;</button><button class="pg-arw next" aria-label="Next image">&#8250;</button>'
-               f'<span class="pg-count">1/{len(fr)}</span><div class="pg-dots">{dots}</div>')
-    return (f'<div class="product-card" id="p-{k.lower()}" data-frames="{len(fr)}"><div class="product-gallery"><div class="pg-track">{imgs}</div>{nav}</div>'
-            f'<div class="product-body"><div class="product-brand">{brand}</div><div class="product-name">{name} &middot; {price}</div>'
-            f'<div class="product-desc">{copy}</div><a href="{url}" target="_blank" rel="noopener" class="product-link">Shop &#8599;</a></div></div>')
+def brand_html(b, n, flip):
+    key, name, born, back, kicker, story, link, linklabel, ids = b
+    place, lalt, lcap, facts, mos, rowimgs = X[key]
+    fx = "".join(f'<div class="k">{H.escape(k)}</div><div class="v">{v}</div>' for k, v in facts.items())
+    picks = "".join(f'<div class="pk"><a href="{P[i][3]}" target="_blank" rel="noopener">{P[i][1]}</a><b>{P[i][2]}</b></div>' for i in ids)
+    fx += f'<div class="k">Buy now</div>{picks}<a class="go" href="{link}">Read the {linklabel} &rarr;</a>'
+    def fig(img, alt, cap):
+        pos = FOCAL.get(img, "50% 20%")
+        return f'<figure><img src="{IMG}/{img}" alt="{H.escape(H.unescape(alt), quote=True)}" loading="lazy" style="object-position:{pos}" /><figcaption>{cap}</figcaption></figure>'
+    figs = "".join(fig(*m) for m in mos)
+    row = "".join(fig(*m) for m in rowimgs)
+    q = ""
+    if key in PQ:
+        qq, who = PQ[key]
+        q = (f'\n<div class="pull-quote" style="margin:56px auto 0"><div class="pull-quote-inner">&ldquo;{qq}&rdquo;'
+             f'<span class="pull-quote-attr">&mdash; {who}</span></div></div>\n')
+    return (f'\n<article class="bb-c" id="{key}">\n  <div class="bb-c-hd"><div class="num">{n:02d}</div><div><h3>{name} &mdash; {kicker}</h3>'
+            f'<div class="where">{place} &middot; {born} &rarr; {back}</div></div></div>\n'
+            f'  <figure class="bb-lead"><img src="{IMG}/lead-{key}.jpg" alt="{H.escape(lalt, quote=True)}" loading="lazy" /><figcaption>{lcap}</figcaption></figure>\n'
+            f'  <div class="bb-body"><div class="bb-text">{story}</div><aside class="bb-facts">{fx}</aside></div>\n'
+            f'  <div class="bb-mos{" flip" if flip else ""}">{figs}</div>\n  <div class="bb-row">{row}</div>\n</article>\n{q}')
 
 
-def band(k):
-    figs = "".join(f'<figure><img src="{IMG}/{s}" alt="{a}" loading="lazy" /><figcaption class="ig-cap">{c}</figcaption></figure>' for s, a, c in BANDS[k][1])
-    return f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">{BANDS[k][0]}</div>\n  <div class="ig-grid" style="margin-top:18px">{figs}</div>\n</section>\n'
+def toc_html():
+    lis = "".join(f'<div><span>{i:02d}</span><a href="#{b[0]}">{b[1]}</a><p>{b[2]} &rarr; {b[3]}</p></div>' for i, b in enumerate(BRANDS, 1))
+    return f'\n<nav class="bb-strip" aria-label="The six brands">{lis}</nav>\n'
 
 
-def pq(text, who):
-    return (f'\n<div class="pull-quote" style="margin:56px auto 24px">\n  <div class="pull-quote-inner">&ldquo;{text}&rdquo;'
-            f'<span class="pull-quote-attr">&mdash; {who}</span></div>\n</div>\n')
+def table_html():
+    rows = "".join(f'<tr><td><a href="#{b[0]}" style="border-bottom:none">{b[1]}</a></td><td>{b[2]}</td><td>{b[3]}</td><td>{X[b[0]][3].get("Brought back by", "")}</td><td>{b[4]}</td></tr>' for b in BRANDS)
+    return (f'\n<section class="bb-table"><h2 class="bb-h2" id="at-a-glance">All Six at a Glance</h2><table><thead><tr>'
+            f'<th>Brand</th><th>Born</th><th>Back</th><th>Brought back by</th><th>The comeback</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="bb-cap" style="margin-top:12px">Prices checked November 30, 2026, except Jones, last checked in August.</p></section>\n')
 
 
-def group(k, tag, cap, intro, ids):
-    cards = "\n".join(card(i) for i in ids)
-    return (f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">{len(ids)} picks</div>\n'
-            f'  <h2 class="products-hdr" id="{k}">{cap}</h2>\n  <p class="cat-kicker"><strong>{tag}</strong>{intro}</p>\n'
-            f'    <div class="products-grid" data-n="{len(ids)}">\n{cards}\n    </div>\n</section>\n')
+STRIP_CSS = """<style>/*TGI-BB-STRIP*/
+.bb-strip{max-width:1200px;margin:40px auto 0;padding:0 32px;display:grid;grid-template-columns:repeat(6,1fr);border-top:.5px solid var(--ink);border-bottom:.5px solid var(--ink)}
+.bb-strip>div{padding:18px 16px;border-right:.5px solid rgba(20,20,20,.2)}.bb-strip>div:last-child{border-right:none}
+.bb-strip span{font-family:var(--mono);font-size:10px;opacity:.5;display:block;margin-bottom:6px}
+.bb-strip a{font-family:var(--serif);font-size:20px;border-bottom:none;color:var(--grass)}
+.bb-strip p{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin-top:6px}
+.bb-intro{max-width:1100px}
+.bb-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.bb-row figure{margin:0;position:relative;overflow:hidden;aspect-ratio:4/5}.bb-row img{width:100%;height:100%;object-fit:cover;display:block}.bb-row figcaption{position:absolute;left:0;bottom:0;right:0;padding:24px 14px 10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#F4F1EA;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+@media(max-width:900px){.bb-strip{grid-template-columns:repeat(3,1fr)}.bb-strip>div:nth-child(3){border-right:none}.bb-strip>div:nth-child(-n+3){border-bottom:.5px solid rgba(20,20,20,.2)}}
+@media(max-width:600px){.bb-row{grid-template-columns:1fr 1fr}.bb-row figure:nth-child(3){display:none}.bb-table th:nth-child(5),.bb-table td:nth-child(5){display:none}.bb-strip{padding-left:18px;padding-right:18px;grid-template-columns:repeat(2,1fr)}.bb-strip>div{border-right:none!important;border-bottom:.5px solid rgba(20,20,20,.2)}}
+</style>
+"""
 
 
 def head_top():
     og = f"https://thegrassyissue.com{IMG}/og.jpg"
-    ids = [i for g in BRANDS for i in g[8]]
+    ids = [i for b in BRANDS for i in b[8]]
     blocks = [
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC, "url": URL, "image": og,
          "datePublished": "2026-11-30", "dateModified": "2026-11-30",
@@ -80,7 +153,7 @@ def head_top():
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Feed", "item": "https://thegrassyissue.com/"},
             {"@type": "ListItem", "position": 2, "name": "Drops & Brands", "item": "https://thegrassyissue.com/#feed"},
-            {"@type": "ListItem", "position": 3, "name": "Brought Back", "item": URL}]},
+            {"@type": "ListItem", "position": 3, "name": BC, "item": URL}]},
     ]
     t, d = H.escape(TITLE, quote=True), H.escape(DESC, quote=True)
     ld = "".join(f'<script type="application/ld+json">\n{json.dumps(b, indent=1, ensure_ascii=False)}\n</script>\n' for b in blocks)
@@ -108,71 +181,37 @@ def head_top():
 {ld}"""
 
 
-def section(key, name, born, back, kicker, story, link, linklabel, ids):
-    cards = "\n".join(card(i) for i in ids)
-    return (f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">{born} &rarr; {back}</div>\n'
-            f'  <h2 class="products-hdr" id="{key}">{name} &mdash; {kicker}</h2>\n'
-            f'  <div class="bb-story">{story}<p class="bb-more"><a href="{link}">Read the {linklabel} &rarr;</a></p></div>\n'
-            f'    <div class="products-grid" data-n="{len(ids)}">\n{cards}\n    </div>\n</section>\n')
-
-
-def band(items):
-    figs = "".join(f'<figure><img src="{IMG}/{s}" alt="{a}" loading="lazy" /><figcaption class="ig-cap">{c}</figcaption></figure>' for s, a, c in items)
-    return f'\n<section class="products" style="margin-top:8px;">\n  <div class="ig-grid" style="margin-top:18px">{figs}</div>\n</section>\n'
-
-
 def main(apply_):
-    ids = [i for g in BRANDS for i in g[8]]
-    assert len(ids) == len(set(ids)) == NPICK, len(ids)
-    for i in ids:
-        assert i in P and i in FRAMES, i
+    ids = [i for b in BRANDS for i in b[8]]
+    assert len(ids) == len(set(ids)) == NPICK
     d = DONOR.read_text(encoding="utf-8")
     head_rest = d[d.index("<style>"):d.index('<div class="breadcrumb">')]
     head_rest = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\s*', "", head_rest, flags=re.S)
     tail = d[d.index('<!-- TGI-ONE-FOOTER -->'):]
     rel = "".join(f'<li style="padding:10px 0;border-bottom:.5px solid rgba(20,20,20,.2)"><a href="{u}">{t}</a> &mdash; {d_}</li>' for u, t, d_ in RELATED)
-    rows = "".join(f'<tr><td>{n}</td><td>{b_}</td><td>{k}</td><td>{bk}</td></tr>' for _, n, b_, bk, k, *_ in BRANDS)
     body = f"""<div class="breadcrumb">
   <a href="/">Feed</a><span>/</span>
   <a href="/#feed">Drops &amp; Brands</a><span>/</span>
-  Brought Back</div>
+  {BC}</div>
 
 <header class="drop-header">
   <h1>{H1}</h1>
 <!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; Updated November 30, 2026</p><!--/TGI-BY-->
   <div class="drop-meta">
-    <span>Six brands &middot; 1927 to 1987</span><span class="dot"></span>
-    <span>{NPICK} picks &middot; prices checked November 30, 2026</span>
+    <span>The Edit</span><span class="dot"></span>
+    <span>Six brands &middot; {NPICK} picks &middot; prices checked November 30, 2026</span>
   </div>
 </header>
 
-<div class="drop-hero"><div class="drop-hero-img"><img src="{IMG}/hero.jpg" alt="Penfold's old Birmingham factory, two golfers carrying bags through dune grass, and a golfer carrying a MacKenzie bag" fetchpriority="high" /></div></div>
-
-<section class="products" data-btk="take">
-  <div class="writeup-body" style="max-width:760px;margin:0 auto">
-    <div class="drop-tag grass">The TGI Take</div>
-    <p>Old golf brands rarely die. They get sold, sold again and left in a drawer, and every so often someone who remembers them buys the name and starts over. Sometimes that someone has the archive. More often they have the name and very little else.</p>
-    <p>These six came back, and each one came back differently: from an attic, from a dam that washed a warehouse away, from bags rebuilt by hand because nobody kept the patterns, and from a founder who walked back in the door after 27 years. Oldest first, with two or three things to buy from each.</p>
-    <table class="fb-tbl" style="margin-top:26px">
-      <thead><tr><th>Brand</th><th>Born</th><th>The comeback</th><th>Back in</th></tr></thead>
-      <tbody>{rows}</tbody>
-    </table>
-  </div>
-</section>
+<div class="bb-hero"><img src="{IMG}/hero.jpg" alt="Two golfers carrying Penfold Sunday bags down a fairway lined with pines" fetchpriority="high" />
+<div class="bb-cap">Penfold Sunday bags at Pinehurst. Photo: Penfold Golf</div></div>
 """
-    S = {b_[0]: b_ for b_ in BRANDS}
-    body += section(*S["penfold"])
-    body += band([("band-penfold.jpg", "A vintage Penfold advertisement for the Penfold 75 golf ball", "Penfold, from the archive")])
-    body += pq("People don&rsquo;t realize that we weren&rsquo;t revived&mdash;we just weren&rsquo;t really doing anything.", "Gavin Perrett, Penfold Golf")
-    body += section(*S["forresters"]) + section(*S["jones"])
-    body += pq("Just the name, that was all.", "Matt Lemman, on what came with Jones in 2011")
-    body += section(*S["sounder"]) + section(*S["mackenzie"])
-    body += band([("band-mk.jpg", "A MacKenzie craftsman cutting leather on a workbench", "MacKenzie, built by hand"),
-                  ("band-jones.jpg", "A golfer with a Jones carry bag on the course", "Jones, still made in Portland")])
-    body += pq("The MacKenzie mantra has always been simple, beautiful, useful.", "Todd Rohrer, who revived MacKenzie in 2006")
-    body += section(*S["ashworth"])
+    body += INTRO + toc_html()
+    for n, b in enumerate(BRANDS, 1):
+        body += brand_html(b, n, n % 2 == 0)
+    body += table_html()
     body += f"""
-<section class="products" style="padding-top:44px">
+<section class="products" style="padding-top:44px;border-top:none">
   <div class="writeup-body" style="max-width:720px;margin:0 auto">
     <div class="drop-tag grass">The Last Word</div>
     <h2 class="products-hdr" id="last-word">What Comes Back</h2>
@@ -182,24 +221,23 @@ def main(apply_):
   </div>
 </section>
 """
-    out = head_top() + head_rest.replace("</head>", CSS + "</head>", 1) + body + tail
+    out = head_top() + head_rest.replace("</head>", CSS + STRIP_CSS + "</head>", 1) + body + tail
     if not apply_:
         print("  dry run — pass --apply"); return
-    o = ROOT / f"drops/{SLUG}.html"
-    o.write_text(out, encoding="utf-8")
-    fin = o.read_text(encoding="utf-8")
+    OUT.write_text(out, encoding="utf-8")
+    fin = OUT.read_text(encoding="utf-8")
     above = re.sub(r"<style\b.*?</style>|<!--.*?-->", "", fin[:fin.index('<!-- TGI-ONE-FOOTER -->')], flags=re.S)
     txt = re.sub(r"<[^>]+>", " ", above)
     bad = []
-    for w in ("worth", "genuinely", "honestly", "straightforward", "selling out", "Pins &amp; Aces"):
-        if re.search(rf"\b{w}\b", txt, re.I): bad.append("word " + w)
+    if fin.count('class="bb-c"') != 6: bad.append("brand count")
+    for w in ("worth", "genuinely", "honestly", "straightforward", "selling out"):
+        if re.search(rf"\b{w}\b", txt, re.I): bad.append("banned word " + w)
     for f in set(re.findall(rf'src="({IMG}/[^"]+)"', fin)):
         if not (ROOT / f.lstrip("/")).is_file(): bad.append("missing " + f)
     for href in set(re.findall(r'href="(/(?:drops|guides)/[^"#]+)"', above)):
         if not (ROOT / (href.lstrip("/") + ".html")).is_file(): bad.append("dead link " + href)
-    if fin.count('class="product-card"') != NPICK: bad.append("card count")
     if bad: sys.exit("! check failed: " + "; ".join(bad))
-    print(f"  wrote drops/{SLUG}.html · {NPICK} picks")
+    print(f"  wrote {OUT.relative_to(ROOT)} · {NPICK} picks")
 
 
 if __name__ == "__main__":
