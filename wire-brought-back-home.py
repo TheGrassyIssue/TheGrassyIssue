@@ -19,7 +19,7 @@ CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "brought-back"
 
 SLIDES = [
-    ("card-hero", "A golfer carrying a MacKenzie carry bag across a course",
+    ("card-hero", "Two golfers carrying Penfold Sunday bags down a fairway lined with pines",
      "The Edit", "Brought Back",
      "Six old golf brands that came back, from Penfold's attic restart to Forrester's. 12 picks."),
     ("jon1-1", "A man carrying a navy, red and white Original Jones bag",
