@@ -43,7 +43,7 @@ T = {
  # ---- Around Austin
  "twogoose": ("Two Goose Market &amp; Barbecue", "Clarksville &middot; 706 N Lamar Blvd",
    "Big Honkin&rsquo; Burrito",
-   "This is the barbecue joint that takes breakfast seriously. It opened in December 2025 out of a 1956 Spartan trailer, with an Oyler rotisserie smoker burning post oak, and the bestseller is a brisket, potato and egg burrito. Lunch brings trays and sandwiches like the 512 Banh Mi.",
+   "This is the barbecue joint that takes breakfast seriously. It opened at the turn of the year with a 1956 Spartan trailer for a kitchen and an Oyler rotisserie smoker burning post oak, and the bestseller is a brisket, potato and egg burrito. Lunch brings trays and sandwiches like the 512 Banh Mi.",
    "Wed&ndash;Sat 7am&ndash;2pm &middot; Sun 10am&ndash;2pm &middot; closed Mon&ndash;Tue", "https://www.twogoosebbq.com/",
    "Lions Municipal is about seven minutes away. Eat at 7, tee off by 8."),
  "distant": ("Distant Relatives", "At Meanwhile Brewing &middot; 3901 Promontory Point Dr",

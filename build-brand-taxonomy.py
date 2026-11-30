@@ -234,7 +234,7 @@ TAX = [
  ),
 ("attr", "new-to-index", "New to the Brand Index",
  "New Golf Brands — Recently Added | The Grassy Issue",
- "One hundred and twenty-five golf brands added to the Brand Index most recently — the newest entries, from established houses to first drops.",
+ "One hundred and twenty-six golf brands added to the Brand Index most recently — the newest entries, from established houses to first drops.",
  """<p>The most recently added entries in the Index, and the fastest-moving page on this part of the
  site. New here means new to us rather than new to golf — <strong>Carhartt WIP</strong> and
  <strong>Bag Boy</strong> both predate most of the Index by decades and were added because a
@@ -260,7 +260,7 @@ TAX = [
  ),
 ("attr", "heritage", "Heritage Golf Brands",
  "Heritage Golf Brands — The Long-Running Names | The Grassy Issue",
- "Seventeen golf and adjacent brands with real longevity behind them — companies whose archive is older than most of the Brand Index.",
+ "Eighteen golf and adjacent brands with real longevity behind them — companies whose archive is older than most of the Brand Index.",
  """<p>Heritage is a word golf marketing has beaten senseless, so the bar here is a date you can
  check. <strong>Bag Boy</strong> has made push carts since 1946. <strong>Jan Craig</strong> has been
  knitting headcovers since 1961. <strong>Carhartt</strong> goes back to 1889 and
@@ -269,7 +269,8 @@ TAX = [
  aesthetic borrowed from one. Both can make good product. Only one of them can reissue something.
  <strong>MacKenzie</strong>, <strong>Bettinardi</strong>, <strong>Sun Mountain</strong> and
  <strong>Jones Sports Co</strong> all draw on their own back catalogue rather than someone
- else's.</p>""",
+ else's. <strong>Forrester's</strong>, golf rainwear since 1951, is the newest of them back: it returned in
+ 2025 under the same owners as Jones.</p>""",
  ),
 ("attr", "tour-proven", "Tour-Proven Golf Brands",
  "Tour-Proven Golf Brands — Played at the Top | The Grassy Issue",
