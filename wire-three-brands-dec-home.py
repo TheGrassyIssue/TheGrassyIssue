@@ -19,7 +19,7 @@ CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "three-brands-dec"
 
 SLIDES = [
-    ("card-hero", "Two golfers on a green, one in a Caddie Brothers polo",
+    ("card-lead", "A golfer swinging from the tailgate of a vintage pickup with a Goatlane towel on the side, mountains behind",
      "Drops &amp; Brands", "Three Brands for December",
      "A leather-and-waxed-canvas collab, a small polo brand and Swedish golf sneakers. 19 picks."),
     ("pat2-1", "Après-Golf x Tremont mossy green waxed canvas headcovers",
