@@ -24,10 +24,25 @@ DESC = ("Guest Field Guide No. 02. Jon Davie of Sounder on London golf by train:
         "New Zealand, a country membership at Royal North Devon, the pubs after the round, and an interview.")
 H1 = "London, According to Sounder"
 FR = json.loads((ROOT / "research/guest-london-sounder/frames.json").read_text(encoding="utf-8"))
+# the olive and navy studio shots sit in "The Bag" band, so the product card keeps the other two (no repeats)
+FR["bag"] = [f for f in FR["bag"] if not f.endswith(("p-bag-1.jpg", "p-bag-3.jpg"))]
 BI = "Ben Ingham for Sounder"
 CSS = CSS.replace("</style>", '.gg-rest.noimg{grid-template-columns:1fr}.gg-rest.noimg .gg-rt{max-width:760px}'
                   '.gg-sold{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a3b2a}'
-                  '.gg-was{text-decoration:line-through;opacity:.55;margin-left:4px}</style>')
+                  '.gg-was{text-decoration:line-through;opacity:.55;margin-left:4px}'
+                  '/*SOUNDER-DEC3*/.drop-header .gg-kick{text-align:center}.gg-dek{font-size:clamp(20px,2.2vw,25px)!important;max-width:820px!important;margin:16px auto 18px!important}'
+                  '.gg-top{padding-top:44px!important}.gg-idea{max-width:860px;margin:0 auto;text-align:left}.gg-idea .drop-tag{display:table;margin:0 auto 14px}.gg-idea p{font-size:19px;line-height:1.7;margin:0 0 14px}'
+                  '.gg-guide2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.05fr);gap:16px;max-width:1240px;margin:40px auto 0;align-items:center}'
+                  '.gg-guide2 figure{margin:0}.gg-guide2 img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.gg-guide2 figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-top:7px}'
+                  '.gg-gtext{padding:0 6px 0 22px;text-align:left}.gg-gtext .drop-tag{margin-bottom:12px}.gg-gtext h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,2.4vw,32px);margin:0 0 14px}'
+                  '.gg-gq{font-family:var(--serif);font-size:clamp(20px,1.8vw,23px);line-height:1.5;margin:0 0 16px;color:#2D4A2B}.gg-gb{font-size:17px;line-height:1.7;margin:0 0 12px}.gg-gl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;margin:0}'
+                  '@media(max-width:900px){.gg-guide2{grid-template-columns:1fr 1fr}.gg-gtext{grid-column:1/-1;padding:8px 0 0}}'
+                  '.gg-course p{font-size:18px!important;line-height:1.7}@media(min-width:821px){.gg-course{grid-template-columns:70px minmax(0,1fr) minmax(0,520px)!important;gap:30px!important}.gg-rest{grid-template-columns:minmax(0,340px) minmax(0,1fr)!important;gap:30px!important}}'
+                  '.gg-hit .v{font-size:19px!important}.gg-rt .t{font-size:19px!important}.gg-rt b{font-size:24px!important}.gg-rest{padding:24px 0!important}'
+                  '.gg-spot b{font-size:21px!important}.gg-spot span.t{font-size:17.5px!important;line-height:1.6}'
+                  '.gg-iv{max-width:1100px!important}.gg-iv .gg-q,.gg-iv .gg-a,.gg-iv h3{max-width:860px!important}.gg-q{font-size:22px!important;margin:30px auto 10px!important}.gg-a p{font-size:18.5px!important;line-height:1.72!important}'
+                  '.gg-iv .gg-band{max-width:1100px;margin:28px auto 8px}.gg-iv .pull-quote{margin:44px auto 10px!important}'
+                  '.writeup-body p{font-size:18.5px;line-height:1.7}.cat-kicker{font-size:17px}</style>')
 
 # ---------- WHERE WE PLAY ----------
 COURSES = [
@@ -36,7 +51,8 @@ COURSES = [
   "13. A short dog leg par 4 that&rsquo;s all about finding the right angle. Hit the right tee shot and it&rsquo;s a birdie chance; chicken out and you can rack up a big number.",
   "Looks easy on the scorecard, but don&rsquo;t be fooled by the yardage.",
   'Founded 1904, on the edge of Hampstead Heath; a short, hilly parkland course. Visitors with a handicap can book Monday, Tuesday, Thursday and Friday; weekends are members and guests. <a href="https://www.highgategc.co.uk/" target="_blank" rel="noopener">highgategc.co.uk</a>',
-  [("hg-1.jpg", "A golfer and his trolley in low evening sun on a fairway at Highgate Golf Club", f"Highgate &middot; {BI}")]),
+  [("hg-1.jpg", "A golfer and his trolley in low evening sun on a fairway at Highgate Golf Club", f"Highgate &middot; {BI}"),
+   ("hg-2.jpg", "Highgate Golf Club from the air, with the City of London skyline on the horizon", "Highgate from above &middot; Highgate Golf Club")]),
  ("02", "Royal North Devon", "Westward Ho!, Devon &middot; five hours west &middot; 18 holes",
   "Admittedly it&rsquo;s a five hour drive, so it&rsquo;s not technically in London. But [I&rsquo;m] proud to be a country member here. Feels like a home away from home, and despite the Royal prefix, it&rsquo;s the least pretentious place you could possibly imagine. [England&rsquo;s oldest links,] played over common land shared with sheep, horses, dog walkers, surfers and families heading to the beach.",
   "The 5th. Beautiful par 3 surrounded by a necklace of riveted links bunkers. When you reach the green you get the full sea view for the first time in the round.",
@@ -58,7 +74,7 @@ SPECIAL = [
   None, "Don&rsquo;t miss the Jubilee course.",
   'Founded 1894. All play is two-ball, foursomes preferred in the morning. Visitors realistically need a member&rsquo;s introduction. About 70 minutes from St Pancras, changing at Ashford, then a taxi. The Jubilee is the club&rsquo;s shorter second course, on ground the receding sea left behind. <a href="https://www.ryegolfclub.co.uk/" target="_blank" rel="noopener">ryegolfclub.co.uk</a>',
   [("rye-a.jpg", "Two golfers in silhouette on a tee at Rye", "Rye &middot; Sounder"),
-   ("rye-b.jpg", "The clubhouse at Rye Golf Club behind the dunes", "Rye clubhouse &middot; Julian P Guffogg, CC BY-SA 2.0")]),
+   ("rye-b.jpg", "Rye's links in late light: rough, a green and the dunes running toward the hills", "The links &middot; Rye Golf Club")]),
  ("05", "New Zealand Golf Club", "Woodham, Surrey &middot; private heathland",
   "Not as well known as some of its Surrey neighbours, but that&rsquo;s why you may find yourself being the only four ball on the course.",
   None, "Another one to tackle by train, not least so you can enjoy a proper lunch and explore the club&rsquo;s legendary wine list.",
@@ -89,17 +105,33 @@ SP = {"The Hampstead Heath ponds": ("sp-pond.jpg", "The Highgate Men's Pond on H
       "Lamb&rsquo;s Conduit Street": ("sp-lcs.jpg", "Shopfronts on Lamb's Conduit Street", "Lamb&rsquo;s Conduit Street &middot; Thomas Woodtli, CC BY-SA 2.0"),
       "Lincoln": ("sp-lincoln.jpg", "The west front of Lincoln Cathedral", "Lincoln Cathedral &middot; Colin Smith, CC BY-SA 2.0")}
 RIMG = {
- "Red Lion &amp; Sun": [("r-rls-1.jpg", "The beer garden and front door of the Red Lion and Sun in Highgate"), ("r-rls-2.jpg", "The Red Lion and Sun pub sign"),
-                         ("r-rls-3.jpg", "Ravioli with green oil at the Red Lion and Sun"), ("r-rls-4.jpg", "Tomato soup and toast at the Red Lion and Sun")],
- "Noble Rot": [("r-lcs.jpg", "Cafe tables along Lamb's Conduit Street"), ("r-lcs2.jpg", "Lamb's Conduit Street in Bloomsbury")],
- "The Wrestlers": [("r-wr-1.jpg", "The Wrestlers pub in Highgate at dusk"), ("r-wr-2.jpg", "The front of The Wrestlers in Highgate")],
+ "Red Lion &amp; Sun": [("r-rls-1.jpg", "Roast beef and Yorkshire pudding by the open fire at the Red Lion and Sun"), ("r-rls-2.jpg", "A spaniel in the open front door of the Red Lion and Sun"),
+                         ("r-rls-3.jpg", "The Red Lion and Sun and its front garden tables in the sun"), ("r-rls-4.jpg", "Oysters, lemon and a pint of stout at the Red Lion and Sun")],
+ "Noble Rot": [("r-noble-1.jpg", "Red banquettes and set tables in the dining room at Noble Rot"), ("r-noble-2.jpg", "The open fire in the bar at Noble Rot"),
+               ("r-noble-3.jpg", "Burgundy bottles lit on the back bar at Noble Rot"), ("r-noble-4.jpg", "A candlelit table for two under prints at Noble Rot")],
+ "The Tamil Prince": [("r-tamil-1.jpg", "Whole fried fish, dosa and prawns on the table at The Tamil Prince"), ("r-tamil-2.jpg", "A full spread of curries and breads at The Tamil Prince"),
+                      ("r-tamil-3.jpg", "The teal dining room at The Tamil Prince"), ("r-tamil-4.jpg", "Bar stools at the window counter of The Tamil Prince")],
+ "The Wrestlers": [("r-wr-1.jpg", "A table by the inglenook fire at The Wrestlers"), ("r-wr-2.jpg", "The bar and hand pumps at The Wrestlers"),
+                   ("r-wr-3.jpg", "Ale pump clips on the bar at The Wrestlers"), ("r-wr-4.jpg", "Sun through the leaded windows of The Wrestlers")],
  "The Southampton Arms": [("r-sa-1.jpg", "The Ale, Cider, Meat sign on the Southampton Arms"), ("r-sa-2.jpg", "The front of the Southampton Arms on Highgate Road")],
+ "The terrace at Highgate": [("r-hgt-1.jpg", "The 18th green at Highgate Golf Club in golden hour"), ("r-hgt-2.jpg", "The 18th fairway running up to the clubhouse at Highgate"),
+                             ("r-hgt-3.jpg", "A golfer walking a Highgate fairway in evening light")],
 }
-RCRED = {"Red Lion &amp; Sun": "Photos: Reading Tom (CC BY 2.0) and Ewan Munro (CC BY-SA 2.0)",
-         "Noble Rot": "Lamb&rsquo;s Conduit Street &middot; Christine Johnstone and Chris Whippet, CC BY-SA 2.0",
-         "The Wrestlers": "Photos: Ewan Munro (CC BY-SA 2.0) and Reading Tom (CC BY 2.0)",
+RCRED = {"Red Lion &amp; Sun": "Photos: Red Lion &amp; Sun",
+         "Noble Rot": "Photos: Noble Rot",
+         "The Tamil Prince": "Photos: The Tamil Prince &middot; Breakfast is weekends only, 8:30 to 10:30am.",
+         "The Wrestlers": "Photos: The Wrestlers",
          "The Southampton Arms": "Photos: Ewan Munro, CC BY-SA 2.0",
-         "The Tamil Prince": "Breakfast is weekends only, 8:30 to 10:30am."}
+         "The terrace at Highgate": "Photos: Highgate Golf Club"}
+HO = {"Urban Golf": ("sp-urban.jpg", "A golfer at address in front of a simulator screen at Urban Golf", "Urban Golf"),
+      "Coal Drops Yard": ("sp-cdy.jpg", "The kissing roofs over Coal Drops Yard at King's Cross", "Coal Drops Yard &middot; ClemRutter, CC BY-SA 4.0"),
+      "London Museum": ("sp-museum.jpg", "The domed hall of the new London Museum in the old General Market at West Smithfield", "London Museum")}
+
+
+def hoimg(n):
+    f, a, c = HO[n]
+    return f'<figure style="margin:0 0 10px"><img src="{IMG}/{f}" alt="{a}" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;display:block" /><figcaption class="gg-cap">{c}</figcaption></figure>'
+
 
 
 def after():
@@ -114,13 +146,10 @@ def after():
     def q(t):  # quote Jon's line, keep our mono note outside the quote marks
         i = t.find('<span class="gg-facts"')
         return f"&ldquo;{t}&rdquo;" if i < 0 else f"&ldquo;{t[:i]}&rdquo;{t[i:]}"
-    ho = "".join(f'<div class="gg-spot"><b>{n}</b><span class="w">{w}</span><span class="t">{q(t)}</span></div>' for n, w, t in dict(AFTER)["Hang out"])
+    ho = "".join(f'<div class="gg-spot">{hoimg(n)}<b>{n}</b><span class="w">{w}</span><span class="t">{q(t)}</span></div>' for n, w, t in dict(AFTER)["Hang out"])
     vi = "".join(f'<div class="gg-spot">{spimg(n)}<b>{n}</b><span class="w">{w}</span><span class="t">{q(t)}</span></div>' for n, w, t in dict(AFTER)["Visit"])
     return ('<div class="gg-rests">' + "".join(rows) + '</div>'
             '<div class="gg-col" style="margin-top:30px"><h3>Hang out</h3><div class="gg-cols" style="margin-top:0">' + ho + '</div></div>'
-            + band([("b-cdy.jpg", "The kissing roofs over Coal Drops Yard at King's Cross", "Coal Drops Yard &middot; ClemRutter, CC BY-SA 4.0"),
-                    ("b-gm.jpg", "The General Market building at Smithfield, the London Museum's new home", "The General Market, Smithfield &middot; Jim Osley, CC BY-SA 2.0"),
-                    ("b-lincwall.jpg", "The wall walk around Lincoln Castle", "Lincoln Castle walls &middot; David Hawgood, CC BY-SA 2.0")])
             + '<div class="gg-col" style="margin-top:30px"><h3>Visit</h3><div class="gg-cols" style="margin-top:0">' + vi + '</div></div>')
 
 
@@ -156,12 +185,36 @@ IV = [
 ]
 IVB = {
  "The game and you": [("b-rnd1.jpg", "Rolling links fairways at Royal North Devon", f"Royal North Devon &middot; {BI}"),
-                      ("b-rndg.jpg", "Golfers crossing Northam Burrows toward the sea", "Northam Burrows &middot; Gary Rogers, CC BY-SA 2.0"),
-                      ("b-rndc.jpg", "The links at Royal North Devon under a pale sky", "Royal North Devon &middot; Barrowbob, CC0")],
- "Your people": [("b-firsttee.jpg", "Four golfers with carry bags on a links at sunrise", "First tee &middot; Sounder"),
-                 ("b-trevose.jpg", "A golfer in an olive Sounder polo on a links", "Trevose &middot; Sounder"),
-                 ("b-pacmach.jpg", "A golfer in a red Pac Mach jacket and beanie on a beach at dusk", "Pac Mach &middot; Sounder")],
+                      ("b-rnd-s.jpg", "Two golfers carrying their bags across a links at sunset", "Westward Ho! &middot; Sounder"),
+                      ("b-links-s.jpg", "Mist over links ground at dawn", "A Devon links at dawn &middot; Sounder")],
+ "Your people": [("b-urban-1.jpg", "Friends on the sofas in front of a simulator screen at Urban Golf", "Urban Golf"),
+                 ("b-firsttee.jpg", "Four golfers with carry bags on a links at sunrise", "First tee &middot; Sounder"),
+                 ("b-urban-4.jpg", "Pints being poured at the Urban Golf bar", "Urban Golf")],
+ "Your style": [("b-trevose.jpg", "A golfer in an olive Sounder polo on a links", "Trevose &middot; Sounder"),
+                ("b-pacmach.jpg", "A golfer in a red Pac Mach jacket and beanie on a beach at dusk", "Pac Mach &middot; Sounder")],
 }
+# green pull quotes inside the interview, after these groups (Jon's words, verbatim)
+IVPQ = {
+ "The game and you": ("Dropped off at the course with my little brother, [to] play 54 holes before mum picked us up when it got dark.", "Jon Davie, on starting out"),
+ "Your people": ("There are literally thousands of clubs like the place I started, where everyone is welcome.", "Jon Davie"),
+ "Your place": ("The half-way house is an honesty bar, which you can visit three times.", "Jon Davie, on Highgate"),
+}
+
+
+def interview():
+    out = []
+    for grp, qs in IV:
+        out.append(f"<h3>{grp}</h3>")
+        for q, a, who in qs:
+            out.append(f'<div class="gg-q">{q}</div><div class="gg-a">' + "".join(f"<p>{p}</p>" for p in a) + "</div>")
+        if grp in IVB:
+            b = band(IVB[grp])
+            if len(IVB[grp]) == 2:
+                b = b.replace('class="gg-band"', 'class="gg-band" style="grid-template-columns:repeat(2,minmax(0,1fr))"', 1)
+            out.append(b)
+        if grp in IVPQ:
+            out.append(pq(*IVPQ[grp]))
+    return '<div class="gg-iv">' + "".join(out) + "</div>"
 
 
 # ---------- FAVORITE PIECES ----------
@@ -169,7 +222,7 @@ SU = "https://soundergolf.com/en-us/products/"
 PIECES = [
  ("grenson", "the-sounder-x-grenson-golf-shoe", "Sounder x Grenson Golf Shoe", "$659", None, True,
   "Hand-made by Grenson in Northampton: Goodyear welted, leather sole. White and tan, both sold out in every size."),
- ("eden", "eden-base-layer-with-pointelle-star-mid-grey-melange", "Eden Knit, Mid Grey", "$100", "$167", False,
+ ("eden", "eden-base-layer-with-pointelle-star-mid-grey-melange", "Eden Knit, Mid Grey", "$100", "$166", False,
   "Jon wears it as a base layer. Cotton and cashmere, with the pointelle star on the chest."),
  ("bag", "the-sounder-golf-bag-olive-tan", "The Sounder Golf Bag", "$526", None, True,
   "Waxed canvas and Italian veg-tanned leather, made in England in small batches. Four colorways, all sold out."),
@@ -212,7 +265,7 @@ def head_top():
     og = f"https://thegrassyissue.com{IMG}/og.jpg"
     blocks = [
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC, "url": URL, "image": og,
-         "datePublished": "2026-11-30", "dateModified": "2026-11-30",
+         "datePublished": "2026-12-03", "dateModified": "2026-12-03",
          "author": [{"@type": "Person", "name": "Jon Davie"}],
          "editor": {"@type": "Person", "@id": "https://thegrassyissue.com/about#lenny", "name": "Lenny Harrington", "url": "https://thegrassyissue.com/about"},
          "publisher": {"@type": "Organization", "name": "The Grassy Issue", "url": "https://thegrassyissue.com/"},
@@ -262,32 +315,32 @@ def main(apply_):
   Guest Field Guide No. 02</div>
 
 <header class="drop-header">
-  <div class="gg-kick">Guest Field Guide No. 02 &middot; London &middot; with Sounder</div>
+  <div class="gg-kick">Guest Field Guide No. 02 &middot; London</div>
   <h1>{H1}</h1>
-  <p class="gg-dek">&ldquo;It&rsquo;s all about the trains.&rdquo;</p>
-<!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; Updated November 30, 2026</p><!--/TGI-BY-->
+  <p class="gg-dek">&ldquo;It&rsquo;s all about the trains.&rdquo; Jon Davie of Sounder on the courses, pubs and people that make up his London golf.</p>
+<!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; Updated December 3, 2026</p><!--/TGI-BY-->
   <div class="drop-meta">
-    <span>Guide: Jon Davie, Sounder</span><span class="dot"></span>
-    <span>5 courses &middot; 12 spots &middot; 1 interview</span>
+    <span>5 courses</span><span class="dot"></span><span>12 spots</span><span class="dot"></span><span>1 interview</span>
   </div>
 </header>
 
 <div class="drop-hero"><div class="drop-hero-img"><img src="{IMG}/hero.jpg" alt="Wooden footbridges across the heather at The Addington in evening light" fetchpriority="high" /></div></div>
 
-<section class="products" style="margin-top:8px;">
-  <div class="writeup-body" style="max-width:760px">
+<section class="products gg-top" style="margin-top:8px;">
+  <div class="gg-idea">
     <div class="drop-tag grass">The Idea</div>
     <p><strong>We hand our Field Guide to the people who make the clothes.</strong> Each Guest Field Guide is a city told by an independent golf brand: the courses they play, where they eat after, what they wear, and an interview about the game. They write it; we edit, check the facts and lay it out. No one paid for this.</p>
     <p><strong>No. 02 is London, by Sounder.</strong> Sounder is a London brand started by Cathal McAteer, who founded the menswear label Folk, and James Day, a former PGA professional who opened Urban Golf. They launched in 2021. Jon Davie plays in their regular group, and he wrote this guide. His words below are his own, trimmed for length; square brackets are ours.</p>
   </div>
-  <div class="gg-guides" style="margin-top:34px">
-    <div class="gg-two"><figure style="margin:0"><img src="{IMG}/guide-a.jpg" alt="A golfer in a navy Sounder knit and red beanie carrying his bag through a London street with a small dog" loading="lazy" /><div class="cap">Off to play &middot; Sounder</div></figure>
-    <figure style="margin:0"><img src="{IMG}/guide-b.jpg" alt="A golfer in a striped Sounder polo carrying his bag past a red flag" loading="lazy" /><div class="cap">On the course &middot; Sounder</div></figure></div>
-    <div>
+  <div class="gg-guide2">
+    <figure><img src="{IMG}/guide-a.jpg" alt="A golfer in a navy Sounder knit and red beanie carrying his bag through a London street with a small dog" loading="lazy" /><figcaption>Off to play &middot; Sounder</figcaption></figure>
+    <figure><img src="{IMG}/guide-b.jpg" alt="A golfer in a striped Sounder polo carrying his bag past a red flag" loading="lazy" /><figcaption>On the course &middot; Sounder</figcaption></figure>
+    <div class="gg-gtext">
       <div class="drop-tag grass">Your Guide</div>
       <h3>Jon Davie, Sounder</h3>
-      <p style="font-size:16.5px;line-height:1.7;margin:0 0 10px">&ldquo;Highgate is perfect for a midweek after-work round in the summer. It&rsquo;s close enough to leave the car and walk home.&rdquo;</p>
-      <p style="font-size:15px;line-height:1.65;opacity:.8;margin:0">Jon learned the game at a small club in Devon, lapsed in his twenties and came back in his thirties. He plays to an 8, walks every round and keeps a Scotty Cameron Studio 2.5 in the bag. <a href="https://www.instagram.com/soundergolf/" target="_blank" rel="noopener">@soundergolf</a> &middot; <a href="https://soundergolf.com/en-us" target="_blank" rel="noopener">soundergolf.com</a></p>
+      <p class="gg-gq">&ldquo;Highgate is perfect for a midweek after-work round in the summer. It&rsquo;s close enough to leave the car and walk home.&rdquo;</p>
+      <p class="gg-gb">Jon learned the game at a small club in Devon, lapsed in his twenties and came back in his thirties. He plays to an 8, walks every round and keeps a Scotty Cameron Studio 2.5 in the bag.</p>
+      <p class="gg-gl"><a href="https://www.instagram.com/soundergolf/" target="_blank" rel="noopener">@soundergolf</a> &middot; <a href="https://soundergolf.com/en-us" target="_blank" rel="noopener">soundergolf.com</a></p>
     </div>
   </div>
 </section>
@@ -301,6 +354,9 @@ def main(apply_):
                     '<div class="gg-wrap">' + "".join(course(c) for c in SPECIAL) + "</div>",
                     "<strong>Special days.</strong> Both private, both a train ride out, both with lunch.")
     body += pq("Anything more than 3 hours for a round is considered unacceptable.", "Jon Davie, on Rye")
+    body += ('<section class="products" style="padding-top:0!important;border-top:none">' + band([
+        ("b-rye-air.jpg", "Rye's links from the air, between the beach and the marshes", "Rye from above &middot; Rye Golf Club"),
+        ("b-rye-ch.jpg", "The Rye clubhouse low on the horizon across the links at dusk", "The clubhouse across the links &middot; Rye Golf Club")]).replace('class="gg-band"', 'class="gg-band" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:1100px;margin-left:auto;margin-right:auto"', 1) + '</section>')
     body += section("After the Round", "Where We Eat, Drink and Go", "after", after())
     body += section("Where the Name Came From", "A Club Brand from Connecticut", "name",
                     '<div class="gg-split" style="margin-top:6px"><div class="writeup-body" style="max-width:600px;margin:0!important">'
@@ -314,7 +370,7 @@ def main(apply_):
     body += pq("The best things in life aren&rsquo;t easy, are they?", "Jon Davie, on the Sounder bag")
     body += section("Favorite Pieces", "What Jon Wears Here", "pieces",
                     '<div class="products-grid" data-n="5">' + "\n".join(piece(*p) for p in PIECES) + "</div>",
-                    "<strong>Jon&rsquo;s five.</strong> Our notes. Prices in USD from Sounder&rsquo;s US store, checked November 30, 2026; three are on sale, and the shoe and the bag are sold out for now.")
+                    "<strong>Jon&rsquo;s five.</strong> Our notes. Prices in USD from Sounder&rsquo;s US store, checked December 3, 2026; three are on sale, and the shoe and the bag are sold out for now.")
     body += section("The Bag", "What&rsquo;s in the Bag", "bag",
                     '<div class="gg-split" style="margin-top:6px"><div class="writeup-body" style="max-width:600px;margin:0!important">'
                     '<p><strong>The setup.</strong> &ldquo;Sounder golf bag. Miura CB-57 irons, a ten-year-old TaylorMade M3 driver, Callaway wedges and Scotty Cameron Studio 2.5 putter.&rdquo;</p>'
@@ -329,7 +385,7 @@ def main(apply_):
     <h2 class="products-hdr" id="come-play">Start at Urban Golf</h2>
     <p>Jon&rsquo;s group met at Urban Golf, and it is still Sounder&rsquo;s office and clubhouse. The new St Paul&rsquo;s site was due to open this autumn; watch <a href="https://www.instagram.com/soundergolf/" target="_blank" rel="noopener">@soundergolf</a> and <a href="https://urbangolf.co.uk/" target="_blank" rel="noopener">urbangolf.co.uk</a> for dates.</p>
     <p>If you run a small golf brand and want to write a guide to your city, <a href="/work-with-us">tell us</a>. If we got a detail wrong, tell us that too.</p>
-    <p class="gg-facts" style="margin-top:18px">Photos: Highgate, Royal North Devon and The Addington by Ben Ingham for Sounder; Rye, New Zealand, lifestyle and product photos by Sounder. Via Wikimedia Commons: Rye clubhouse by Julian P Guffogg (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>); Royal North Devon by Barrowbob (CC0); Northam Burrows by Gary Rogers (CC BY-SA 2.0); Red Lion &amp; Sun and The Wrestlers by Reading Tom (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) and Ewan Munro (CC BY-SA 2.0); Southampton Arms by Ewan Munro (CC BY-SA 2.0); Lamb&rsquo;s Conduit Street by Christine Johnstone, Chris Whippet and Thomas Woodtli (CC BY-SA 2.0); Coal Drops Yard by ClemRutter (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); the General Market, Smithfield by Jim Osley (CC BY-SA 2.0); Highgate Men&rsquo;s Pond by Bloodholds (CC BY-SA 4.0) and Poliphilo (CC0); Lincoln Cathedral by Colin Smith and Lincoln Castle by David Hawgood (CC BY-SA 2.0). Cropped.</p>
+    <p class="gg-facts" style="margin-top:18px">Photos: Highgate, Royal North Devon and The Addington by Ben Ingham for Sounder; Rye, New Zealand, Devon, lifestyle and product photos by Sounder. From the venues&rsquo; own sites: Highgate Golf Club, Rye Golf Club, Red Lion &amp; Sun, Noble Rot, The Tamil Prince, The Wrestlers, Urban Golf and London Museum. Via Wikimedia Commons: Southampton Arms by Ewan Munro (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>); Lamb&rsquo;s Conduit Street by Thomas Woodtli (CC BY-SA 2.0); Coal Drops Yard by ClemRutter (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); Highgate Men&rsquo;s Pond by Bloodholds (CC BY-SA 4.0); Lincoln Cathedral by Colin Smith (CC BY-SA 2.0). Cropped.</p>
     <div class="drop-tag grass" style="margin-top:34px">More Like This</div>
     <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:17px">{rel}</ul>
   </div>

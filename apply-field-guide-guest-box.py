@@ -10,17 +10,24 @@ ROOT = pathlib.Path(__file__).resolve().parent
 PAGE = ROOT / "field-guide/index.html"
 M0, M1 = "<!--TGI-GUEST-BOX-->", "<!--/TGI-GUEST-BOX-->"
 C0, C1 = "<!--TGI-GUEST-BOX-CSS-->", "<!--/TGI-GUEST-BOX-CSS-->"
-GUIDE = {
-    "url": "/drops/guest-field-guide-san-francisco-sloat",
-    "img": "/images/special/sloat-sf-golf2.jpg",
-    "alt": "A golfer in SLOAT lining up a putt on a foggy coastal course at Half Moon Bay",
-    "kicker": "New &middot; Guest Field Guide No. 01",
-    "title": "San Francisco, according to SLOAT.",
-    "dek": "The founders of SLOAT on the courses they play, where they eat after, and an interview. A new city with a new brand each time.",
-}
+GUIDES = [
+    {"url": "/drops/guest-field-guide-san-francisco-sloat",
+     "img": "/images/special/sloat-sf-golf2.jpg",
+     "alt": "A golfer in SLOAT lining up a putt on a foggy coastal course at Half Moon Bay",
+     "kicker": "Guest Field Guide No. 01",
+     "title": "San Francisco, according to SLOAT.",
+     "dek": "The founders of SLOAT on the courses they play, where they eat after, and an interview. A new city with a new brand each time."},
+    # Lenny, 3 Dec 2026: "add it to the field guide under SLOAT"
+    {"url": "/drops/guest-field-guide-london-sounder",
+     "img": "/images/special/sounder-london.jpg",
+     "alt": "Wooden footbridges across the heather at The Addington in evening light",
+     "kicker": "New &middot; Guest Field Guide No. 02",
+     "title": "London, according to Sounder.",
+     "dek": "Jon Davie of Sounder on golf by train, a country membership in Devon, the pubs after the round, and an interview."},
+]
 CSS = ('<style>.ggb-wrap{max-width:1400px;margin:0 auto;padding:22px 32px 6px}'
        '.ggb{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:22px;border:.5px solid var(--ink);background:#efe9dc;text-decoration:none;color:inherit}'
-       '.ggb:hover{background:#e8e1d2}.ggb img{width:200px;height:118px;object-fit:cover;display:block}'
+       '.ggb:hover{background:#e8e1d2}.ggb+.ggb{margin-top:10px}.ggb img{width:200px;height:118px;object-fit:cover;display:block}'
        '.ggb-k{font:500 9.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#2D4A2B}'
        '.ggb-t{font-family:var(--serif);font-size:22px;line-height:1.15;margin:4px 0}'
        '.ggb-d{font-size:14px;line-height:1.45;opacity:.8;margin:0}'
@@ -29,10 +36,10 @@ CSS = ('<style>.ggb-wrap{max-width:1400px;margin:0 auto;padding:22px 32px 6px}'
 
 
 def box():
-    g = GUIDE
-    return (f'{M0}<div class="ggb-wrap"><a class="ggb" href="{g["url"]}"><img src="{g["img"]}" alt="{g["alt"]}" loading="lazy" />'
-            f'<div><div class="ggb-k">{g["kicker"]}</div><div class="ggb-t">{g["title"]}</div><p class="ggb-d">{g["dek"]}</p></div>'
-            f'<span class="ggb-go">Read it &rarr;</span></a></div>{M1}\n')
+    cards = "".join(f'<a class="ggb" href="{g["url"]}"><img src="{g["img"]}" alt="{g["alt"]}" loading="lazy" />'
+                    f'<div><div class="ggb-k">{g["kicker"]}</div><div class="ggb-t">{g["title"]}</div><p class="ggb-d">{g["dek"]}</p></div>'
+                    f'<span class="ggb-go">Read it &rarr;</span></a>' for g in GUIDES)
+    return f'{M0}<div class="ggb-wrap">{cards}</div>{M1}\n'
 
 
 def strip(s, a, b):
@@ -51,8 +58,9 @@ def main(apply_):
     s = s.replace("</head>", C0 + CSS + C1 + "\n</head>", 1)
     i = s.index(anchor)
     s = s[:i] + box() + s[i:]
-    if not (ROOT / GUIDE["img"].lstrip("/")).is_file() or not (ROOT / (GUIDE["url"].lstrip("/") + ".html")).is_file():
-        sys.exit("! image or guide missing")
+    for g in GUIDES:
+        if not (ROOT / g["img"].lstrip("/")).is_file() or not (ROOT / (g["url"].lstrip("/") + ".html")).is_file():
+            sys.exit("! image or guide missing: " + g["url"])
     if not apply_:
         print("  dry run — pass --apply"); return
     PAGE.write_text(s, encoding="utf-8")

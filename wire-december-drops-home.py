@@ -21,7 +21,7 @@ IMGDIR = "december-drops"
 SLIDES = [
     ("card-hero", "A golfer in a Sentinel watch cap chipping on a Sheep Ranch fairway at golden hour",
      "Drops &amp; Brands", "December Drops",
-     "Sentinel's Basecamp, Srixon &times; Manors, Seamus, Malbon and Oakley &times; Metalwood. 33 picks."),
+     "Sentinel's Basecamp, Srixon \u00d7 Manors, Seamus, Malbon and Oakley \u00d7 Metalwood. 33 picks."),
     ("man-a", "A red-sleeved arm gripping a Srixon x Manors ZXi5+ iron on the grass",
      "Srixon &times; Manors \u00b7 $1,999.99", "ZXi5+ Irons, Limited Edition",
      "Srixon's forged irons with a Manors laser-etched pattern."),
