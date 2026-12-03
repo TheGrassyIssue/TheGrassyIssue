@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""build-three-brands-dec.py — Three brands for December, 1 Dec 2026: Après-Golf x Tremont (6), Caddie Brothers (5), Goatlane (8).
-Lenny named Après x Tremont and Caddie Brothers, chose Goatlane for slot three; said 'build it' without picks, so picks are ours (Caddie calendar left out: real-player photos; R&D tee left out: print-on-demand).
-Cloned from build-three-brands-dec.py.
-Sources: brand products.json (prices/stock Nov 30-Dec 1), goatlane.com/pages/about, instagram.com/caddiebrothers bio, apresgolf.com product copy.
+"""build-three-brands-vol3.py — Three more brands for December, 3 Dec 2026: swang (10), EGLZ Golf (8), Mulligan's Country Club (38).
+Lenny named the three stores and said 'build it' after the options sheet. Left out: swang Lil Shirt (women's fit), Mulligan's Harry Potter-fabric
+headcover set, Heidi Gardner signature cap; swang Bare Minimum folded into Full Kit. Cloned from build-three-brands-dec.py.
+Sources: swang.golf product pages, eglzgolf.com products.json + /pages/about, mulliganscountryclub.com product pages + /clubhouse (Dec 3);
+Black Enterprise (Jul 31 2026) for swang founders + quote; Kansas City magazine (Apr 11 2026) for Max Ledom + quote.
 """
 import html as H
 import json
