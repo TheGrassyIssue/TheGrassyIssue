@@ -18,16 +18,16 @@ TITLE = "What&rsquo;s in My Golf Closet: 43 Pieces I Actually Wear and Play"
 CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "whats-in-my-golf-closet"
 
-SLIDES = [
+SLIDES = [  # Lenny, 4 Dec: lead with the MacKenzie bag
+    ("pmackenzie-1", "Lenny's MacKenzie golf bag with a Wild Spring Dunes bag tag",
+     "MacKenzie", "Golf Bag, monogrammed LH",
+     "Handmade since 1985, with my initials on the strap."),
     ("card-hero", "Lenny's Gumtree Made in Manhattan driver headcover and Gumtree knit cover in his golf bag",
      "The Edit", "What&rsquo;s in My Golf Closet",
      "Everything I actually wear and play, photographed in the backyard: 42 pieces and six favorites."),
     ("pteryllium-1", "Lenny's grandfather's 1997 Scotty Cameron Newport Teryllium putter",
      "Scotty Cameron", "Newport Teryllium, 1997",
      "My grandfather&rsquo;s putter, and the one thing I&rsquo;m grabbing if the house is on fire."),
-    ("pmackenzie-1", "Lenny's MacKenzie golf bag with a Wild Spring Dunes bag tag",
-     "MacKenzie", "Golf Bag, monogrammed LH",
-     "Handmade since 1985, with my initials on the strap."),
     ("pbogey-1", "Scotty Cameron Bogey Monster putter cover",
      "Scotty Cameron", "The Bogey Monster",
      "A gift from my wife, and a very special item."),
