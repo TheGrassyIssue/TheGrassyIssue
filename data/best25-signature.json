@@ -1116,5 +1116,125 @@
    ],
    "made_to_order": false
   }
+ ],
+ "nation-golf": [
+  {
+   "title": "The Chairman Hard Collar",
+   "url": "https://nationgolfco.com/products/the-chairman-hard-collar",
+   "price": "$73",
+   "category": "apparel",
+   "in_stock": true,
+   "frames": [
+    "/images/nation-golf/pn6-1.jpg",
+    "/images/nation-golf/pn6-2.jpg",
+    "/images/nation-golf/pn6-3.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "Pure White Tour Visor",
+   "url": "https://nationgolfco.com/products/the-tour-visor-in-bone-white",
+   "price": "$35",
+   "category": "headwear",
+   "in_stock": true,
+   "frames": [
+    "/images/nation-golf/pn47-1.jpg",
+    "/images/nation-golf/pn47-2.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "The Perfecto Cord-Tac Golf Grip, Teal",
+   "url": "https://nationgolfco.com/products/the-perfecto-cord-tac-golf-grip",
+   "price": "$11",
+   "category": "accessory",
+   "in_stock": true,
+   "frames": [
+    "/images/nation-golf/pn33-1.jpg",
+    "/images/nation-golf/pn33-2.jpg"
+   ],
+   "made_to_order": false
+  }
+ ],
+ "sloat": [
+  {
+   "title": "Organic Ventile Jacket",
+   "url": "https://sloat.cc/products/mens-ventile-windbreaker",
+   "price": "$595",
+   "category": "outerwear",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/sl1-1.jpg",
+    "/images/indie25/sig/sl1-3.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "Merino Polo",
+   "url": "https://sloat.cc/products/mens-merino-wool-golf-polo",
+   "price": "$215",
+   "category": "apparel",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/sl2-1.jpg",
+    "/images/indie25/sig/sl2-2.jpg",
+    "/images/indie25/sig/sl2-3.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "Organic Cotton Caddie Pant",
+   "url": "https://sloat.cc/products/organic-cotton-caddie-pant",
+   "price": "$195",
+   "category": "apparel",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/sl3-1.jpg",
+    "/images/indie25/sig/sl3-2.jpg",
+    "/images/indie25/sig/sl3-3.jpg"
+   ],
+   "made_to_order": false
+  }
+ ],
+ "sugarloaf-social-club": [
+  {
+   "title": "SSC x Skins Game Club Stripe Polo",
+   "url": "https://www.sugarloafsocialclub.com/products/ssc-x-skins-game-club-stripe-polo",
+   "price": "$95",
+   "category": "apparel",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/ss1-1.jpg",
+    "/images/indie25/sig/ss1-2.jpg",
+    "/images/indie25/sig/ss1-3.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "SSC x Skins Game Fluff Driver Headcover",
+   "url": "https://www.sugarloafsocialclub.com/products/ssc-x-skins-game-fluff-driver-headcover",
+   "price": "$75",
+   "category": "headcover",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/ss2-1.jpg",
+    "/images/indie25/sig/ss2-2.jpg",
+    "/images/indie25/sig/ss2-3.jpg"
+   ],
+   "made_to_order": false
+  },
+  {
+   "title": "SSC x Skins Game Tech Vest",
+   "url": "https://www.sugarloafsocialclub.com/products/ssc-x-skins-game-tech-vest",
+   "price": "$115",
+   "category": "outerwear",
+   "in_stock": true,
+   "frames": [
+    "/images/indie25/sig/ss3-1.jpg",
+    "/images/indie25/sig/ss3-2.jpg",
+    "/images/indie25/sig/ss3-3.jpg"
+   ],
+   "made_to_order": false
+  }
  ]
 }

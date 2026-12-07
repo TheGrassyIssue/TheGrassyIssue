@@ -40,7 +40,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # minority outside investment (Manors, 25 Sep 2026). The method copy names it.
 RANKS = ("independent", "editor-pick")
 N_TOP = 25
-YEAR = 2026
+YEAR = 2026  # overridden below for monthly editions
 SLUG = "best-independent-golf-brands"
 URL = f"/brands/{SLUG}"
 OUT = os.path.join(ROOT, "brands", SLUG + ".html")
@@ -69,6 +69,55 @@ def posts(slug):
 # EDITORIAL ORDER (Lenny, 6 Oct 2026): the list is now our picks, informed by coverage, in the order in
 # data/best25-order.json. Every brand on it must still carry a status in RANKS and an owner line.
 ORDER = json.load(open(os.path.join(ROOT, "data", "best25-order.json"), encoding="utf-8"))["order"]
+
+# ---------------------------------------------------------------- MONTHLY EDITIONS (Lenny, 6 Dec 2026)
+# "I would like to create a better running list of the best 25 brands of x month and make that a more reoccuring
+# page." Editor's picks guided by a published signals checklist; one URL always shows the current month; each past
+# edition is frozen at /indie-25/<id>; entries show rank movement and a "this month" line. First monthly: Jan 2027.
+# An edition is data/indie25/editions/<id>.json: {id, label, kind: monthly|annual, published: YYYY-MM-DD,
+# order: [25 slugs], why: {slug: "one or two sentences"}}. The live page uses the newest edition whose published
+# date has arrived; drafts live in data/indie25/drafts/ and never publish. INDIE25_EDITION=<id> forces one,
+# INDIE25_ARCHIVE=1 renders the frozen archive copy (no live prices) to /indie-25/<id>.html.
+import glob as _glob
+ED_DIR = os.path.join(ROOT, "data", "indie25", "editions")
+EDS = sorted((json.load(open(f, encoding="utf-8")) for f in _glob.glob(os.path.join(ED_DIR, "*.json"))),
+             key=lambda e: e["published"])
+_today = datetime.date.today().isoformat()
+_want = os.environ.get("INDIE25_EDITION") or os.environ.get("INDIE25_DRAFT")
+if os.environ.get("INDIE25_DRAFT"):
+    EDS = EDS + [json.load(open(os.path.join(ROOT, "data", "indie25", "drafts", _want + ".json"), encoding="utf-8"))]
+LIVE = [e for e in EDS if e["published"] <= _today or e["id"] == _want]
+ED = next((e for e in EDS if e["id"] == _want), None) if _want else (LIVE[-1] if LIVE else None)
+ARCHIVE = os.environ.get("INDIE25_ARCHIVE") == "1"
+PREV = None
+if ED:
+    _i = EDS.index(ED)
+    PREV = EDS[_i - 1] if _i > 0 else None
+    ORDER = ED["order"]
+MONTHLY = bool(ED and ED.get("kind") == "monthly")
+WHY = (ED or {}).get("why", {})
+_prev_rank = {s_: i for i, s_ in enumerate((PREV or {}).get("order", []), 1)}
+def movement(s_, i):
+    if not PREV:
+        return ""
+    if s_ not in _prev_rank:
+        return '<span class="rk-mv new">New</span>'
+    d = _prev_rank[s_] - i
+    if d > 0: return f'<span class="rk-mv up">&#9650;{d}</span>'
+    if d < 0: return f'<span class="rk-mv dn">&#9660;{-d}</span>'
+    return '<span class="rk-mv eq">&mdash;</span>'
+LABEL = ED["label"] if ED else str(YEAR)
+if MONTHLY:
+    YEAR = int(ED["published"][:4])
+if ARCHIVE:
+    if not ED:
+        raise SystemExit("INDIE25_ARCHIVE needs an edition")
+    URL = f"/indie-25/{ED['id']}"
+    OUT = os.path.join(ROOT, "indie-25", ED["id"] + ".html")
+PAST = [e for e in LIVE if ED and e["id"] != ED["id"]][::-1]   # newest first
+DRAFT = bool(os.environ.get("INDIE25_DRAFT"))
+if DRAFT:   # preview only: never touches the live page or brand pages
+    OUT = os.path.join(ROOT, "research", "indie25", f"preview-{ED['id']}.html")
 for s_ in ORDER:
     if s_ not in brands or not ind.get(s_) or ind[s_].get("status") not in RANKS:
         raise SystemExit(f"{s_}: in best25-order.json but not a brand with a RANKS status in independence.json")
@@ -145,16 +194,7 @@ CSS = """<style>
 #bi .bi-how h2,#bi .bi-faq h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;letter-spacing:-.01em;margin:0 0 12px}
 #bi .bi-how p{font-size:16.5px;line-height:1.62;margin:0 0 14px}
 #bi .bi-list{list-style:none;margin:46px 0 0;padding:0}
-#bi .rk{display:grid;grid-template-columns:86px 260px 1fr;gap:26px;align-items:start;padding:28px 0;border-top:1px solid var(--bx-rule)}
-#bi .rk:first-child{border-top:1px solid var(--bx-ink)}
-#bi .rk-n{font-family:var(--bx-serif,Georgia,serif);font-size:58px;line-height:.9;letter-spacing:-.03em}
-#bi .rk-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--bx-paper2,#ECE8DF)}
-#bi .rk-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-#bi .rk-img:hover img{transform:scale(1.03)}
-#bi .rk h2{font-family:var(--bx-serif,Georgia,serif);font-size:28px;letter-spacing:-.015em;margin:0 0 6px;line-height:1.1}
-#bi .rk h2 a{color:inherit;text-decoration:none}
-#bi .rk-meta{font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--bx-ink60);margin-bottom:12px}
-#bi .rk-meta b{color:var(--bx-ink);font-weight:600}
+#bi .rk{display:block;padding:0 0 64px}
 #bi .rk p{font-size:16px;line-height:1.58;margin:0 0 9px;max-width:56ch}
 #bi .rk-own{color:var(--bx-ink60)}
 #bi .rk-go{display:inline-block;margin-top:6px;font-family:var(--bx-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
@@ -176,14 +216,10 @@ CSS = """<style>
 #bi .bi-intro a{color:inherit;border-bottom:1px solid currentColor;text-decoration:none}
 #bi .bi-back{margin-top:40px;font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
 #bi .bi-back a{color:inherit}
-@media(max-width:760px){#bi .rk{grid-template-columns:52px 1fr;gap:16px}#bi .rk-n{font-size:40px}
- #bi .rk-img{grid-column:2;position:static;aspect-ratio:4/3}#bi .rk-body{grid-column:2}}
 /*TGI-B25-DENSE*/
 @media(min-width:880px){#bi .bi-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px;align-items:start}
  #bi .bi-top .bi-intro,#bi .bi-top .bi-how{max-width:none}
  #bi .bi-top .bi-how{margin:4px 0 0;padding:20px 24px 8px;border:1px solid var(--bx-rule);border-top:2px solid var(--bx-ink);background:rgba(255,255,255,.35)}}
-@media(min-width:761px){#bi .rk{grid-template-columns:72px minmax(220px,320px) 1fr;gap:28px}
-#bi .rk-img{aspect-ratio:4/5}}
 #bi .rk p{max-width:none}
 #bi .sig{max-width:none}
 #bi .bi-list{margin-top:36px}
@@ -214,6 +250,54 @@ CSS = """<style>
 @media(max-width:900px){#bi .pg-arw{opacity:.85}}
 @media(max-width:760px){#bi .sig{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#bi .sig-t{font-size:12px}}
 @media(max-width:480px){#bi .sig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bi .bi-arch{margin:0 0 18px;padding:10px 14px;border:1px solid var(--bx-ink);font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+#bi .bi-arch a{color:inherit;border-bottom:1px solid currentColor;text-decoration:none;margin-left:6px}
+#bi .bi-past{max-width:64ch;margin:50px 0 0;border-top:1px solid var(--bx-ink);padding-top:22px}#bi .bi-past h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;margin:0 0 10px}
+#bi .bi-past ul{list-style:none;margin:0;padding:0;columns:2}#bi .bi-past li{padding:5px 0;font-size:16px}#bi .bi-past a{color:inherit;border-bottom:1px solid rgba(20,20,20,.3);text-decoration:none}
+/*TGI-B25-HERO*/
+#bi .bi-list{counter-reset:none}
+#bi .rk-hero{position:relative;aspect-ratio:3/2;overflow:hidden;background:#1d241c;color:#F4F1EA}
+#bi .rk-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+#bi .rk-hero:hover img{transform:scale(1.025)}
+#bi .rk-hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(14,18,13,.82) 0%,rgba(14,18,13,.5) 26%,rgba(14,18,13,0) 56%)}
+#bi .rk-ov{position:absolute;inset:0;z-index:2;padding:0 34px 30px;display:flex;align-items:flex-end;gap:22px}
+#bi .rk-n{font-family:var(--bx-serif,Georgia,serif);font-size:clamp(64px,9vw,118px);line-height:.78;letter-spacing:-.045em;font-weight:400;flex:none}
+#bi .rk-tt{flex:1;min-width:0;padding-bottom:2px}
+#bi .rk h2{font-family:var(--bx-serif,Georgia,serif);font-size:clamp(30px,4.4vw,54px);line-height:1;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;color:#F4F1EA}
+#bi .rk h2 a{color:inherit;text-decoration:none}
+#bi .rk h2 a::after{content:"";position:absolute;inset:0;z-index:1}
+#bi .rk-meta{font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.82)}
+#bi .rk-mv{display:inline-block;vertical-align:middle;font-family:var(--bx-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;line-height:1;padding:4px 7px;margin:0 0 10px;border:1px solid rgba(244,241,234,.55);color:#F4F1EA}
+#bi .rk-mv.up{background:#2D4A2B;border-color:#2D4A2B}#bi .rk-mv.dn{background:#7E2E21;border-color:#7E2E21}#bi .rk-mv.new{background:#F4F1EA;color:#2D4A2B;border-color:#F4F1EA}
+#bi .rk-body{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:44px;padding:28px 0 26px;border-bottom:1px solid var(--bx-rule)}
+#bi .rk-copy p{font-size:17.5px;line-height:1.62;margin:0 0 14px}
+#bi .rk-why{font-family:var(--bx-serif,Georgia,serif);font-size:21px!important;line-height:1.4!important;margin:0 0 16px!important;letter-spacing:-.005em}
+#bi .rk-why b{display:block;font-family:var(--bx-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#2D4A2B;margin-bottom:8px}
+#bi .rk-side{border-top:2px solid var(--bx-ink);padding-top:14px}
+#bi .rk-side dl{margin:0}
+#bi .rk-side dt{font-family:var(--bx-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bx-ink60);margin:0 0 4px}
+#bi .rk-side dd{margin:0 0 16px;font-size:15px;line-height:1.5}
+#bi .rk-side .rk-go{display:table;margin:0 0 10px}
+#bi .rk-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+#bi .rk-prods .sig-card{border:0;background:#ece8df}
+#bi .rk-prods .pg-frame{display:block}
+#bi .rk-prods .pg-frame img{transition:opacity .2s}
+#bi .rk-prods .pg-frame:hover img{opacity:.92}
+@media(max-width:760px){
+ #bi .rk{padding-bottom:46px}
+ #bi .rk-hero{aspect-ratio:4/3;margin:0 -22px}
+ #bi .rk-ov{padding:0 20px 18px;gap:14px}
+ #bi .rk-n{font-size:64px}
+ #bi .rk h2{font-size:30px;margin-bottom:7px}
+ #bi .rk-meta{font-size:9.5px;letter-spacing:.12em}
+ #bi .rk-body{grid-template-columns:1fr;gap:18px;padding-top:20px}
+ #bi .rk-why{font-size:19px!important}
+ #bi .rk-copy p{font-size:16.5px}
+ #bi .rk-prods{display:flex;gap:10px;margin:16px -22px 0;padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;scrollbar-width:none}
+ #bi .rk-prods::-webkit-scrollbar{display:none}
+ #bi .rk-prods .sig-card{flex:0 0 66%;scroll-snap-align:start}
+ #bi .rk-prods .pg-track{overflow:hidden}
+ #bi .rk-prods .pg-arw,#bi .rk-prods .pg-dots{display:none}}
 </style>"""
 
 # ---------------------------------------------------------------------- copy
@@ -245,6 +329,38 @@ not named its owners publicly.</p>
 <p>The three signature pieces for each brand were chosen from its own store, and prices and stock were read there on
 {asof}. Prices outside the US are shown in the store&rsquo;s currency with an approximate dollar figure.</p>"""
 
+if MONTHLY:
+    _picks = [s_ for s_ in ORDER if ind[s_].get("status") == "editor-pick"]
+    def _pk(s_):
+        nm = esc(plain(brands[s_]["name"])); note = ind[s_].get("pick_note")
+        return f"{nm}, which {note}" if note else nm
+    if not _picks:
+        INDEP_LINE = "Every brand on the list is independent: run by the people who started it or by a family, not a parent company."
+    else:
+        _w = {1: "One is an", 2: "Two are", 3: "Three are", 4: "Four are"}.get(len(_picks), f"{len(_picks)} are")
+        _l = [_pk(x) for x in _picks]
+        _j = _l[0] if len(_l) == 1 else (_l[0] + " and " + _l[1] if len(_l) == 2 else "; ".join(_l[:-1]) + "; and " + _l[-1])
+        INDEP_LINE = ("Almost every brand on the list is independent: run by the people who started it or by a family, not a parent company. "
+                      f"{_w} editor&rsquo;s {'pick' if len(_picks) == 1 else 'picks'} on ownership: {_j}.")
+    INTRO = f"""<p>The {W[N_TOP]} best independent golf brands of {esc(LABEL)} are led by {top10}. This list changes
+every month. It tracks who is doing the most interesting work in independent golf right now: who dropped something
+good, who sold out, who teamed up with whom, and who has a point of view a big brand would never sign off on.</p>
+<p>Each brand comes with a line on what it did this month, its move since the last edition, the three signature
+pieces we would buy first and a link to its page in the Brand Index, where every post we have written about it
+lives. Past editions are archived at the bottom of the page.</p>
+<p>Looking for more than twenty-five? See every <a href="/brands/tag/independent">independent golf brand</a> in the
+Index, or browse <a href="/brands">the full golf brand directory</a>.</p>"""
+    HOW = f"""<h2>How we pick</h2>
+<p>This is an editor&rsquo;s list, guided by the same five signals every month:</p>
+<p><b>New drops.</b> What the brand released this month, and whether it was any good.<br>
+<b>Sell-outs.</b> What went fast, and how fast.<br>
+<b>Collaborations.</b> Who they worked with, inside golf and out.<br>
+<b>Design and point of view.</b> Whether the work looks like anyone else&rsquo;s.<br>
+<b>Our coverage.</b> What we wrote about, played in and bought.</p>
+<p>{INDEP_LINE}
+Rank movement compares each brand with the previous edition. Prices on the signature pieces were read on each
+store on {asof}; prices outside the US carry an approximate dollar figure.</p>"""
+
 # Questions section removed (Lenny, 24 Sep 2026: "remove the questions at the bottom").
 # Kept here unused in case it comes back; the FAQPage schema went with it.
 FAQ = [
@@ -267,41 +383,44 @@ WRITE = json.load(open(os.path.join(ROOT, "data", "best25-writeups.json"), encod
 missing_w = [b["slug"] for b in top if b["slug"] not in WRITE]
 PROFILE = re.compile(r"/drops/(brand-to-know|brand-revisited|brand-to-watch|fella-golf)")
 def sig_html(s_, name):
-    items = SIG.get(s_, [])
+    items = [] if ARCHIVE else SIG.get(s_, [])
     if not items:
         return ""
     cards = []
     for p in items:
         fr = p["frames"]
-        imgs = "".join(f'<div class="pg-frame"><img src="{f}" alt="{esc(name)} {esc(p["title"])}, view {j+1} of {len(fr)}" loading="lazy" width="500" height="625"></div>' for j, f in enumerate(fr))
+        lbl = esc(f'{name} {p["title"]}')
+        imgs = "".join(f'<a class="pg-frame" href="{esc(p["url"])}" target="_blank" rel="noopener" aria-label="Shop the {lbl}"><img src="{f}" alt="{lbl}, view {j+1} of {len(fr)}" loading="lazy" width="500" height="625"></a>' for j, f in enumerate(fr))
         dots = "".join(f'<button class="pg-dot{" on" if j == 0 else ""}" data-i="{j}" aria-label="View image {j+1}"></button>' for j in range(len(fr)))
         ctl = (f'<button class="pg-arw prev" aria-label="Previous image">&#8249;</button><button class="pg-arw next" aria-label="Next image">&#8250;</button>'
-               f'<span class="pg-count">1/{len(fr)}</span><div class="pg-dots">{dots}</div>') if len(fr) > 1 else ""
-        note = " &middot; made to order" if p.get("made_to_order") else ""
-        cards.append(f'<div class="sig-card product-card" data-frames="{len(fr)}"><div class="product-gallery"><div class="pg-track">{imgs}</div>{ctl}</div>'
-                     f'<div class="sig-b"><p class="sig-t">{esc(p["title"])}</p><div class="sig-p">{p["price"]}{note}</div>'
-                     f'<a href="{esc(p["url"])}" target="_blank" rel="noopener">Shop &#8599;</a></div></div>')
-    return f'<div class="sig-h">Three signature pieces</div><div class="sig">{"".join(cards)}</div>'
-
+               f'<div class="pg-dots">{dots}</div>') if len(fr) > 1 else ""
+        cards.append(f'<div class="sig-card product-card" data-frames="{len(fr)}"><div class="product-gallery"><div class="pg-track">{imgs}</div>{ctl}</div></div>')
+    return f'<div class="rk-prods" aria-label="Three signature pieces from {esc(name)}">{"".join(cards)}</div>'
 
 rows = []
+HERO_POS = {}  # optional object-position overrides; crops live in data/indie25/heroes.json
 for i, b in enumerate(top, 1):
     s = b["slug"]
     name = plain(b["name"])
     meta = " &middot; ".join(x for x in (esc(b.get("loc", "").strip("— -")),
                                          esc(", ".join(b.get("cats", [])))) if x)
+    pos = f' style="object-position:{HERO_POS[s]}"' if s in HERO_POS else ""
+    _h = f"/images/indie25/{s}.jpg"
+    hero = _h if os.path.exists(os.path.join(ROOT, _h.lstrip("/"))) else IMG[s]
+    links = ((f'<a class="rk-go" href="{b["url"]}">{"Read our Brand to Know" if PROFILE.search(b.get("url", "")) else "Read our coverage"} &rarr;</a>'
+              if b.get("url", "").startswith("/drops/") else "")
+             + f'<a class="rk-go" href="/brands/{s}">See the brand and all {num(posts(s))} &rarr;</a>')
     rows.append(
-        f'<li class="rk" id="no-{i}"><div class="rk-n">{i:02d}</div>'
-        f'<a class="rk-img" href="/brands/{s}"><img src="{IMG[s]}" alt="{esc(name)}" loading="{"eager" if i < 3 else "lazy"}"'
-        f' width="520" height="390"></a>'
-        f'<div class="rk-body"><h2><a href="/brands/{s}">{esc(name)}</a></h2>'
-        f'<div class="rk-meta">{meta}</div><p class="rk-best"><b>Best for:</b> {BESTFOR.get(s, "")}</p>'
-        f'<p>{esc(WRITE.get(s, b.get("line", "")))}</p>'
-        f'<p class="rk-own">{esc(ind[s]["owner"])}</p>'
-        + (f'<a class="rk-go" href="{b["url"]}">{"Read our Brand to Know" if PROFILE.search(b.get("url", "")) else "Read our coverage"} &rarr;</a> &nbsp; '
-           if b.get("url", "").startswith("/drops/") else "")
-        + f'<a class="rk-go" href="/brands/{s}">See the brand and all {num(posts(s))} &rarr;</a>'
-        + sig_html(s, name) + '</div></li>')
+        f'<li class="rk" id="no-{i}">'
+        f'<div class="rk-hero"><img src="{hero}" alt="{esc(name)}" loading="{"eager" if i < 3 else "lazy"}" width="1500" height="1000"{pos}>'
+        f'<div class="rk-ov"><div class="rk-n">{i:02d}</div><div class="rk-tt">{movement(s, i)}'
+        f'<h2><a href="/brands/{s}">{esc(name)}</a></h2><div class="rk-meta">{meta}</div></div></div></div>'
+        f'<div class="rk-body"><div class="rk-copy">'
+        + (f'<p class="rk-why"><b>This month</b>{WHY[s]}</p>' if WHY.get(s) else "")
+        + f'<p>{esc(WRITE.get(s, b.get("line", "")))}</p></div>'
+        f'<aside class="rk-side"><dl><dt>Best for</dt><dd>{BESTFOR.get(s, "")}</dd>'
+        f'<dt>Ownership</dt><dd>{esc(ind[s]["owner"])}</dd></dl>{links}</aside></div>'
+        + sig_html(s, name) + '</li>')
 
 def frm(s_):
     it = SIG.get(s_, [])
@@ -327,10 +446,15 @@ H1 = f"Our {N_TOP} Best Independent Golf Brands"  # Lenny, 24 Sep 2026
 TITLE = f"Our {N_TOP} Best Independent Golf Brands ({YEAR}) | The Grassy Issue"
 DESC = (f"Our {N_TOP} best independent golf brands for {YEAR}, picked in Austin: founder-run labels making clothes, bags "
         f"and headcovers, with three signature pieces from each.")
+if MONTHLY:
+    H1 = f"The {N_TOP} Best Independent Golf Brands of {LABEL}"
+    TITLE = f"{N_TOP} Best Independent Golf Brands: {LABEL} | The Grassy Issue"
+    DESC = (f"The {N_TOP} best independent golf brands of {LABEL}, ranked in Austin: who dropped, who sold out and who "
+            f"moved, with what each brand did this month.")
 
 schema = {"@context": "https://schema.org", "@graph": [
     {"@type": "CollectionPage", "name": H1, "description": DESC, "url": f"https://thegrassyissue.com{URL}",
-     "dateModified": today.isoformat(), "datePublished": "2026-09-24",
+     "dateModified": today.isoformat(), "datePublished": (ED or {}).get("published", "2026-09-24"),
      "author": {"@type": "Person", "@id": "https://thegrassyissue.com/about#lenny", "name": "Lenny Harrington",
                 "url": "https://thegrassyissue.com/about", "sameAs": ["https://instagram.com/thegrassyissue"]},
      "publisher": {"@type": "Organization", "name": "The Grassy Issue", "url": "https://thegrassyissue.com/"},
@@ -365,10 +489,21 @@ head += ("\n" + f'<script type="application/ld+json">{json.dumps(schema)}</scrip
          + f'\n<meta name="twitter:image" content="{img0}">'
          + "\n" + BXCSS + "\n" + CSS)
 
+if MONTHLY:
+    EYEBROW = f"The Indie 25 &middot; {esc(LABEL)} edition &middot; " + ("Archived" if ARCHIVE else f"Updated {asof}")
+else:
+    EYEBROW = f"The Brand Index &middot; {YEAR} list &middot; " + ("Archived" if ARCHIVE else f"Updated {asof}")
+BANNER = (f'\n  <div class="bi-arch">This is the {esc(LABEL)} edition, kept as it ran. '
+          f'<a href="/brands/{SLUG}">See this month&rsquo;s list &rarr;</a></div>') if ARCHIVE else ""
+def _ed_link(e):
+    t = f"{e['label']} edition" if e.get("kind") == "monthly" else f"The original {e['label']} list"
+    return f'<li><a href="/indie-25/{e["id"]}">{esc(t)}</a></li>'
+PASTHTML = (f'  <section class="bi-past"><h2>Past editions</h2><ul>{"".join(_ed_link(e) for e in PAST)}</ul></section>'
+            if PAST and not ARCHIVE else "")
 faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in FAQ)
 body = f"""<main id="bi">
   <div class="bi-crumb"><a href="/">Feed</a> &nbsp;/&nbsp; <a href="/brands">The Brand Index</a> &nbsp;/&nbsp; Best Independent Golf Brands</div>
-  <div class="bi-eyebrow">The Brand Index &middot; {YEAR} list &middot; Updated {asof}</div>
+  <div class="bi-eyebrow">{EYEBROW}</div>{BANNER}
   <h1>{esc(H1)}</h1>
   <div class="bi-by">By <a href="/about">Lenny Harrington</a>, editor &middot; Austin, Texas</div>
   <div class="bi-top">
@@ -382,6 +517,7 @@ body = f"""<main id="bi">
   <ol class="bi-list">
 {chr(10).join(rows)}
   </ol>
+{PASTHTML}
   <section class="bi-cat">
 <h2>The best independent golf brands by category</h2>
 {BYCAT}
@@ -445,8 +581,18 @@ if missing_w:
 if unchecked:
     print("\n  !! UNCHECKED brands with enough posts to make the list — research ownership, then add to "
           "data/independence.json:\n     " + ", ".join(f"{s} ({posts(s)})" for s in unchecked))
+if "--apply" in sys.argv and (ARCHIVE or DRAFT):
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, "w", encoding="utf-8").write(out)
+    print(f"  archive -> {os.path.relpath(OUT, ROOT)}")
+    raise SystemExit(0)
 if "--apply" in sys.argv:
     open(OUT, "w", encoding="utf-8").write(out)
+    # freeze every past edition at /indie-25/<id> (rebuilt each run so chrome/CSS stay current)
+    import subprocess
+    for e in PAST:
+        subprocess.run([sys.executable, os.path.abspath(__file__), "--apply"], check=True,
+                       env=dict(os.environ, INDIE25_EDITION=e["id"], INDIE25_ARCHIVE="1"))
     # Each ranked brand's own page carries one quiet line back to the list (Lenny, 4 Oct 2026, SEO step 3).
     # Idempotent: the marked block is removed from every brand page first, then re-added for the current top 25.
     RK0, RK1 = "<!--TGI-BEST25-->", "<!--/TGI-BEST25-->"

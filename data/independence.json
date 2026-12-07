@@ -173,12 +173,17 @@
   "owner": "Founded in London in 2019 by school friends Jojo Regan and Luke Davies, who still run it; a 2026 minority round was led by Redrice Ventures.",
   "src": "https://www.golfmonthly.com/news/sir-andy-murray-becomes-latest-big-name-investor-in-rising-golf-brand",
   "why": "Lenny, 25 Sep 2026: 'Manors needs to be on the top 25 list.' Founder-run, but took a VC-led minority round in March 2026, so it is listed as the editor's exception and the page says so.",
-  "img": "/images/best-independent/manors.jpg"
+  "img": "/images/best-independent/manors.jpg",
+  "pick_note": "has taken a minority outside investment"
  },
  "sugarloaf-social-club": {
-  "status": "not",
-  "why": "Acquired by Pro Shop, June 2024.",
-  "src": "https://x.com/chadmumm/status/1805224812257882139"
+  "status": "editor-pick",
+  "monthly_only": true,
+  "owner": "Started in 2011 as a group chat between college roommates; Ian Gilley filed the LLC in 2017. Owned by Pro Shop, Inc. since June 2024.",
+  "src": "https://x.com/chadmumm/status/1805224812257882139",
+  "why": "Lenny, 7 Dec 2026: keep Sugarloaf in the January 2027 Indie 25 as an editor's pick despite Pro Shop ownership, and say so on the page. Previously: Acquired by Pro Shop, June 2024.",
+  "pick_note": "has been owned by Pro Shop, Inc. since 2024",
+  "img": "/images/sugarloaf-autumn/hero.jpg"
  },
  "quiet-golf": {
   "status": "not",
@@ -210,7 +215,8 @@
   "owner": "A Cape Town label whose founders have not named themselves publicly.",
   "src": "https://oddritualgolf.com",
   "why": "Lenny, 6 Oct 2026: 'Remove Random Golf Club and replace with Odd Ritual.' No owner named publicly, so listed as an editor's pick.",
-  "img": "/images/best-independent/odd-ritual.jpg"
+  "img": "/images/best-independent/odd-ritual.jpg",
+  "pick_note": "has not named its owners publicly"
  },
  "cloud-and-wind-golf": {
   "status": "unclear",
@@ -254,5 +260,11 @@
   "owner": "Owned by founder Ryan Engle and co-owner Adam Hawk.",
   "src": "https://nationgolfco.com/pages/our-story",
   "img": "/images/nation-golf/card-hero.jpg"
+ },
+ "sloat": {
+  "status": "independent",
+  "owner": "Founded in San Francisco by Dan Fibiger and Teague Moriarty; launched August 28, 2026.",
+  "src": "https://thegrassyissue.com/drops/brand-to-know-sloat",
+  "img": "/images/sloat/life-2.jpg"
  }
 }

@@ -1,0 +1,95 @@
+{
+ "_note": "Indie 25 entry hero crops (3:2). src defaults to the brand's Best Independent image. fx/fy = crop anchor (0 left/top). Built by build-indie25-heroes.py.",
+ "sentinel-golf": {
+  "src": "research/five-drops-dec/raw/sentinel/ed05.jpg",
+  "fy": 0.55
+ },
+ "metalwood-studio": {
+  "src": "images/metalwood-fw26/btk-hero.jpg",
+  "fx": 0.62
+ },
+ "nation-golf": {
+  "src": "research/nation-golf/raw/s1.jpg"
+ },
+ "fella-golf": {
+  "src": "research/indie25/recent/fella-golf/r1.jpg",
+  "fx": 0.0
+ },
+ "casualist": {
+  "src": "research/indie25/recent/casualist/r1.jpg",
+  "fy": 0.5
+ },
+ "sunday-golf": {
+  "src": "images/sunday-golf/life-4.jpg",
+  "fy": 0.6
+ },
+ "manors": {
+  "src": "research/five-drops-dec/raw/manors/ed02.jpg",
+  "box": [
+   0.5,
+   0,
+   1,
+   1
+  ],
+  "fy": 0.0
+ },
+ "fyfe-golf": {
+  "src": "research/fyfe-gra/look/GRA_On_Course-5.jpg"
+ },
+ "students-golf": {
+  "src": "research/indie25/recent/students-golf/r1.jpg"
+ },
+ "walker-golf-things": {
+  "src": "research/drops-week-dec4/ed/walker/L04.jpg",
+  "fy": 0.25
+ },
+ "seamus": {
+  "src": "research/indie25/recent/seamus/r1.jpg"
+ },
+ "birds-of-condor": {
+  "src": "research/indie25/recent/birds-of-condor/r5.jpg",
+  "fy": 0.15
+ },
+ "devereux-golf": {
+  "src": "research/indie25/recent/devereux-golf/r1.jpg",
+  "fx": 0.35
+ },
+ "vessel": {
+  "src": "research/indie25/recent/vessel/r2.jpg",
+  "fx": 0.8
+ },
+ "ghost-golf": {
+  "src": "research/indie25/recent/ghost-golf/r1.jpg",
+  "fx": 0.45
+ },
+ "mackenzie": {
+  "src": "research/brought-back/raw/mk-ethos.jpg"
+ },
+ "kingfisher-golf": {
+  "src": "research/indie25/recent/kingfisher-golf/r1.jpg",
+  "fy": 0.05
+ },
+ "sounder": {
+  "src": "research/indie25/recent/sounder/r1.jpg"
+ },
+ "mogshade": {
+  "src": "research/indie25/recent/mogshade/r2.jpg"
+ },
+ "left-of-field-golf": {
+  "src": "research/drops-week-dec4/ed/lof/LOFG_Core_28.jpg"
+ },
+ "odd-ritual": {
+  "src": "research/indie25/recent/odd-ritual/r1.jpg"
+ },
+ "mackem-golf": {
+  "src": "research/mackem/life/63.jpg"
+ },
+ "sugarloaf-social-club": {
+  "src": "research/indie25/recent/sugarloaf-social-club/r1.jpg",
+  "fy": 0.2
+ },
+ "sloat": {
+  "src": "images/sloat/life-2.jpg",
+  "fy": 0.2
+ }
+}

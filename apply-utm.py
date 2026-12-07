@@ -47,7 +47,8 @@ SKIP_SUFFIXES = (".gov", ".edu", "myvscloud.com")
 
 PRIVATE = {"ig.html", "instagram-posts.html", "stats.html"}
 DIRS = ["index.html", "about.html", "work-with-us.html", "disclosure.html",
-        "brands", "drops", "events", "feed", "field-guide", "guides"]
+        "brands", "drops", "events", "feed", "field-guide", "guides",
+        "indie-25"]  # Indie 25 monthly archive pages (Dec 2026)
 
 PROTECT = re.compile(r'<script\b.*?</script\s*>|<style\b.*?</style\s*>|<!--.*?-->',
                      re.S | re.I)
@@ -58,7 +59,7 @@ HREF = re.compile(r'(href\s*=\s*")(https?://[^"]+)(")', re.I)
 def campaign_for(rel):
     top = rel.split("/")[0]
     return {
-        "brands": "brand-index", "drops": "editorial", "guides": "muni-guide",
+        "brands": "brand-index", "indie-25": "brand-index", "drops": "editorial", "guides": "muni-guide",
         "field-guide": "field-guide", "events": "events", "feed": "home",
         "index.html": "home", "about.html": "about",
         "work-with-us.html": "work-with-us", "disclosure.html": "disclosure",

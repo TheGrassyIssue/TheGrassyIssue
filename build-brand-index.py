@@ -133,16 +133,29 @@ assert len(set(PICKS)) == len(PICKS), "duplicate slug in PICKS"
 # and image cannot disagree with the page. It spans the whole row, which also
 # keeps the grid even with seven tiles.
 _ind = {k: v for k, v in json.load(open(os.path.join(ROOT, "data", "independence.json"), encoding="utf-8")).items()
-        if isinstance(v, dict) and v.get("status") in ("independent", "editor-pick")}
+        if isinstance(v, dict) and v.get("status") in ("independent", "editor-pick") and not v.get("monthly_only")}
 _men = json.load(open(os.path.join(ROOT, "data", "brand-mentions.json"), encoding="utf-8"))
-_best = sorted((d for d in data if d["slug"] in _ind),
-               key=lambda d: (-len(_men.get(d["slug"], [])), re.sub(r"&[a-z]+;", "", d["name"]).lower()))[:25]
+# Indie 25 (Dec 2026): the tile now follows the live monthly edition's order, so the
+# tile's set, count and image always match /brands/best-independent-golf-brands.
+import glob as _glob, datetime as _dt
+_eds = sorted((json.load(open(f, encoding="utf-8")) for f in _glob.glob(os.path.join(ROOT, "data", "indie25", "editions", "*.json"))),
+              key=lambda e: e["published"])
+_live = [e for e in _eds if e["published"] <= _dt.date.today().isoformat()]
+_bys = {d["slug"]: d for d in data}
+if _live:
+    _ED = _live[-1]
+    _best = [_bys[s] for s in _ED["order"] if s in _bys][:25]
+    _ind.update({s: json.load(open(os.path.join(ROOT, "data", "independence.json"), encoding="utf-8"))[s] for s in _ED["order"] if s not in _ind})
+else:
+    _ED = None
+    _best = sorted((d for d in data if d["slug"] in _ind),
+                   key=lambda d: (-len(_men.get(d["slug"], [])), re.sub(r"&[a-z]+;", "", d["name"]).lower()))[:25]
 assert len(_best) == 25, "fewer than 25 verified independents"
 BEST25 = {d["slug"] for d in _best}
 BEST_IMG = _ind[_best[0]["slug"]].get("img") or _best[0]["img"]
 
 VIBES = [
-  ("best25",   "OUR 25 BEST INDEPENDENT GOLF BRANDS", "Founder- and family-owned. Ranked by how often we&rsquo;ve written about them.", "SEE THE 2026 LIST →", BEST_IMG, "/brands/best-independent-golf-brands", lambda d: d["slug"] in BEST25),
+  ("best25",   "THE INDIE 25", "The best independent golf brands right now. Our ranking, updated every month.", ("SEE THE " + _ED["label"].split()[0].upper() + " LIST →") if _ED else "SEE THE 2026 LIST →", BEST_IMG, "/brands/best-independent-golf-brands", lambda d: d["slug"] in BEST25),
   ("quiet",    "QUIET",            "Understated. Considered. No giant logos.",                "QUIET LUXURY →",      "/images/quiet-golf/cardroom-corduroy-jacket-a2.jpg", "/brands/tag/quiet-luxury", lambda d: "quiet-luxury" in d["tags"]),
   ("picks",    "TGI PICKS",        "The brands we&rsquo;d actually spend our money on.",       "SEE THE PICKS →",     "/images/ny-trip/bethpage-bag.jpg", "/brands#picks", lambda d: d["slug"] in PICKS),
   ("made",     "MADE",             "Small shops. Real hands. Limited quantities.",             "MADE BY HAND →",      "/images/texas-brands/artisan-3.jpg", "/brands/tag/made-by-hand", lambda d: "made-by-hand" in d["tags"]),
