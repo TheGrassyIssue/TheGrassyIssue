@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""build-rangefinder-pouches.py — Keep the Laser Reachable: 16 rangefinder cases and pouches, plus 6 rangefinders.
-1 October 2026. Lenny: "Let's do a post about rangefinder pouches- lots of cool options for keeping the laser
+"""build-rangefinder-pouches.py — Keep the Laser Reachable: rangefinder cases and pouches, plus rangefinders.
+REFRESHED 8 December 2026 (Lenny: "Let's give this page a refresh", then "build it" with no picks; 19 cases + 7 lasers chosen by Claude
+from research/rangefinder/refresh/sheet-items.json). Content now lives in research/rangefinder/refresh/content.py; the Oct 1 build is
+research/rangefinder/build-rangefinder-pouches.oct1.py.
+Original: 1 October 2026. Lenny: "Let's do a post about rangefinder pouches- lots of cool options for keeping the laser
 reachable- then also include some rangefinders", then "add some options from Quiet Golf & Sentinel", then
 "no on P23, p22, p15,p14,p11 / yes on p18,p5".
 
@@ -21,7 +24,7 @@ SLUG = "rangefinder-cases-and-pouches"
 OUT = ROOT / f"drops/{SLUG}.html"
 URL = f"https://thegrassyissue.com/drops/{SLUG}"
 IMG = "/images/rangefinder-pouches"
-FRN = json.loads((ROOT / "research/rangefinder/frames.json").read_text())
+FRN = json.loads((ROOT / "research/rangefinder/refresh/frames.json").read_text())
 
 TITLE = "Rangefinder Cases and Pouches: 16 Picks, Plus 6 Rangefinders"
 DESC = ("Rangefinder cases and pouches from Sentinel, Quiet Golf, Fyfe, Winston, Jones, Mogshade and more, "
@@ -114,9 +117,11 @@ SECTIONS = [
 N_POUCH = 16
 N_RF = 6
 
+exec(open(ROOT / "research/rangefinder/refresh/content.py", encoding="utf-8").read())
+SECTIONS = [(a, b, c, d.replace("OLDLINK", OLD)) for a, b, c, d in SECTIONS]
 PROSE = 'style="max-width:760px;font-size:16px;line-height:1.7;margin:0 auto 24px;"'
 
-TAKE = f"""
+_OLD_TAKE = f"""
 <section class="products" data-btk="take">
   <div class="writeup-body">
     <div class="drop-tag grass">The TGI Take</div>
@@ -149,7 +154,7 @@ TAKE = f"""
 </section>
 """
 
-FAQ = [
+_OLD_FAQ = [
     ("What is the best way to carry a rangefinder on a golf bag?",
      "Clip it to the bag in a case with a swivel hook or webbing, so it hangs where your hand finds it. A magnetic flap, like Sentinel's Fidlock closure, lets you open it with one hand. If you ride, a magnet on the rangefinder or a strap like STICKIT will hold it to the cart bar."),
     ("Do I need a case if my rangefinder has a magnet?",
@@ -182,6 +187,28 @@ def card(k, idx):
             f'<a href="{url}" target="_blank" rel="noopener" class="product-link">Shop &#8599;</a></div></div>')
 
 
+FRSO = json.loads((ROOT / "research/rangefinder/refresh/frames-soldout.json").read_text())
+
+
+def soldout_html():
+    cards = []
+    for k, brand, item, price, url, copy in SOLDOUT:
+        fr = FRSO[k]
+        label = H.unescape(f"{brand} {item}").replace('"', "")
+        imgs = "".join(f'<div class="pg-frame"><img src="{f}" alt="{H.escape(label)} (sold out) &middot; view {j+1} of {len(fr)}" loading="lazy" /></div>' for j, f in enumerate(fr))
+        nav = ""
+        if len(fr) > 1:
+            dots = "".join(f'<button class="pg-dot{" on" if j == 0 else ""}" data-i="{j}" aria-label="View image {j+1}"></button>' for j in range(len(fr)))
+            nav = (f'<button class="pg-arw prev" aria-label="Previous image">&#8249;</button><button class="pg-arw next" aria-label="Next image">&#8250;</button>'
+                   f'<span class="pg-count">1/{len(fr)}</span><div class="pg-dots">{dots}</div>')
+        cards.append(f'<div class="product-card so-card" data-frames="{len(fr)}"><div class="product-gallery"><span class="so-badge">Sold out</span><div class="pg-track">{imgs}</div>{nav}</div>'
+                     f'<div class="product-body"><div class="product-brand">{brand}</div><div class="product-name">{item} &middot; {price}</div>'
+                     f'<div class="product-desc">{copy}</div><a href="{url}" target="_blank" rel="noopener" class="product-link">See it &#8599;</a></div></div>')
+    return (f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">{len(SOLDOUT)} sold out</div>\n'
+            f'  <h2 class="products-hdr" id="sold-out">The Ones That Got Away</h2>\n  <p class="cat-kicker">{SOLDOUT_INTRO}</p>\n'
+            f'    <div class="products-grid" data-n="{len(SOLDOUT)}">\n' + "\n".join(cards) + '\n    </div>\n</section>\n')
+
+
 def section(sec, n0):
     h2, anchor, ids, kicker = sec
     noun = "rangefinders" if anchor == "rangefinders" else "picks"
@@ -190,7 +217,7 @@ def section(sec, n0):
             f'  <div class="drop-tag grass">{len(ids)} {noun}</div>\n'
             f'  <h2 class="products-hdr" id="{anchor}">{h2}</h2>\n'
             f'  <p class="cat-kicker">{kicker}</p>\n'
-            f'    <div class="products-grid">\n{cards}\n    </div>\n</section>\n'), n0 + len(ids)
+            f'    <div class="products-grid" data-n="{len(ids)}">\n{cards}\n    </div>\n</section>\n'), n0 + len(ids)
 
 
 def faq_html():
@@ -209,7 +236,7 @@ def head_top():
             pos += 1
     blocks = [
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC,
-         "url": URL, "image": og, "datePublished": "2026-10-01", "dateModified": "2026-10-01",
+         "url": URL, "image": og, "datePublished": "2026-10-01", "dateModified": "2026-12-08",
          "author": {"@type": "Person", "@id": "https://thegrassyissue.com/about#lenny", "name": "Lenny Harrington",
                     "url": "https://thegrassyissue.com/about", "sameAs": ["https://instagram.com/thegrassyissue"]},
          "publisher": {"@type": "Organization", "name": "The Grassy Issue", "url": "https://thegrassyissue.com/"},
@@ -266,18 +293,28 @@ def main(apply_):
 <header class="drop-header">
   <h1>{H1}</h1>
   <div class="drop-meta">
-    <span>Sentinel, Quiet Golf, Fyfe, Winston, Jones and more</span><span class="dot"></span>
-    <span>22 picks &middot; in stock 1 October 2026</span>
+    <span>Fyfe, Mackem, BRIEFING, Bluegrass Fairway, Jones and more</span><span class="dot"></span>
+    <span>27 picks &middot; in stock December 8, 2026</span>
   </div>
 </header>
 
-<div class="drop-hero"><div class="drop-hero-img"><img src="{IMG}/hero.jpg" alt="Three rangefinder cases: a North Coast case held in a forest, a round Mogshade wool case hanging from a signpost, and a Walker canvas bag worn crossbody" fetchpriority="high" /></div></div>
+<div class="drop-hero"><div class="drop-hero-img"><img src="{IMG}/hero.jpg" alt="Three North Coast rangefinder cases in navy, light blue and green resting on a fallen log in a forest" fetchpriority="high" /></div></div>
 """
-    body += TAKE
+    body += TAKE + GUIDE
     n = 1
     for s in SECTIONS:
         o, n = section(s, n); body += o
-    body += faq_html()
+        body += {"canvas-and-leather": LOOK1, "wool-tweed-and-knit": PQ_BLUEGRASS, "built-for-weather": LOOK2, "pouches-and-magnets": soldout_html()}.get(s[1], "")
+    body += RELATED + faq_html()
+    CSS = ('<style>/*TGI-RF-ORPHANS*/@media(min-width:901px){.products-grid[data-n="4"],.products-grid[data-n="7"]{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}'
+           '.products-grid[data-n="4"]>.product-card,.products-grid[data-n="7"]>.product-card{flex:0 0 calc((100% - 48px)/3);min-width:0}}'
+           '.fb-tbl{width:100%;max-width:1100px;margin:14px auto 22px;border-collapse:collapse;font-size:14.5px}.fb-tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:#2D4A2B;padding:8px 10px;border-bottom:.5px solid var(--ink)}'
+           '.fb-tbl td{padding:10px;border-bottom:.5px solid rgba(20,20,20,.18);vertical-align:top;line-height:1.45}.fb-tbl td:first-child{font-family:var(--serif);font-size:17px;white-space:nowrap}'
+           '@media(max-width:820px){.fb-tbl .hm{display:none}.fb-tbl td:first-child{white-space:normal}.bk-look{grid-template-columns:repeat(2,1fr)!important}}'
+           '@media(max-width:560px){.bk-look.bk-look{grid-template-columns:1fr!important}}'
+           '.so-card .product-gallery{position:relative}.so-badge{position:absolute;top:10px;left:10px;z-index:3;background:#8b1e1e;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}'
+           '.so-card .pg-frame img{filter:saturate(.85)}</style>\n')
+    head_rest = head_rest.replace("</head>", CSS + "</head>", 1)
     out = head_top() + head_rest + body + tail
     print(f"  {n-1} cards")
     if not apply_:
