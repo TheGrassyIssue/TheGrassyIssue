@@ -4656,7 +4656,7 @@
   "cats": [
    "accessories"
   ],
-  "line": "Hand-engraved brass, copper and steel ball markers named after surf breaks, plus resin pitch tools, made by a Navy oceanographer.",
+  "line": "Laser-engraved, hand-finished brass, copper and steel ball markers named after surf breaks, plus resin pitch tools, made by a Navy oceanographer.",
   "url": "/drops/swell-marks-hinotori-studio-grain-indie-golf-brands",
   "tags": [],
   "added": "2026-10-29",
@@ -5125,5 +5125,65 @@
    "new-to-index"
   ],
   "img": "/images/swannies/card-hero.jpg"
+ },
+ {
+  "slug": "hatch-golf",
+  "name": "Hatch Golf",
+  "loc": "Brighton, Michigan",
+  "regions": [
+   "usa"
+  ],
+  "cats": [
+   "accessories",
+   "headcovers"
+  ],
+  "line": "CNC-milled brass, copper and stainless ball markers, many painted by hand, released in small drops that sell out. Started by a graphic designer in Michigan.",
+  "url": "/drops/how-intricate-should-a-golf-ball-marker-be#the-drop",
+  "tags": [],
+  "added": "2026-12-10",
+  "attrs": [
+   "new-to-index",
+   "drops-and-vanishes"
+  ],
+  "img": "/images/ball-markers/ha39-1.jpg"
+ },
+ {
+  "slug": "omen-golf",
+  "name": "Omen Golf",
+  "loc": "Melbourne, Australia",
+  "regions": [
+   "australia"
+  ],
+  "cats": [
+   "accessories"
+  ],
+  "line": "Numbered-edition ball markers machined from brass, stainless and titanium in a Melbourne workshop, with resin, patina, inlays and swappable parts.",
+  "url": "/drops/how-intricate-should-a-golf-ball-marker-be#numbered",
+  "tags": [],
+  "added": "2026-12-10",
+  "attrs": [
+   "new-to-index",
+   "drops-and-vanishes"
+  ],
+  "img": "/images/ball-markers/om17-1.jpg"
+ },
+ {
+  "slug": "doubloon-golf",
+  "name": "Doubloon Golf",
+  "loc": "Utah",
+  "regions": [
+   "usa"
+  ],
+  "cats": [
+   "accessories"
+  ],
+  "line": "Ball markers made like fine jewelry: tungsten and titanium coins set with meteorite, dinosaur bone, abalone, gold and diamonds, from $79 to $2,700.",
+  "url": "/drops/how-intricate-should-a-golf-ball-marker-be#jewelry",
+  "tags": [],
+  "added": "2026-12-10",
+  "attrs": [
+   "new-to-index"
+  ],
+  "img": "/images/ball-markers/do45-1.jpg"
  }
 ]

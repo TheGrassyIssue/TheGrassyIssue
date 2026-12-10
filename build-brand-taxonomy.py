@@ -234,7 +234,7 @@ TAX = [
  ),
 ("attr", "new-to-index", "New to the Brand Index",
  "New Golf Brands — Recently Added | The Grassy Issue",
- "One hundred and thirty-seven golf brands added to the Brand Index most recently — the newest entries, from established houses to first drops.",
+ "One hundred and forty golf brands added to the Brand Index most recently — the newest entries, from established houses to first drops.",
  """<p>The most recently added entries in the Index, and the fastest-moving page on this part of the
  site. New here means new to us rather than new to golf — <strong>Carhartt WIP</strong> and
  <strong>Bag Boy</strong> both predate most of the Index by decades and were added because a
@@ -286,11 +286,11 @@ TAX = [
  ),
 ("attr", "drops-and-vanishes", "Golf Brands That Drop and Vanish",
  "Limited Drop Golf Brands | The Grassy Issue",
- "Eighteen golf brands that release in small runs and do not restock — if you are waiting for it to come back, it is not coming back.",
- """<p>Eighteen brands in the Index operate on a drop model with no restock behind it. The run is
+ "Twenty golf brands that release in small runs and do not restock — if you are waiting for it to come back, it is not coming back.",
+ """<p>Twenty brands in the Index operate on a drop model with no restock behind it. The run is
  made, it sells or it does not, and the next thing is a different thing.
  <strong>Sentinel Golf</strong>, <strong>Mogshade</strong>, <strong>Radry</strong> and
- <strong>Gamut Golf</strong> all work this way by design rather than by supply-chain accident.</p>
+ <strong>Gamut Golf</strong> all work this way by design rather than by supply-chain accident, and so do ball-marker makers <strong>Hatch Golf</strong> and <strong>Omen Golf</strong>, whose stores are mostly sold-out listings between runs.</p>
  <p>This is the single most actionable tag in the Index, and the advice attached to it is blunt:
  the decision is at announcement, not at payday. <strong>Sugarloaf Social Club</strong> and
  <strong>Gumtree Golf &amp; Nature Club</strong> routinely sell through in hours. If you are
