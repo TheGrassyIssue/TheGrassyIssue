@@ -68,12 +68,18 @@ STEPS = [
   "The score is the goal; the work is somewhere else. A 2022 meta-analysis of goal-setting research in sport found that process goals (what you do on each swing) had a much larger effect on performance than outcome goals (the result you want), and an earlier study of golfers by Kingston and Hardy found that training with process goals improved confidence and anxiety control. My process is small and boring on purpose: contact, a square face, the middle of the club."),
  ("Make your body surrender to relentless practice",
   "This is the line I took from Landon Ashworth. On the backyard mat it means hundreds of chips at about 5% power, with foot spray on the clubface so every ball leaves a mark showing exactly where it hit. No targets, no score, nothing but strike. It is dull, and it is the most useful thing I do."),
+ ("Get deadly inside 50 yards",
+  "The other half of the plan is the short game. I want to be deadly within 50 yards of the pin, so the work is distance and trajectory control. I practice with one wedge and change the height of the shot by moving the ball around in my stance."),
+ ("Take the reps indoors",
+  "I&rsquo;ve been hitting the simulators a ton. I played Bethpage Black on a sim enough to have the first hole memorized before I ever stood on it, and when I finally did, I made par. (If you&rsquo;re in Austin, here are <a href=\"/drops/austin-indoor-golf-simulators\">the indoor sims we like</a>.)"),
  ("Give your eyes a job before you putt",
   "If you take one thing from the research on routines, take this one. In a 2011 study, 22 elite golfers were split into two groups, and one was trained to hold a steady gaze on the back of the ball before and during the stroke, a skill researchers call the quiet eye, built into their pre-shot routine. Under pressure, that group holed more putts, and on the course they took 1.9 fewer putts per round. The wider evidence on routines is more mixed, so keep yours short and the same every time, and let it end with still eyes."),
  ("Keep the bag tight and the closet small",
   "I play 12 or 13 clubs and I know them really, really well. My bag is tight and tidy, and I walk most rounds. Same with clothes: I&rsquo;d rather have two excellent things than a closet full of things I never wear. When I put on the Sentinel pants, I know a great round is coming; the Manors trousers when the weather suits them; a handful of polos I don&rsquo;t stray from. Fewer choices on the first tee means less to think about over the ball. (Everything I play and wear is in <a href=\"/drops/whats-in-my-golf-closet\">What&rsquo;s in My Golf Closet</a>.)"),
  ("Leave the bad round in the parking lot",
   "Music on, call home, a great dinner. The round is over the moment the car starts. Who cares? It&rsquo;s golf."),
+ ("Clear your head on purpose",
+  "When I need to clear my head, I go back to the same few things: walking the round with the phone put away, a range session or a solo nine, or an early or late round when the course is quiet."),
  ("Expect the goalposts to move",
   "Break 80 with one ball. Then do it again. Then 75. The game doesn&rsquo;t end at a number, and that&rsquo;s the good news."),
 ]
@@ -154,7 +160,7 @@ def head_top():
     og = f"https://thegrassyissue.com{IMG}/og.jpg"
     blocks = [
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC,
-         "url": URL, "image": og, "datePublished": "2026-12-04", "dateModified": "2026-12-04",
+         "url": URL, "image": og, "datePublished": "2026-12-13", "dateModified": "2026-12-13",
          "author": {"@type": "Person", "@id": "https://thegrassyissue.com/about#lenny", "name": "Lenny Harrington",
                     "url": "https://thegrassyissue.com/about", "sameAs": ["https://instagram.com/thegrassyissue"]},
          "publisher": {"@type": "Organization", "name": "The Grassy Issue", "url": "https://thegrassyissue.com/"},
@@ -204,7 +210,7 @@ def main(apply_):
 
 <header class="drop-header">
   <h1>{H1}</h1>
-<!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; Updated December 4, 2026</p><!--/TGI-BY-->
+<!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; Updated December 13, 2026</p><!--/TGI-BY-->
   <div class="drop-meta">
     <span>Chasing 79 with one ball</span><span class="dot"></span>
     <span>A field note, in my own words</span>
