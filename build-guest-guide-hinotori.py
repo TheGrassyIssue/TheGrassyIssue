@@ -6,7 +6,7 @@ are kept word for word, trimmed. Edits: "honestly" cut twice (house banned word)
 Facts checked 13 Dec 2026 (research/guest-minnesota-hinotori/facts.md). Photos: Wyatt's attachments and Drive, plus stills
 from Hinotori's first big production (course not named, so never captioned as one of his courses). Products:
 hinotorigolf.com, USD, 13 Dec 2026.
-DRAFT FOR WYATT'S APPROVAL: writes to held-guest-hinotori/ by default; --live writes drops/. Not wired anywhere.
+Published 14 Dec 2026 (Lenny: "push and put this in the new featured slot on the home page"). Build with --live.
 Reuses the CSS and helpers of build-guest-guide-sounder.py / build-guest-guide-sloat.py. No FAQ.
 """
 import html as H
@@ -24,7 +24,7 @@ URL = f"https://thegrassyissue.com/drops/{SLUG}"
 IMG = "/images/guest-minnesota-hinotori"
 TITLE = "Minnesota, According to Hinotori: Five Rounds and a Brisket"
 DESC = ("Guest Field Guide No. 03. Wyatt Wentland of Hinotori on Minnesota golf: Albion Ridges, Wild Marsh, Fox Hollow, "
-        "two trips up north, Big Bore brisket and an interview.")
+        "two trips up north and Big Bore brisket.")
 H1 = "Minnesota, According to Hinotori"
 FR = json.loads((ROOT / "research/guest-minnesota-hinotori/frames.json").read_text(encoding="utf-8"))
 PROD = "From Hinotori&rsquo;s first big shoot"
