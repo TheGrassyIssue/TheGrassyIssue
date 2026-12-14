@@ -22,7 +22,7 @@ SUBSCRIBE = ('<style>.tgi-sub{max-width:1400px;margin:56px auto 0;padding:28px 3
   '.tgi-sub form{display:flex;flex:0 1 420px;min-width:260px;border:.5px solid var(--ink)}.tgi-sub input{flex:1;min-width:0;padding:12px;border:none;background:transparent;font-family:var(--sans);font-size:14px;color:var(--ink);outline:none}'
   '.tgi-sub button{padding:0 18px;border:none;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}.tgi-sub button:hover{background:var(--grass)}'
   '@media(max-width:640px){.tgi-sub{padding:24px 20px;margin-top:40px}.tgi-sub-t{font-size:19px}}</style>\n'
-  '<section class="tgi-sub" aria-label="Newsletter"><div class="tgi-sub-t">Get The Grassy Issue in your inbox.<small>New posts by email, via our Substack</small></div>'
+  '<section class="tgi-sub" aria-label="Newsletter"><div class="tgi-sub-t">Get the next one in your inbox.<small>New brands, drops and field notes from Austin. Free, via our Substack.</small></div>'
   '<form action="https://thegrassyissue.substack.com/api/v1/free?nojs=true" method="post" target="_blank" rel="noopener">'
   '<input type="email" name="email" placeholder="Your email" required aria-label="Email address" /><button type="submit">Subscribe &rarr;</button></form></section>\n')
 

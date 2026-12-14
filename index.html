@@ -1697,6 +1697,7 @@
 .card-wide .wide-mini span{font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
+<style data-tgi="sub-done-css">.tgi-sub-done{flex:0 1 420px;min-width:260px;padding:12px 14px;border:.5px solid #2D4A2B;color:#2D4A2B;font-family:var(--serif);font-size:17px;line-height:1.35}.tgi-sub-done small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-top:4px}</style>
 </head>
 <body>
 
@@ -5436,7 +5437,7 @@
     <div class="footer-brand"><div class="aff-disclosure" style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin:0 0 10px;line-height:1.6;">Some links may earn TGI a commission &mdash; <a href="/disclosure" style="border-bottom:1px solid currentColor;">details</a></div>
       <div class="wordmark">The Grassy Issue.</div>
       <div class="tag">Independent golf brands, celebrated on Austin&rsquo;s public courses. Edited &amp; published by Lenny Harrington in Austin, Texas.</div>
-      <div data-tgi="footer-email"><form class="mailing" data-tgi="footer-substack" action="https://thegrassyissue.substack.com/api/v1/free?nojs=true" method="post" target="_blank" rel="noopener"><input type="email" name="email" placeholder="Your email" required aria-label="Email address" /><button type="submit">Subscribe &rarr;</button></form><div class="mailing-note">New posts by email, via our Substack. Or write to <a href="mailto:Lenny@thegrassyissue.com">Lenny@thegrassyissue.com</a></div></div>
+      <div data-tgi="footer-email"><form class="mailing" data-tgi="footer-substack" action="https://thegrassyissue.substack.com/api/v1/free?nojs=true" method="post" target="_blank" rel="noopener"><input type="email" name="email" placeholder="Your email" required aria-label="Email address" /><button type="submit">Subscribe &rarr;</button></form><div class="mailing-note">New brands, drops and field notes from Austin, free via our Substack. Or write to <a href="mailto:Lenny@thegrassyissue.com">Lenny@thegrassyissue.com</a></div></div>
     </div>
     <div class="footer-col">
       <h4>The Feed</h4>
@@ -6800,5 +6801,6 @@ body{font-family:var(--serif)}.card-text{font-family:var(--serif);letter-spacing
 })();
 </script>
 <!--TGI-AFF-SKIM--><script type="text/javascript" src="https://s.skimresources.com/js/308476X1796792.skimlinks.js"></script>
+<script data-tgi="sub-inline">(function(){document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('substack.com/api/v1/free')<0||f.getAttribute('data-sent'))return;var i=f.querySelector('input[type=email]');if(!i||!i.value)return;e.preventDefault();f.setAttribute('data-sent','1');var b=f.querySelector('button');if(b){b.disabled=true;b.textContent='Sending\u2026';}var d=new URLSearchParams();d.append('email',i.value.trim());d.append('first_url',location.href);d.append('first_referrer',document.referrer||'');d.append('current_url',location.href);d.append('current_referrer',document.referrer||'');d.append('source','tgi-site');fetch(f.action,{method:'POST',mode:'no-cors',body:d}).then(function(){var m=document.createElement('div');m.className='tgi-sub-done';m.setAttribute('role','status');m.innerHTML='You\u2019re in. Check your inbox to confirm.<small>Sent by Substack, from The Grassy Issue</small>';f.parentNode.replaceChild(m,f);}).catch(function(){f.removeAttribute('data-sent');if(b){b.disabled=false;b.textContent='Subscribe \u2192';}f.setAttribute('target','_blank');HTMLFormElement.prototype.submit.call(f);});});})();</script>
 </body>
 </html>

@@ -15,7 +15,7 @@ SUB = "https://thegrassyissue.substack.com/api/v1/free?nojs=true"
 NEW = ('<div data-tgi="footer-email"><form class="mailing" data-tgi="footer-substack" action="' + SUB + '" method="post" target="_blank" rel="noopener">'
        '<input type="email" name="email" placeholder="Your email" required aria-label="Email address" />'
        '<button type="submit">Subscribe &rarr;</button></form>'
-       f'<div class="mailing-note">New posts by email, via our Substack. Or write to <a href="mailto:{EMAIL}">{EMAIL}</a></div></div>')
+       f'<div class="mailing-note">New brands, drops and field notes from Austin, free via our Substack. Or write to <a href="mailto:{EMAIL}">{EMAIL}</a></div></div>')
 CSS = ('<style data-tgi="footer-email-css">.footer-brand .mailing-contact{align-items:stretch}'
        '.footer-brand .mailing-contact .mailing-addr{flex:1;padding:11px 12px;font-family:var(--sans);font-size:13px;color:var(--ink);text-decoration:none;border-bottom:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
        '.footer-brand .mailing-contact .mailing-btn{display:flex;align-items:center;padding:0 16px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:none;transition:background .2s}'
