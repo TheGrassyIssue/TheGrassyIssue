@@ -17,7 +17,7 @@ shots = []
 try:
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for name, vw, scale in [("Desktop", 1400, 1), ("Mobile", 390, 2)]:
+        for name, vw, scale in [("Desktop", 1400, 2), ("Mobile", 390, 2)]:  # 2x so text stays sharp on retina
             pg = b.new_page(viewport={"width": vw, "height": 900}, device_scale_factor=scale)
             pg.goto(f"http://localhost:{PORT}/{page}", wait_until="networkidle")
             pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
@@ -26,7 +26,7 @@ try:
             # JPEG tops out at 65,500px, so long pages are cut into stacked tiles.
             tiles = []
             for y in range(0, im.height, 12000):
-                buf = io.BytesIO(); im.crop((0, y, im.width, min(im.height, y + 12000))).save(buf, "JPEG", quality=78, optimize=True, progressive=True)
+                buf = io.BytesIO(); im.crop((0, y, im.width, min(im.height, y + 12000))).save(buf, "JPEG", quality=86, optimize=True, progressive=True)
                 tiles.append(base64.b64encode(buf.getvalue()).decode())
             shots.append((name, vw, im.width, tiles))
         b.close()
