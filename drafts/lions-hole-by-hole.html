@@ -17,7 +17,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
 <style>
 :root {
@@ -182,6 +182,7 @@ img { max-width: 100%; display: block; }
   #tgi-search-results{width:100%;right:auto;left:0}
 }
 </style>
+<style>/*TGI-NAV-TYPE-V1*/.nav-links a{font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important}.nav-drawer a{font-size:15px!important;font-weight:600!important}</style>
 </head>
 <body>
 
@@ -191,7 +192,7 @@ img { max-width: 100%; display: block; }
     <a href="/" class="nav-wordmark">The Grassy Issue</a>
     <div class="nav-links">
       <a href="/">Feed</a>
-      <a href="/field-guide/" class="active">Field Guide</a>
+      <a href="/field-guide/" class="active">Field Guides</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -684,9 +685,8 @@ img { max-width: 100%; display: block; }
 <!--TGI-MOBILE-MENU-V1-->
 <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu">
   <a href="/#feed" onclick="closeMenu();">The Feed</a>
+  <a href="/field-guide/" onclick="closeMenu();">Field Guides</a>
   <a href="/brands/" onclick="closeMenu();">Brands</a>
-  <a href="/field-guide/" onclick="closeMenu();">Field Guide</a>
-  <a href="/events/" onclick="closeMenu();">Events</a>
   <a href="/about" onclick="closeMenu();">About</a>
 </div>
 <script>

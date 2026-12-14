@@ -44,7 +44,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 @font-face{font-family:'In The Margins';src:url('/assets/fonts/inthemargins.woff2') format('woff2'),url('/assets/fonts/inthemargins.woff') format('woff'),url('/assets/fonts/inthemargins.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 
@@ -1696,6 +1696,7 @@
 .card-wide .wide-mini span{font-size:12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 }
 </style>
+<style>/*TGI-NAV-TYPE-V1*/.nav-links a{font-size:12px!important;font-weight:600!important;letter-spacing:.12em!important}.nav-drawer a{font-size:15px!important;font-weight:600!important}</style>
 </head>
 <body>
 
@@ -1719,9 +1720,8 @@
     <a href="/" class="nav-wordmark">The Grassy Issue</a>
     <div class="nav-links">
       <a href="#feed" class="active">The Feed</a>
+      <a href="/field-guide">Field Guides</a>
       <a href="/brands">Brands</a>
-      <a href="/field-guide">Field Guide</a>
-      <a href="/events">Events</a>
       <a href="/about">About</a>
     </div>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
@@ -1736,9 +1736,8 @@
 
 <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="Navigation menu">
   <a href="#feed" onclick="closeMenu();">The Feed</a>
+  <a href="/field-guide" onclick="closeMenu();">Field Guides</a>
   <a href="/brands" onclick="closeMenu();">Brands</a>
-  <a href="/field-guide" onclick="closeMenu();">Field Guide</a>
-  <a href="/events" onclick="closeMenu();">Events</a>
   <a href="/about" onclick="closeMenu();">About</a>
 </div>
 
@@ -5338,70 +5337,6 @@
 
 </section>
 
-<!-- EVENTS -->
-<section class="events" data-nosnippet>
-  <div class="events-header">
-    <h2 class="events-label">
-      <span class="cal-icon">&#9670;</span>
-      Austin Events
-    </h2>
-    <span class="events-count"><a href="/events" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor;">4 upcoming &mdash; see the full calendar</a></span>
-  </div>
-  <div class="events-grid">
-    <a href="https://fiveirongolf.com/?utm_source=thegrassyissue&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=index" target="_blank" rel="noopener" class="event-card">
-      <div class="event-img">
-        <span class="event-date">Opens Dec</span>
-        <span class="event-type">Indoor</span>
-        <img src="/images/austin-events/five-iron-austin.jpg" alt="A rendering of Five Iron Golf's downtown Austin bays and bar" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
-      </div>
-      <div class="event-body">
-        <div class="event-venue">501 Congress &middot; Downtown</div>
-        <div class="event-title">Five Iron Golf Opens</div>
-        <div class="event-desc">Trackman bays, duckpin bowling and a full bar and kitchen on Congress. Five Iron says December; no opening day yet.</div>
-        <div class="event-source">fiveirongolf.com &#8599;</div>
-      </div>
-    </a>
-    <a href="https://butlerpitchandputt.com/leagues-tourneys?utm_source=thegrassyissue&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=index" target="_blank" rel="noopener" class="event-card">
-      <div class="event-img">
-        <span class="event-date">Every Wed</span>
-        <span class="event-type">League</span>
-        <img src="/images/austin-events/butler-leagues.jpg" alt="Butler Pitch &amp; Putt in downtown Austin" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
-      </div>
-      <div class="event-body">
-        <div class="event-venue">Butler Pitch &amp; Putt &middot; Downtown</div>
-        <div class="event-title">Morning Social League</div>
-        <div class="event-desc">Every Wednesday at 8am: a $3 pot, a different format each week, and singles get paired with new people. Nine holes in about an hour, breakfast after.</div>
-        <div class="event-source">butlerpitchandputt.com &#8599;</div>
-      </div>
-    </a>
-    <a href="https://golfinity.com/leagues-tournaments?utm_source=thegrassyissue&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=index" target="_blank" rel="noopener" class="event-card">
-      <div class="event-img">
-        <span class="event-date">Monthly</span>
-        <span class="event-type">Indoor</span>
-        <img src="/images/austin-events/golfinity.jpg" alt="Simulator bays at Golfinity Austin" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
-      </div>
-      <div class="event-body">
-        <div class="event-venue">Golfinity &middot; Austin</div>
-        <div class="event-title">The Golfinity Tour</div>
-        <div class="event-desc">A free monthly simulator series on a 300-inch screen, scored on Trackman, with championship prizes. Walk-ins welcome, rain or shine.</div>
-        <div class="event-source">golfinity.com &#8599;</div>
-      </div>
-    </a>
-    <a href="https://randomgolfclub.com/collections/chapter-events?utm_source=thegrassyissue&amp;utm_medium=referral&amp;utm_campaign=home&amp;utm_content=index" target="_blank" rel="noopener" class="event-card">
-      <div class="event-img">
-        <span class="event-date">Ongoing</span>
-        <span class="event-type">Community</span>
-        <img src="/images/event-rgc-austin.jpg" alt="Random Golf Club members on the course in Austin" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy" />
-      </div>
-      <div class="event-body">
-        <div class="event-venue">Various Austin courses</div>
-        <div class="event-title">Random Golf Club &mdash; Austin Chapter</div>
-        <div class="event-desc">Open chapter rounds for all skill levels: show up knowing nobody and leave with a group text. Check their page for the next date.</div>
-        <div class="event-source">randomgolfclub.com &#8599;</div>
-      </div>
-    </a>
-  </div>
-</section>
 
 <!-- POST A SCORE -->
 
@@ -5413,64 +5348,76 @@
   </div>
   <div class="vibe-grid">
     <div class="vibe-pin">
-      <img src="/images/feed/5417d6a9-a78b1374692375238795520beb73115c.jpg" alt="Shingled clubhouse on the hill above a green ringed by sandy waste bunkers" loading="lazy" />
+      <img src="/images/feed/daa34e08-42fcc49346eb391b9db01c1b25539126.jpg" alt="Deep green putting surface with a white flag and bunkers below a wall of pines in low light" loading="lazy" />
+      <div class="vibe-overlay"><span>Pin in the shade</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/a6dc43d1-dc6113f49d28c9ee4f70b5b6a00c5279.jpg" alt="Aerial illustration of tiny golfers and spectators scattered across fairways and white bunkers" loading="lazy" />
+      <div class="vibe-overlay"><span>Gallery walk</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/8d17b07d-42ab5734254cf5aa968d23b7c5397038.jpg" alt="Golfer in a green outfit mid-swing between tall trees on a misty morning" loading="lazy" />
+      <div class="vibe-overlay"><span>Mist swing</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/3cc085c0-acf1286c537cf888765e4b3c14f662ce.jpg" alt="Green folding chairs chained to a post on the lawn in front of a white clubhouse" loading="lazy" />
+      <div class="vibe-overlay"><span>Chair spot</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/0de0bcf2-08b991c0d0f23f204502cb6558b14418.jpg" alt="Pile of green wooden tees stamped with The Rampant Club in cream lettering" loading="lazy" />
+      <div class="vibe-overlay"><span>Tee pile</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/00cb0aad-730b9fcf5a4e607c4152f526cafc3cde.jpg" alt="Narrow fairway path winding through dark rough on an overcast links" loading="lazy" />
+      <div class="vibe-overlay"><span>Links path</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/adf1babf-c29db186973357f0d74780003b754027.jpg" alt="Sun setting behind a patio umbrella beside a number 1 tee sign" loading="lazy" />
+      <div class="vibe-overlay"><span>First tee</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/1843a33e-c0356db3c32ceb282e188eeeed6db260.jpg" alt="Flat illustration of golfers on layered green fairways by the sea with pines and a white bunker" loading="lazy" />
+      <div class="vibe-overlay"><span>Drawn hole</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/12dd0916-627a497249660d2131588fdb1b7db01b.jpg" alt="Aerial view of a dark green course with palm trees, a cart and golfers casting long shadows" loading="lazy" />
+      <div class="vibe-overlay"><span>From above</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/8e22361d-fce4b615d9e7ddd4cd939f88f81d0725.jpg" alt="Rows of empty green stadium seats stepping up a grandstand" loading="lazy" />
+      <div class="vibe-overlay"><span>Green seats</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/5b580ce8-69f1bd4c5ff671d185bda6f63bfdfb6a.jpg" alt="Green framed by two tall pine trunks in late afternoon light" loading="lazy" />
+      <div class="vibe-overlay"><span>Through the pines</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/3079ae0a-2e833a7ef9f85a6a70b14b6c8620b7f6.jpg" alt="Stylized illustration of a lone golfer on a striped green ringed by a dense crowd in orange and pink" loading="lazy" />
+      <div class="vibe-overlay"><span>Crowd green</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/f0697410-e1ee5eab6e5058c62529574f18b766c8.jpg" alt="Putting green with a white flag beneath a pile of huge granite boulders and pines" loading="lazy" />
+      <div class="vibe-overlay"><span>Boulder green</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/538d51ac-af5798d638b9906b3ec66359e8d38c64.jpg" alt="Yellow flag on a striped green with tall cypress and pine trees under a clear sky" loading="lazy" />
+      <div class="vibe-overlay"><span>Yellow flag</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/ecaec86d-80ef0c344334739d31a4d47708f73b72.jpg" alt="Painted scene of a green vintage sports car with a golf bag on the roof parked on a palm-lined fairway" loading="lazy" />
+      <div class="vibe-overlay"><span>Roof rack</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/ec4b5c9f-aba6c000141c5594e200b67db3a558dc.jpg" alt="Dark rolling green at dusk with a single yellow flag against a gray sky" loading="lazy" />
+      <div class="vibe-overlay"><span>Dusk green</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/98814dfc-5a226b4823cb9c4e306927415badb604.jpg" alt="Golfers on a clifftop green above a sandy beach and the ocean" loading="lazy" />
+      <div class="vibe-overlay"><span>Sea green</span></div>
+    </div>
+    <div class="vibe-pin">
+      <img src="/images/feed/b9f4fd98-2cce2327b51c9dbeaa06b613b541768c.jpg" alt="Shingled clubhouse on the hill above a green ringed by sandy waste bunkers" loading="lazy" />
       <div class="vibe-overlay"><span>Clubhouse hill</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/902827e1-3118c7d8ab69fbf7611f3a46b78d4968.jpg" alt="Rows of folded green caddie bibs stacked and numbered before a tournament" loading="lazy" />
-      <div class="vibe-overlay"><span>Bib stack</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/057d4cce-bb35364af78e8800a0ddfd79f2f400fe.jpg" alt="Dark saturated green with a white flag and two cloverleaf bunkers cut into it" loading="lazy" />
-      <div class="vibe-overlay"><span>Flag down</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/b0a68be8-453bb79fc9fff7b467cf3f6c966e0e5b.jpg" alt="Illustrated hole diagram showing a narrow dogleg lined with drawn trees" loading="lazy" />
-      <div class="vibe-overlay"><span>On paper</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/5a99ac6d-028c5e8b1bb1020a1df027084be8f2ad.jpg" alt="Flat graphic illustration of a golf hole in layered greens with white bunkers" loading="lazy" />
-      <div class="vibe-overlay"><span>Drawn green</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/287c78eb-773a85f84039deae4dab385bc006edce.jpg" alt="Vintage leather Sunday bag with a patterned strap leaning against a bar stool" loading="lazy" />
-      <div class="vibe-overlay"><span>Bar lean</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/171c49d3-1d95c4b05dfd70aa146118c6925b87be.jpg" alt="Tweed and stitched leather headcovers beside forged irons in a canvas carry bag" loading="lazy" />
-      <div class="vibe-overlay"><span>Cover set</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/64150d1f-e015d14dec4bf78a78dbc852e3e01984.jpg" alt="Walker with a carry bag reflected in still water on a course at first light" loading="lazy" />
-      <div class="vibe-overlay"><span>Mirror water</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/01c84ee6-e5375f118efa417bde7924a7d8c1a4a1.jpg" alt="Loaded golf cart with bags and brightly coloured headcovers stacked in the back" loading="lazy" />
-      <div class="vibe-overlay"><span>Full cart</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/074bd5c4-e23e0ea940846953d8c9f37a3f93979c.jpg" alt="Canvas and leather Sunday bag laid down in rough grass with a navy towel clipped on" loading="lazy" />
-      <div class="vibe-overlay"><span>Down in it</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/7b2a8444-b6bc58ba422a910df87be9635b9108de.jpg" alt="Orange carabiner clipped through a woven green webbing belt on a pale background" loading="lazy" />
-      <div class="vibe-overlay"><span>Clip on</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/ccdf387e-54128b27230d63846c466add08329674.jpg" alt="Engraved orange line illustration of a fist gripping a dagger wrapped by a snake" loading="lazy" />
-      <div class="vibe-overlay"><span>Snake work</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/9a4499ec-0572d24661f8c10bd054b05053002f20.jpg" alt="Golfer seen from behind carrying a black stand bag with a printed towel hanging off it" loading="lazy" />
-      <div class="vibe-overlay"><span>Walk on</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/baf5f660-ce98fa77edbbeac980d6fc119b0a520e.jpg" alt="Bright shop interior with clothing rails, a centre table of folded knits and globe pendants" loading="lazy" />
-      <div class="vibe-overlay"><span>Front of house</span></div>
-    </div>
-    <div class="vibe-pin">
-      <img src="/images/feed/e5b762d2-6b56656438f2be6f462a33b15ccf4e94.jpg" alt="Shop interior with a pale wood counter, open shelving and a wall of framed prints" loading="lazy" />
-      <div class="vibe-overlay"><span>Counter goods</span></div>
     </div>
   </div>
 </section>
@@ -6693,6 +6640,8 @@
 .feed .card .card-readmore,.feed .card .card-link{display:inline-block!important;margin-top:12px!important;font-family:var(--mono),'JetBrains Mono',monospace!important;font-size:10px!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--ink)!important;opacity:1!important;text-decoration:none!important;border-bottom:1px solid var(--ink)!important;padding-bottom:2px!important}
 .feed .card .card-readmore:hover,.feed .card .card-link:hover{color:var(--grass)!important;border-bottom-color:var(--grass)!important}
 /*/TGI-CARDLINK-V1*/
+
+
 
 
 

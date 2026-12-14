@@ -460,9 +460,8 @@ footer{{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width
     <a href="/" class="nav-wordmark">The Grassy Issue</a>
     <div class="nav-links">
       <a href="/#feed">The Feed</a>
+      <a href="/field-guide">Field Guides</a>
       <a href="/brands" class="active">Brands</a>
-      <a href="/field-guide">Field Guide</a>
-      <a href="/events">Events</a>
       <a href="/about">About</a>
     </div>
   </div>
@@ -966,9 +965,8 @@ footer{{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width
     <a href="/" class="nav-wordmark">The Grassy Issue</a>
     <div class="nav-links">
       <a href="/#feed">The Feed</a>
+      <a href="/field-guide">Field Guides</a>
       <a href="/brands" class="active">Brands</a>
-      <a href="/field-guide">Field Guide</a>
-      <a href="/events">Events</a>
       <a href="/about">About</a>
     </div>
   </div>
@@ -1238,6 +1236,10 @@ CHAIN = [
     # Editor's Note caps wordmark in house green, and must run last.
     (["apply-wordmark.py", "--apply"],                    "Editor's Note caps wordmark"),
     (["apply-green-wordmark.py", "--apply"],              "wordmark in house green"),
+    # Lenny, 13 Dec 2026: nav is Feed / Field Guide / Brands / About (no Events),
+    # in thicker, bigger type.
+    (["apply-nav-v2.py", "--apply"],                      "nav order, no Events"),
+    (["apply-nav-type.py", "--apply"],                    "nav type 12px/600"),
 ]
 
 print("\nrestoring the sitewide furniture this script does not write:")
