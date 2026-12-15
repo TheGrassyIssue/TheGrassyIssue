@@ -1241,6 +1241,7 @@ CHAIN = [
     (["apply-nav-v2.py", "--apply"],                      "nav order, no Events"),
     (["apply-nav-type.py", "--apply"],                    "nav type 12px/600"),
     # Lenny, 14 Dec 2026: "improve newsletter sign ups" -> signup box on brand pages, inline subscribe
+    (["apply-header-subscribe.py", "--apply"],            "header Subscribe button"),
     (["apply-substack-signup.py", "--apply"],             "newsletter box + inline subscribe"),
 ]
 
