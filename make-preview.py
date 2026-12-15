@@ -22,7 +22,17 @@ try:
             pg.goto(f"http://localhost:{PORT}/{page}", wait_until="networkidle")
             pg.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')")
             pg.wait_for_timeout(2500)
-            im = Image.open(io.BytesIO(pg.screenshot(full_page=True))).convert("RGB")
+            # Chromium stops painting past ~32,000 device pixels in one full-page shot (the bottom of long
+            # pages came out blank at 2x), so capture the page in clipped bands and stitch them.
+            H = pg.evaluate("document.documentElement.scrollHeight"); band = 6000
+            im = Image.new("RGB", (vw * scale, H * scale), (244, 241, 234))
+            for y0 in range(0, H, band):
+                h0 = min(band, H - y0)
+                pg.evaluate(f"window.scrollTo(0,{y0})"); pg.wait_for_timeout(400)
+                if y0:  # fixed/sticky bars (nav, level pill) would otherwise repeat at every band seam
+                    pg.evaluate("document.querySelectorAll('body *').forEach(e=>{const p=getComputedStyle(e).position;if(p==='fixed'||p==='sticky')e.style.visibility='hidden'})")
+                part = Image.open(io.BytesIO(pg.screenshot(full_page=True, clip={"x": 0, "y": y0, "width": vw, "height": h0}))).convert("RGB")
+                im.paste(part, (0, y0 * scale))
             # JPEG tops out at 65,500px, so long pages are cut into stacked tiles.
             tiles = []
             for y in range(0, im.height, 12000):

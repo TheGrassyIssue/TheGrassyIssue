@@ -61,20 +61,30 @@ for f in sorted(glob.glob("**/*.html", recursive=True)):
     s = open(f, encoding="utf-8").read()
     if '<div class="nav-inner">' not in s:
         continue
-    n = strip(strip(s, M0, M1), D0, D1)
-    n = re.sub(r'<style data-tgi="hsub-css">.*?</style>\n?', "", n, flags=re.S)
-    n = re.sub(r'<script data-tgi="hsub-js">.*?</script>\n?', "", n, flags=re.S)
-    if '<div id="tgi-sbox">' in n:
+    n = s
+    # replace in place when already present (keeps the file byte-stable on re-runs)
+    if M0 in n:
+        n = re.sub(re.escape(M0) + r'.*?' + re.escape(M1), lambda m: HEADER, n, count=1, flags=re.S)
+    elif '<div id="tgi-sbox">' in n:
         n = n.replace('<div id="tgi-sbox">', HEADER + '<div id="tgi-sbox">', 1)
     else:  # no search box: end of nav-inner
         i = n.index('<div class="nav-inner">'); j = n.index('</nav>', i)
         k = n.rfind('</div>', i, j)
         n = n[:k] + HEADER + n[k:]
-    m = re.search(r'(<div class="nav-drawer"[^>]*>.*?)(</div>)', n, re.S)
-    if m:
-        n = n[:m.end(1)] + DRAWER + n[m.end(1):]
-    n = n.replace("</head>", CSS + "</head>", 1)
-    n = n.replace("</body>", JS + "</body>", 1) if "</body>" in n else n + JS
+    if D0 in n:
+        n = re.sub(re.escape(D0) + r'.*?' + re.escape(D1), lambda m: DRAWER, n, count=1, flags=re.S)
+    else:
+        m = re.search(r'(<div class="nav-drawer"[^>]*>.*?)(</div>)', n, re.S)
+        if m:
+            n = n[:m.end(1)] + DRAWER + n[m.end(1):]
+    if CSS_MARK in n:
+        n = re.sub(r'<style data-tgi="hsub-css">.*?</style>\n?', lambda m: CSS, n, count=1, flags=re.S)
+    else:
+        n = n.replace("</head>", CSS + "</head>", 1)
+    if 'data-tgi="hsub-js"' in n:
+        n = re.sub(r'<script data-tgi="hsub-js">.*?</script>\n?', lambda m: JS, n, count=1, flags=re.S)
+    else:
+        n = n.replace("</body>", JS + "</body>", 1) if "</body>" in n else n + JS
     if n != s:
         changed += 1
         if APPLY:
