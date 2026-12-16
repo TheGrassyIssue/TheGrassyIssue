@@ -187,7 +187,7 @@ TAX = [
 ("tag", "range-rat", "Range-Rat Golf Brands",
  "Range Practice Gear Brands | The Grassy Issue",
  "Nine golf brands built for the people who are at the range more than the first tee — grips, shafts, carts and the unglamorous end of the bag.",
- """<p>Nobody photographs a grip. That is roughly the point of this group: eight brands operating in
+ """<p>Nobody photographs a grip. That is roughly the point of this group: nine brands operating in
  the parts of the bag that only matter to people who are there every week.
  <strong>Rosemark</strong> and <strong>Stick Grips</strong> make the one component you touch on
  every single shot. <strong>Garsen</strong> reshapes the putter grip around what the hands actually
@@ -450,6 +450,10 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+TXSTONE = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/tx-stone-map.json"))) \
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data/tx-stone-map.json")) else {}
+
+
 def page(kind, slug, h1, title, desc, intro, notes):
     ms = members(kind, slug)
     url = f"/brands/{kind}/{slug}"
@@ -458,6 +462,9 @@ def page(kind, slug, h1, title, desc, intro, notes):
     chips = "".join(
         f'<a href="/brands/{k}/{s}">{esc(lab)} <span class="dim">{n}</span></a>' for k, s, lab, n in others)
     cards = "\n".join(CARDS[b["slug"]] for b in ms)
+    # white-studio thumbnails swapped for stone copies on these pages only (data/tx-stone-map.json)
+    for _w, _st in TXSTONE.items():
+        cards = cards.replace(f'src="{_w}"', f'src="{_st}"')
 
     schema = {"@context": "https://schema.org", "@type": "CollectionPage",
               "name": h1, "description": desc,
