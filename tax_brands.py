@@ -36,16 +36,16 @@ GORP_BRANDS = [
   "at golf. Sentinel organises its range by fabric rather than by feature list, builds to order, "
   "and lets the material carry the whole argument &mdash; laminate at the top, leather at the top "
   "of that, machined titanium at the bottom.",
-  [("/images/sentinel-golf/basecamp-walker-black-dyneema-1.jpg",
+  [("/images/gorpcore/stone/basecamp-walker-black-dyneema-1.jpg",
     "Sentinel Golf Basecamp Walker carry bag in black Dyneema",
     "Basecamp Walker &middot; Black Dyneema", "$890"),
-   ("/images/sentinel-golf/sorensen-walker-dark-nubuck-0.jpg",
+   ("/images/gorpcore/stone/sorensen-walker-dark-nubuck-0.jpg",
     "Sentinel Golf Sørensen Walker in dark nubuck leather",
     "Sørensen Walker &middot; Dark Nubuck", "$1,750"),
    ("/images/sentinel-golf/1733-duffle-saltex-coyote-0.jpg",
     "Sentinel Golf 1733 duffle in coyote Saltex nylon",
     "Duffle &middot; Saltex Coyote", "$320"),
-   ("/images/sentinel-golf/jimmy-bar-0.jpg",
+   ("/images/gorpcore/stone/jimmy-bar-0.jpg",
     "Sentinel Golf Jimmy Bar titanium divot tool and bottle opener",
     "Jimmy Bar &middot; Grade 5 titanium", "$68")]),
 
@@ -54,16 +54,16 @@ GORP_BRANDS = [
   "announces itself. The outerwear is where Sounder does its best work, and it spans the full "
   "range of the category in one rail: a jacket that folds into its own pocket, a mountain-grade "
   "waterproof, Italian fleece, and a cotton hat with nothing technical about it whatsoever.",
-  [("/images/gorpcore/sounder-pacmach-1.jpg",
+  [("/images/gorpcore/stone/sounder-pacmach-1.jpg",
     "Sounder Pac Mach Jacket in deep navy ripstop",
     "Pac Mach Jacket &middot; Deep Navy Ripstop", "&pound;145"),
-   ("/images/gorpcore/sounder-protsp-1.jpg",
+   ("/images/gorpcore/stone/sounder-protsp-1.jpg",
     "Sounder x Protected Species waterproof jacket in olive",
     "&times; Protected Species Waterproof &middot; Olive", "&pound;275"),
-   ("/images/gorpcore/sounder-gilet-1.jpg",
+   ("/images/gorpcore/stone/sounder-gilet-1.jpg",
     "Sounder Himalayas Gilet in grey Italian polar fleece",
     "Himalayas Gilet &middot; Grey", "&pound;145"),
-   ("/images/gorpcore/sounder-bucket-1.jpg",
+   ("/images/gorpcore/stone/sounder-bucket-1.jpg",
     "Sounder Star Bucket Hat in spice cotton",
     "Star Bucket Hat &middot; Spice", "&pound;40")]),
 
@@ -91,26 +91,26 @@ GORP_BRANDS = [
   "whole range: everything attaches, closes or stows in a way somebody clearly argued about. The "
   "Anyday runs to seven colourways at one price, which is a deliberate choice &mdash; the bag does "
   "not get better as it gets louder.",
-  [("/images/gorpcore/ghost-kovert-1.jpg", "Ghost Golf Anyday Kovert Ops stand bag in matte black",
+  [("/images/gorpcore/stone/ghost-kovert-1.jpg", "Ghost Golf Anyday Kovert Ops stand bag in matte black",
     "Anyday &middot; Kovert Ops", "$415"),
-   ("/images/gorpcore/ghost-katana-1.jpg", "Ghost Golf Anyday Katana stand bag",
+   ("/images/gorpcore/stone/ghost-katana-1.jpg", "Ghost Golf Anyday Katana stand bag",
     "Anyday &middot; Katana", "$415"),
-   ("/images/gorpcore/ghost-awol-1.jpg", "Ghost Golf AWOL golf travel bag",
+   ("/images/gorpcore/stone/ghost-awol-1.jpg", "Ghost Golf AWOL golf travel bag",
     "AWOL&reg; Travel Bag", "$350"),
-   ("/images/gorpcore/ghost-bladecover-1.jpg", "Ghost Golf Katana blade putter cover",
+   ("/images/gorpcore/stone/ghost-bladecover-1.jpg", "Ghost Golf Katana blade putter cover",
     "Blade Putter Cover &middot; Katana", "$50")]),
 
  ("sunday-golf", "Sunday Golf", "San Diego, CA",
   "The counterweight to everything else here. Sunday builds for the short course, the twilight "
   "nine and the walk where a full bag is more equipment than the round deserves, and prices it so "
   "that keeping a second, smaller setup is a reasonable thing to do rather than an indulgence.",
-  [("/images/gorpcore/sunday-elcamino-1.jpg", "Sunday Golf El Camino mid-size stand bag in cool gray",
+  [("/images/gorpcore/stone/sunday-elcamino-1.jpg", "Sunday Golf El Camino mid-size stand bag in cool gray",
     "El Camino &middot; Cool Gray", "$200"),
-   ("/images/gorpcore/sunday-blade-1.jpg", "Sunday Golf blade putter headcover in black",
+   ("/images/gorpcore/stone/sunday-blade-1.jpg", "Sunday Golf blade putter headcover in black",
     "Blade Putter Headcover &middot; Black", "$45"),
-   ("/images/gorpcore/sunday-frosty-1.jpg", "Sunday Golf Big Frosty cooler in Mossy Oak Bottomland camo",
+   ("/images/gorpcore/stone/sunday-frosty-1.jpg", "Sunday Golf Big Frosty cooler in Mossy Oak Bottomland camo",
     "Big Frosty Cooler &middot; Mossy Oak Bottomland", "$40"),
-   ("/images/gorpcore/sunday-elcamino-3.jpg", "Sunday Golf El Camino bag strap and pocket detail",
+   ("/images/gorpcore/stone/sunday-elcamino-3.jpg", "Sunday Golf El Camino bag strap and pocket detail",
     "El Camino &middot; carry detail", "")]),
 
  ("gramicci", "Gramicci", "Est. 1982, Yosemite",
@@ -118,13 +118,13 @@ GORP_BRANDS = [
   "climbing clothes; golfers took them. The two details that matter are both structural and both "
   "date to the first pattern &mdash; a diamond gusset at the crotch and a webbing belt you work "
   "with one hand &mdash; and neither has needed revising in forty-odd years.",
-  [("/images/gramicci/gramicci-pant.jpg", "Gramicci Pant in organic cotton twill",
+  [("/images/gorpcore/stone/gramicci-pant.jpg", "Gramicci Pant in organic cotton twill",
     "Gramicci Pant", "$100"),
-   ("/images/gramicci/g-short.jpg", "Gramicci G-Short climbing short",
+   ("/images/gorpcore/stone/g-short.jpg", "Gramicci G-Short climbing short",
     "G-Short", "$70"),
-   ("/images/gramicci/taos-canvas-jacket.jpg", "Gramicci Taos canvas jacket",
+   ("/images/gorpcore/stone/taos-canvas-jacket.jpg", "Gramicci Taos canvas jacket",
     "Taos Canvas Jacket", "$127.50"),
-   ("/images/gramicci/guide-cap.jpg", "Gramicci Guide Cap",
+   ("/images/gorpcore/stone/guide-cap.jpg", "Gramicci Guide Cap",
     "Guide Cap", "$65")]),
 
  ("odd-ritual", "Odd Ritual", "Cape Town, South Africa",
@@ -165,32 +165,15 @@ GORP_BRANDS = [
   "Chase Pique is quietly among the better casual polos you can take to a course, at a price the "
   "golf aisle does not often reach. Nothing in the range was designed for golf, which is the whole "
   "point of the adopted route in.",
-  [("/images/gorpcore/carhartt-chase-black-1.jpg", "Carhartt WIP S/S Chase Pique Polo in black and gold",
+  [("/images/gorpcore/stone/carhartt-chase-black-1.jpg", "Carhartt WIP S/S Chase Pique Polo in black and gold",
     "S/S Chase Pique Polo &middot; Black/Gold", "&pound;50"),
-   ("/images/gorpcore/carhartt-chase-white-1.jpg", "Carhartt WIP S/S Chase Pique Polo in white and gold",
+   ("/images/gorpcore/stone/carhartt-chase-white-1.jpg", "Carhartt WIP S/S Chase Pique Polo in white and gold",
     "S/S Chase Pique Polo &middot; White/Gold", "&pound;50"),
-   ("/images/gorpcore/carhartt-wayne-1.jpg", "Carhartt WIP S/S Wayne Polo in dark navy, garment dyed",
+   ("/images/gorpcore/stone/carhartt-wayne-1.jpg", "Carhartt WIP S/S Wayne Polo in dark navy, garment dyed",
     "S/S Wayne Polo &middot; Dark Navy", "&pound;75"),
-   ("/images/gorpcore/carhartt-painter-1.jpg", "Carhartt WIP S/S Painter Polo in black with splatter wash",
+   ("/images/gorpcore/stone/carhartt-painter-1.jpg", "Carhartt WIP S/S Painter Polo in black with splatter wash",
     "S/S Painter Polo &middot; Black", "&pound;75")]),
 
- ("realtree", "Realtree &times; PUMA Golf", "Columbus, GA",
-  "Realtree turns forty as a licensor rather than a clothing company: it owns the camouflage and "
-  "partners with the people who cut the garments. This collection is PUMA Golf's, and it runs the "
-  "full spread from a vest in head-to-toe Legacy pattern to a polo where the camo is confined to a "
-  "collar tip. Prices sit with PUMA, so they are not printed here.",
-  [("/images/realtree-puma/realtree-fleece-golf-vest-0.jpg",
-    "Realtree x PUMA Golf fleece vest in Legacy camouflage",
-    "Fleece Golf Vest", ""),
-   ("/images/realtree-puma/realtree-helsinki-g-spikeless-golf-shoes-0.jpg",
-    "Realtree x PUMA Golf HELSINKI G spikeless golf shoe",
-    "HELSINKI G &middot; spikeless", ""),
-   ("/images/realtree-puma/realtree-cloudspun-tech-golf-hoodie-0.jpg",
-    "Realtree x PUMA Golf CLOUDSPUN tech hoodie",
-    "CLOUDSPUN Tech Hoodie", ""),
-   ("/images/realtree-puma/realtree-solid-golf-polo-0.jpg",
-    "Realtree x PUMA Golf solid polo with camo collar tip",
-    "Solid Golf Polo &middot; pattern at the collar", "")]),
 ]
 
 
@@ -237,7 +220,7 @@ def brands_section(rows):
             f'<a class="tx-more" href="/brands/{slug}">All {brand} coverage &rarr;</a>'
             f'</div></article>')
     return ('<section class="tx-sec" id="picks">\n'
-            '  <h2>Ten brands, four pieces each</h2>\n'
+            '  <h2>Nine brands, four pieces each</h2>\n'
             '  <p class="tx-sec-lead">Swipe each carousel for four products from that brand&rsquo;s '
             'current range. Every price was read from the brand&rsquo;s own store on 9/17/26 and is '
             'printed in the currency that store charges &mdash; sterling for Sounder and Carhartt '

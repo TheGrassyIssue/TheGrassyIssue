@@ -98,9 +98,9 @@ GORP_TOP = """
   <p><strong>Adopted.</strong> <strong>Gramicci</strong> has been making the same climbing pant
   since 1982 and got pulled onto golf courses by golfers, not by a marketing plan.
   <strong>Carhartt WIP</strong> has made workwear-derived clothing in Europe under licence since
-  1994 and turns up on this page because of one pique polo. <strong>Realtree</strong> is a
-  camouflage licensor rather than a clothing brand, and reaches golf through partners &mdash; PUMA
-  Golf and Sun Mountain among them. None of these three set out to dress a golfer. The fit is
+  1994 and turns up on this page because of one pique polo. <strong>Arc&rsquo;teryx</strong>,
+  <strong>Salomon</strong>, <strong>Goldwin</strong> and <strong>Purple Mountain Observatory</strong>
+  come from mountains and trails. None of these set out to dress a golfer first. The fit is
   roomier than golf cuts, the fabrics are heavier, and nothing has been engineered around a
   shoulder turn.</p>
   <p><strong>Built.</strong> <strong>Sentinel Golf</strong>, <strong>Sounder</strong>,
@@ -142,9 +142,9 @@ GORP_FAQ = [
  ("Which of these brands actually make golf-specific products?",
   "Sentinel Golf, Left of Field Golf, Sounder, Sunday Golf, Ghost Golf, Agronomy Workshop and Odd "
   "Ritual all design for golf directly. Gramicci and Carhartt WIP make outdoor and workwear "
-  "clothing that golfers adopted, so nothing in either range is built around a golf swing. Realtree "
-  "is a camouflage licensor rather than a manufacturer, and reaches the course through partners "
-  "such as PUMA Golf and Sun Mountain."),
+  "clothing that golfers adopted, so nothing in either range is built around a golf swing. "
+  "Arc&rsquo;teryx, Salomon and Purple Mountain Observatory are outdoor labels golfers borrow from; "
+  "Goldwin, a Japanese ski-wear maker, has made golf clothes alongside its mountain lines since 1981."),
  ("What should I buy first?",
   "An outer layer, because it is where the difference is most obvious and most useful. A packable "
   "ripstop jacket covers the wind and the shower you did not plan for and takes up almost no room "

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dad Golf Brands", "description": "Two golf brands making the genuinely unbothered thing \u2014 soft collars, honest colours and not one trend in sight.", "dateModified": "2026-12-14", "url": "https://thegrassyissue.com/brands/tag/dad-golf", "isPartOf": {"@type": "WebSite", "name": "The Grassy Issue", "url": "https://thegrassyissue.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Feed", "item": "https://thegrassyissue.com/"}, {"@type": "ListItem", "position": 2, "name": "The Brand Index", "item": "https://thegrassyissue.com/brands/"}, {"@type": "ListItem", "position": 3, "name": "Dad Golf Brands"}]}, "mainEntity": {"@type": "ItemList", "numberOfItems": 2, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Criquet Shirts", "url": "https://thegrassyissue.com/brands/criquet"}, {"@type": "ListItem", "position": 2, "name": "Rouqe Golf", "url": "https://thegrassyissue.com/brands/rouqe-golf"}]}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Dad Golf Brands", "description": "Two golf brands making the genuinely unbothered thing \u2014 soft collars, honest colours and not one trend in sight.", "dateModified": "2026-12-16", "url": "https://thegrassyissue.com/brands/tag/dad-golf", "isPartOf": {"@type": "WebSite", "name": "The Grassy Issue", "url": "https://thegrassyissue.com"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Feed", "item": "https://thegrassyissue.com/"}, {"@type": "ListItem", "position": 2, "name": "The Brand Index", "item": "https://thegrassyissue.com/brands/"}, {"@type": "ListItem", "position": 3, "name": "Dad Golf Brands"}]}, "mainEntity": {"@type": "ItemList", "numberOfItems": 2, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Criquet Shirts", "url": "https://thegrassyissue.com/brands/criquet"}, {"@type": "ListItem", "position": 2, "name": "Rouqe Golf", "url": "https://thegrassyissue.com/brands/rouqe-golf"}]}}</script>
 <style>
 @font-face{font-family:'In The Margins';src:url('/assets/fonts/inthemargins.woff2') format('woff2'),url('/assets/fonts/inthemargins.woff') format('woff'),url('/assets/fonts/inthemargins.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-regular.woff2') format('woff2'),url('/assets/fonts/editors-note-text-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-italic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bold.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bolditalic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bolditalic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}:root{--ink:#141414;--paper:#F4F1EA;--grass:#2D4A2B;--rough:#A8A878;--flag:#C7362C;
@@ -249,7 +249,7 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 #tx .tx-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 #tx h1{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
 #tx .tx-count{font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bx-ink60);margin-bottom:24px}
-#tx .tx-sec{max-width:72ch;margin:42px auto 0}
+#tx .tx-sec{max-width:720px;margin:42px auto 0}
 #tx .tx-sec h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;letter-spacing:-.01em;margin:0 0 14px}
 #tx .tx-sec p{font-size:17px;line-height:1.65;margin:0 0 15px}
 #tx .tx-sec-lead{opacity:.8}
@@ -258,7 +258,14 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
  text-transform:uppercase;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--bx-rule,#e6e4df)}
 #tx .tx-gloss dd{margin:0;font-size:16.5px;line-height:1.62}
 #tx section#picks{max-width:1200px}
-#tx .tx-picks{margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px}
+#tx section#picks>h2,#tx section#picks>.tx-sec-lead{max-width:720px;margin-left:auto;margin-right:auto}
+#tx .tx-picks{margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:1000px){#tx .tx-picks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){#tx .tx-picks{grid-template-columns:1fr}}
+#tx .brand-card{display:flex;flex-direction:column}
+#tx .brand-card .product-body{flex:1;display:flex;flex-direction:column}
+#tx .brand-card .tx-more{margin-top:auto;align-self:flex-start}
+#tx .brand-card .tx-lineup{margin-bottom:14px}
 #tx .brand-card .product-body h3 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(20,20,20,.25)}
 #tx .brand-card .product-body h3 a:hover{border-bottom-color:currentColor}
 #tx .tx-lineup{list-style:none;margin:14px 0 0;padding:0}
@@ -277,7 +284,7 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 #tx .product-body p{font-size:14.5px;line-height:1.55;margin:9px 0 0}
 #tx .cat-kicker{font-family:var(--bx-mono,ui-monospace,monospace);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
 #tx .tx-price{font-family:var(--bx-mono,ui-monospace,monospace);font-size:12px;letter-spacing:.06em}
-#tx .tx-faq{max-width:72ch;margin:46px auto 0}
+#tx .tx-faq{max-width:720px;margin:46px auto 0}
 #tx .tx-faq h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;margin:0 0 6px}
 #tx .tx-faq details{border-top:1px solid var(--bx-rule,#e6e4df);padding:14px 0}
 #tx .tx-faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}
@@ -285,7 +292,7 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 #tx .tx-faq summary::after{content:"+";float:right;opacity:.5}
 #tx .tx-faq details[open] summary::after{content:"2"}
 #tx .tx-faq p{font-size:16.5px;line-height:1.62;margin:10px 0 0}
-.product-gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e8e5dc}
+.product-gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E8E2D6}
 .pg-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
 .pg-track::-webkit-scrollbar{display:none}
 .pg-frame{flex:0 0 100%;height:100%;scroll-snap-align:center}
@@ -299,9 +306,13 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 .pg-dot{width:6px;height:6px;border-radius:50%;border:.5px solid var(--bx-ink,#141414);background:var(--bx-paper,#F4F1EA);padding:0;cursor:pointer;opacity:.55;transition:opacity .15s}
 .pg-dot.on{background:var(--bx-ink,#141414);opacity:1}
 @media(max-width:900px){.pg-arw{opacity:.85}}
-#tx .tx-intro{max-width:62ch;font-size:17px;line-height:1.62}
+#tx .tx-intro{max-width:720px;margin:0 auto;font-size:17px;line-height:1.62}
+#tx .tx-crumb,#tx h1,#tx .tx-count{max-width:720px;margin-left:auto;margin-right:auto}
 #tx .tx-intro p{margin:0 0 15px}
-#tx .tx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:34px 26px;margin:42px 0 0}
+#tx .tx-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;margin:42px 0 0}
+#tx .tx-grid>*{flex:0 0 calc((100% - 78px)/4);min-width:0}
+@media(max-width:1000px){#tx .tx-grid>*{flex-basis:calc((100% - 52px)/3)}}
+@media(max-width:720px){#tx .tx-grid>*{flex-basis:calc((100% - 26px)/2)}}
 #tx .tx-also{margin:58px 0 0;padding:26px 0 0;border-top:1px solid var(--bx-rule,#e6e4df)}
 #tx .tx-also h2{font-size:15px;letter-spacing:.02em;margin:0 0 14px;font-weight:700}
 #tx .tx-also-list{display:flex;flex-wrap:wrap;gap:8px}
@@ -350,7 +361,7 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
   </div>
 
   <div class="tx-grid">
-<a class="bc" href="/brands/criquet" data-slug="criquet" data-letter="C" data-upd="2026-12-04" data-az="criquet shirts" data-cats="apparel" data-regions="usa texas" data-tags="dad-golf post-round-friendly muni-energy" data-text="criquet shirts austin, tx austin&#x27;s original players shirt, est. 2010 — pima cotton, removable stays, made in peru and says so. dad golf post-round friendly muni energy apparel criquetshirts criquetshirts.com"><div class="bc-img"><img src="/images/criquet/classic-players-0.jpg" alt="Criquet Shirts" loading="lazy"><span class="bc-view">VIEW BRAND →</span></div><div class="bc-body"><div class="bc-name">Criquet Shirts</div><div class="bc-meta">AUSTIN, TX · APPAREL</div><p class="bc-line">Austin&#x27;s original players shirt, est. 2010 — Pima cotton, removable stays, made in Peru and says so.</p><div class="bc-tags"><span class="tag">MUNI ENERGY</span></div></div></a>
+<a class="bc" href="/brands/criquet" data-slug="criquet" data-letter="C" data-upd="2026-12-15" data-az="criquet shirts" data-cats="apparel" data-regions="usa texas" data-tags="dad-golf post-round-friendly muni-energy" data-text="criquet shirts austin, tx austin&#x27;s original players shirt, est. 2010 — pima cotton, removable stays, made in peru and says so. dad golf post-round friendly muni energy apparel criquetshirts criquetshirts.com"><div class="bc-img"><img src="/images/criquet/classic-players-0.jpg" alt="Criquet Shirts" loading="lazy"><span class="bc-view">VIEW BRAND →</span></div><div class="bc-body"><div class="bc-name">Criquet Shirts</div><div class="bc-meta">AUSTIN, TX · APPAREL</div><p class="bc-line">Austin&#x27;s original players shirt, est. 2010 — Pima cotton, removable stays, made in Peru and says so.</p><div class="bc-tags"><span class="tag">MUNI ENERGY</span></div></div></a>
 <a class="bc" href="/brands/rouqe-golf" data-slug="rouqe-golf" data-letter="R" data-upd="2026-11-04" data-az="rouqe golf" data-cats="apparel" data-regions="usa" data-tags="dad-golf muni-energy" data-text="rouqe golf canada mock necks and retro rugby stripes, shot on a dry mountain course. founder not publicly named. dad golf muni energy apparel rouqegolf rouqegolf.com"><div class="bc-img"><img src="/images/rouqe/fw24-green-0.jpg" alt="Rouqe Golf" loading="lazy"><span class="bc-view">VIEW BRAND →</span></div><div class="bc-body"><div class="bc-name">Rouqe Golf</div><div class="bc-meta">CANADA · APPAREL</div><p class="bc-line">Mock necks and retro rugby stripes, shot on a dry mountain course. Founder not publicly named.</p><div class="bc-tags"><span class="tag">MUNI ENERGY</span></div></div></a>
   </div>
 
@@ -600,6 +611,30 @@ function closeMenu(){var b=document.querySelector('.nav-toggle'),d=document.getE
   #tgi-sbox{flex:1 0 100%;order:3}
   #tgi-search-results{width:100%;right:auto;left:0}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

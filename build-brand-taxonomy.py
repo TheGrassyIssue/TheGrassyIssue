@@ -175,14 +175,14 @@ TAX = [
  construction language of the outdoors — ripstop, Dyneema, welded seams, webbing, fleece, bucket
  hats — arriving in a game that spent thirty years dressing like an office and calling it
  performance.</p>
- <p>Ten brands, reached by two different routes. <strong>Gramicci</strong> and
- <strong>Carhartt WIP</strong> came from genuine outdoor and workwear lineages and were adopted by
- golfers rather than aimed at them. <strong>Sentinel Golf</strong>, <strong>Sounder</strong>,
- <strong>Left of Field Golf</strong>, <strong>Sunday Golf</strong>, <strong>Ghost Golf</strong>,
- <strong>Agronomy Workshop</strong> and <strong>Odd Ritual</strong> went the other way, building
- golf product out of outdoor materials on purpose. <strong>Realtree</strong> sits between the two,
- licensing a camouflage pattern rather than making clothing at all. If you walk your rounds and
- carry, this is the shelf designed for you rather than adapted to you.</p>""",
+ <p>Thirteen brands, reached by two different routes. <strong>Gramicci</strong>,
+ <strong>Carhartt WIP</strong>, <strong>Arc&rsquo;teryx</strong>, <strong>Salomon</strong>,
+ <strong>Goldwin</strong> and <strong>Purple Mountain Observatory</strong> came from outdoor and
+ workwear lineages and were adopted by golfers rather than aimed at them. <strong>Sentinel
+ Golf</strong>, <strong>Sounder</strong>, <strong>Left of Field Golf</strong>, <strong>Sunday
+ Golf</strong>, <strong>Ghost Golf</strong>, <strong>Agronomy Workshop</strong> and <strong>Odd
+ Ritual</strong> went the other way, building golf product out of outdoor materials on purpose. If
+ you walk your rounds and carry, this is the shelf designed for you rather than adapted to you.</p>""",
  ),
 ("tag", "range-rat", "Range-Rat Golf Brands",
  "Range Practice Gear Brands | The Grassy Issue",
@@ -348,7 +348,7 @@ EXTRA = """<style>
 #tx .tx-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
 #tx h1{font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
 #tx .tx-count{font-family:var(--bx-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bx-ink60);margin-bottom:24px}
-#tx .tx-sec{max-width:72ch;margin:42px auto 0}
+#tx .tx-sec{max-width:720px;margin:42px auto 0}
 #tx .tx-sec h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;letter-spacing:-.01em;margin:0 0 14px}
 #tx .tx-sec p{font-size:17px;line-height:1.65;margin:0 0 15px}
 #tx .tx-sec-lead{opacity:.8}
@@ -357,7 +357,14 @@ EXTRA = """<style>
  text-transform:uppercase;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--bx-rule,#e6e4df)}
 #tx .tx-gloss dd{margin:0;font-size:16.5px;line-height:1.62}
 #tx section#picks{max-width:1200px}
-#tx .tx-picks{margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px}
+#tx section#picks>h2,#tx section#picks>.tx-sec-lead{max-width:720px;margin-left:auto;margin-right:auto}
+#tx .tx-picks{margin:26px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media(max-width:1000px){#tx .tx-picks{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){#tx .tx-picks{grid-template-columns:1fr}}
+#tx .brand-card{display:flex;flex-direction:column}
+#tx .brand-card .product-body{flex:1;display:flex;flex-direction:column}
+#tx .brand-card .tx-more{margin-top:auto;align-self:flex-start}
+#tx .brand-card .tx-lineup{margin-bottom:14px}
 #tx .brand-card .product-body h3 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(20,20,20,.25)}
 #tx .brand-card .product-body h3 a:hover{border-bottom-color:currentColor}
 #tx .tx-lineup{list-style:none;margin:14px 0 0;padding:0}
@@ -376,7 +383,7 @@ EXTRA = """<style>
 #tx .product-body p{font-size:14.5px;line-height:1.55;margin:9px 0 0}
 #tx .cat-kicker{font-family:var(--bx-mono,ui-monospace,monospace);font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
 #tx .tx-price{font-family:var(--bx-mono,ui-monospace,monospace);font-size:12px;letter-spacing:.06em}
-#tx .tx-faq{max-width:72ch;margin:46px auto 0}
+#tx .tx-faq{max-width:720px;margin:46px auto 0}
 #tx .tx-faq h2{font-family:var(--bx-serif,Georgia,serif);font-size:24px;margin:0 0 6px}
 #tx .tx-faq details{border-top:1px solid var(--bx-rule,#e6e4df);padding:14px 0}
 #tx .tx-faq summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}
@@ -384,7 +391,7 @@ EXTRA = """<style>
 #tx .tx-faq summary::after{content:"+";float:right;opacity:.5}
 #tx .tx-faq details[open] summary::after{content:"\2212"}
 #tx .tx-faq p{font-size:16.5px;line-height:1.62;margin:10px 0 0}
-.product-gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e8e5dc}
+.product-gallery{position:relative;aspect-ratio:4/5;overflow:hidden;background:#E8E2D6}
 .pg-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth}
 .pg-track::-webkit-scrollbar{display:none}
 .pg-frame{flex:0 0 100%;height:100%;scroll-snap-align:center}
@@ -398,9 +405,13 @@ EXTRA = """<style>
 .pg-dot{width:6px;height:6px;border-radius:50%;border:.5px solid var(--bx-ink,#141414);background:var(--bx-paper,#F4F1EA);padding:0;cursor:pointer;opacity:.55;transition:opacity .15s}
 .pg-dot.on{background:var(--bx-ink,#141414);opacity:1}
 @media(max-width:900px){.pg-arw{opacity:.85}}
-#tx .tx-intro{max-width:62ch;font-size:17px;line-height:1.62}
+#tx .tx-intro{max-width:720px;margin:0 auto;font-size:17px;line-height:1.62}
+#tx .tx-crumb,#tx h1,#tx .tx-count{max-width:720px;margin-left:auto;margin-right:auto}
 #tx .tx-intro p{margin:0 0 15px}
-#tx .tx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:34px 26px;margin:42px 0 0}
+#tx .tx-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:34px 26px;margin:42px 0 0}
+#tx .tx-grid>*{flex:0 0 calc((100% - 78px)/4);min-width:0}
+@media(max-width:1000px){#tx .tx-grid>*{flex-basis:calc((100% - 52px)/3)}}
+@media(max-width:720px){#tx .tx-grid>*{flex-basis:calc((100% - 26px)/2)}}
 #tx .tx-also{margin:58px 0 0;padding:26px 0 0;border-top:1px solid var(--bx-rule,#e6e4df)}
 #tx .tx-also h2{font-size:15px;letter-spacing:.02em;margin:0 0 14px;font-weight:700}
 #tx .tx-also-list{display:flex;flex-wrap:wrap;gap:8px}
