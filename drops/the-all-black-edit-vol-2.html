@@ -1599,6 +1599,16 @@ section.products>div[style*="max-width:760px"]{margin-left:auto!important;margin
 
 
 
+
+
+
+
+
+
+
+
+
+
 /*TGI-ENT-V1*/
 @font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-regular.woff2') format('woff2'),url('/assets/fonts/editors-note-text-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-italic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bold.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bolditalic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bolditalic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}
 body{font-family:var(--serif)}
@@ -1699,12 +1709,12 @@ function closeMenu(){var b=document.querySelector('.nav-toggle'),d=document.getE
 </script>
 <script src="/assets/js/more-rotate.js" defer></script>
 <script data-tgi="hsub-js">(function(){var w=document.querySelector('.tgi-hsub');if(!w)return;var b=w.querySelector('.tgi-hsub-btn'),p=w.querySelector('.tgi-hsub-panel');function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){var i=p.querySelector('input');if(i)setTimeout(function(){i.focus()},30);}}b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);});document.addEventListener('click',function(e){if(!p.hidden&&!w.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();</script>
-<script data-tgi="sub-inline">(function(){document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('substack.com/api/v1/free')<0||f.getAttribute('data-sent'))return;var i=f.querySelector('input[type=email]');if(!i||!i.value)return;e.preventDefault();f.setAttribute('data-sent','1');var b=f.querySelector('button');if(b){b.disabled=true;b.textContent='Sending\u2026';}var d=new URLSearchParams();d.append('email',i.value.trim());d.append('first_url',location.href);d.append('first_referrer',document.referrer||'');d.append('current_url',location.href);d.append('current_referrer',document.referrer||'');d.append('source','tgi-site');fetch(f.action,{method:'POST',mode:'no-cors',body:d}).then(function(){var m=document.createElement('div');m.className='tgi-sub-done';m.setAttribute('role','status');m.innerHTML='You\u2019re in. Check your inbox to confirm.<small>Sent by Substack, from The Grassy Issue</small>';f.parentNode.replaceChild(m,f);}).catch(function(){f.removeAttribute('data-sent');if(b){b.disabled=false;b.textContent='Subscribe \u2192';}f.setAttribute('target','_blank');HTMLFormElement.prototype.submit.call(f);});});})();</script>
 <script>/*TGI-BM-PILL*/(function(){var p=document.getElementById('lvlPill');if(!p||!('IntersectionObserver' in window))return;
 var t=p.querySelector('.pt'),m=p.querySelectorAll('.pm i'),cur=null;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){cur=e.target;var n=+cur.dataset.level;
 t.textContent=cur.dataset.name;for(var i=0;i<m.length;i++)m[i].className=i<n?'on':'';p.classList.add('on');}
 else if(cur===e.target){p.classList.remove('on');cur=null;}});},{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.lvl[data-level]').forEach(function(s){io.observe(s);});})();</script>
+<script data-tgi="sub-inline">(function(){document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('substack.com/api/v1/free')<0||f.getAttribute('data-sent'))return;var i=f.querySelector('input[type=email]');if(!i||!i.value)return;e.preventDefault();f.setAttribute('data-sent','1');var b=f.querySelector('button');if(b){b.disabled=true;b.textContent='Sending\u2026';}var d=new URLSearchParams();d.append('email',i.value.trim());d.append('first_url',location.href);d.append('first_referrer',document.referrer||'');d.append('current_url',location.href);d.append('current_referrer',document.referrer||'');d.append('source','tgi-site');fetch(f.action,{method:'POST',mode:'no-cors',body:d}).then(function(){var m=document.createElement('div');m.className='tgi-sub-done';m.setAttribute('role','status');m.innerHTML='You\u2019re in. Check your inbox to confirm.<small>Sent by Substack, from The Grassy Issue</small>';f.parentNode.replaceChild(m,f);}).catch(function(){f.removeAttribute('data-sent');if(b){b.disabled=false;b.textContent='Subscribe \u2192';}f.setAttribute('target','_blank');HTMLFormElement.prototype.submit.call(f);});});})();</script>
 </body>
 </html>
