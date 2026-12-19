@@ -706,13 +706,24 @@ BP2_CSS = """
 .bp2-feat .d{font-family:var(--serif);font-size:14.5px;line-height:1.5;opacity:.9}
 .bp2-feat .r{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.7);align-self:flex-start;padding-bottom:2px}
 .bp2-feat:hover .t{text-decoration:underline}
+.bp2-guide{grid-template-columns:1fr calc((100% - 44px)/2);background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.bp2-guide .g-img{order:2;position:relative;overflow:hidden;min-height:360px}
+.bp2-guide .g-img img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .6s ease}
+.bp2-guide:hover .g-img img{transform:scale(1.03)}
+.bp2-guide .g-flag{position:absolute;top:14px;left:14px;background:var(--flag,#C7362C);color:var(--paper);font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px}
+.bp2-guide .b{order:1;padding:34px 36px}
+.bp2-guide .c{opacity:.65}
+.bp2-guide .t{font-style:italic;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-.01em;margin-bottom:12px}
+.bp2-guide .d{opacity:.8}
+.bp2-guide .r{margin-top:18px;border:1px solid var(--paper);padding:9px 14px;font-size:10px}
+.bp2-guide:hover .t{text-decoration:none}.bp2-guide:hover .r{background:var(--paper);color:var(--ink)}
 .bp2-stories .bp-grid{padding:0;margin:0 0 70px;grid-template-columns:repeat(3,1fr)}
 .bp2-stories .bp-card{border-radius:0}
 .bp2-stories .bp-thumb{aspect-ratio:4/3}
 .bp2-stories .bp-title{font-size:19px;font-weight:700;line-height:1.22}
 @media(max-width:900px){.bp2-stories .bp-grid{grid-template-columns:repeat(2,1fr)}.bp2-feat{grid-template-columns:calc((100% - 22px)/2) 1fr}}
 @media(max-width:760px){.bp2-find{grid-template-columns:1fr;gap:24px}.bp2-box{border-left:0;padding-left:0;border-top:1px solid rgba(20,20,20,.15);padding-top:20px}
- .bp2-feat{grid-template-columns:1fr}.bp2-stories .bp-grid{grid-template-columns:1fr}.bp2-hero{height:440px}}
+ .bp2-feat{grid-template-columns:1fr}.bp2-guide .g-img{order:0;min-height:0;aspect-ratio:4/3}.bp2-guide .b{padding:22px 20px}.bp2-guide .t{font-size:23px}.bp2-stories .bp-grid{grid-template-columns:1fr}.bp2-hero{height:440px}}
 """
 
 
@@ -853,8 +864,13 @@ def brand_page(b):
             dm = re.search(r'<meta name="description" content="([^"]*)"', open(fpth, encoding="utf-8").read())
             fdesc = H.unescape(dm.group(1)) if dm else ""
             fdesc = re.sub(r"^(Brand to Know|Guest Field Guide)[^.]*\.(\s*\d+\.)?\s*", "", fdesc)
-        feat += (f'<a class="bp2-feat" href="{fe["url"]}">' + (f'<img src="{fimg}" alt="{H.escape(ftitle)}" loading="lazy">' if fimg else "")
-                 + f'<div class="b"><div class="c">{H.escape(fe["feature"])} &middot; {_fmt_date(_post_date(fe["url"]))}</div>'
+        # Guest Field Guides get their own look (Lenny, 17 Dec 2026: "I want the field guides and the brands to know
+        # pages on the dedicated brands pages to look more different"): ink panel like the homepage Special Field Note
+        # box, photo on the right with a red flag, italic title, boxed CTA. The Profile keeps the green band, photo left.
+        gcls = " bp2-guide" if "guide" in fe["feature"].lower() else ""
+        flag = f'<span class="g-flag">{H.escape(fe["feature"])}</span>' if gcls else ""
+        feat += (f'<a class="bp2-feat{gcls}" href="{fe["url"]}">' + (f'<div class="g-img"><img src="{fimg}" alt="{H.escape(ftitle)}" loading="lazy"' + (f' style="object-position:{fe["feature_pos"]}"' if fe.get("feature_pos") else "") + f'>{flag}</div>' if fimg and gcls else (f'<img src="{fimg}" alt="{H.escape(ftitle)}" loading="lazy">' if fimg else ""))
+                 + f'<div class="b"><div class="c">{"A Special Field Note" if gcls else H.escape(fe["feature"])} &middot; {_fmt_date(_post_date(fe["url"]))}</div>'
                  f'<div class="t">{H.escape(ftitle)}</div>' + (f'<div class="d">{H.escape(_clip(fdesc, 170))}</div>' if fdesc else "")
                  + f'<div class="r">{H.escape(fe.get("feature_cta", "Read it"))} &rarr;</div></div></a>')
     tiles = []

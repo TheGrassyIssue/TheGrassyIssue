@@ -1,11 +1,8 @@
-#!/usr/bin/env python3
-"""build-shoal-btk.py — Brand to Know: Shoal Golf Co. (cloned from build-puttwell-btk.py). 4 October 2026.
-Lenny: "let's do a brand to know- https://shoalgolfco.com/", then "let's build it and lean on extra lifestyle IRL
-images with a smaller catalog". Six cards (Standard colours merged into one card, towels into one), three IRL bands.
-FACTS: catalogue, prices and stock from shoalgolfco.com/products.json on 4 Oct 2026 (research/shoal/catalogue-2026-10-04.json);
-mission lines quoted verbatim from the shoalgolfco.com homepage; release quantities from Shoal's own post on X;
-quality view quoted from MyGolfSpy (Isaiah McGahee, 13 Aug 2026), attribution only, no link (Lenny: no links out
-to other golf publications). PHOTOS: Shoal's own store and homepage images, localised to /images/shoal-golf/btk-*.
+"""build-shoal-btk.py — Brand to Know: Shoal Golf Co. First built 4 Oct 2026 (old version: research/shoal/build-shoal-btk-oct.py.bak).
+REVAMP 17 Dec 2026 (Lenny: "needs more to it and some reviews. Build it a better"): owner reviews (golf forum owner of a Teal Standard,
+Shop app reviews, one golf style editor quoted without naming the outlet — no links to other golf publications), the Reserve, new colors,
+Standard vs Reserve vs Sunday vs Miura table, Shoal vs Shapland, color stock grid, how preorders work, verdict scorecard (our read of
+owner reports and specs). Content lives in research/shoal/content2.py; facts from research/shoal/revamp.json (shoalgolfco.com, Dec 17).
 """
 import html as H
 import json
@@ -16,87 +13,16 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent
 DONOR = ROOT / "drops/brand-to-know-manors.html"
 
-TITLE = "Shoal Golf Co.: Waxed-Canvas Golf Bags Made for the Walk"
-DESC = ("Brand to Know: Shoal Golf Co. makes waxed-canvas carry bags for golfers who walk: the Standard, the new "
-        "Simple Sunday, caps and a No Dirt towel, with prices.")
-H1 = "Brand to Know: Shoal Golf Co. &mdash; Waxed Canvas, Made for the Walk"
-BC = "Shoal Golf Co."
-SLUG = "brand-to-know-shoal-golf"
-IMG = "/images/shoal-golf"
-SHOP = "https://shoalgolfco.com/products/"
-A = "Shoal Golf Co."
-P = {
- "s01": (A, "The Standard Bag", "$450 (sold out)", "the-shoal-standard-bag",
-   "The bag Shoal is built on: 16 oz waxed canvas with leather trim, a 4-way top, a big zippered belly pocket and both single and double straps, at 6.4 lb without straps. It comes in ten colours released in numbered runs, and Sage uses a lighter 12 oz canvas. Every colour was sold out when we checked, so this is the one to watch for the next window."),
- "s02": (A, "The Simple Sunday Bag", "$250", "the-shoal-simple-sunday-bag",
-   "New on 30 September, and the one you can buy today. Waxed canvas, 2.65 lb, an 8-inch top with one divider, one strap and no internal rod, so it folds flat for travel. &ldquo;Crafted for the walk&rdquo; is stitched inside the lower pocket."),
- "s03": (A, "The Shag Bag", "$70", "the-shoal-shag-bag",
-   "A waxed-canvas drawstring bag that holds 60 to 65 practice balls, with a canvas carry handle. Better looking than mesh on the back of the cart."),
- "s04": (A, "Cotton Canvas Hat", "$44", "shoal-golf-co-cotton-canvas-hat",
-   "A structured cotton canvas cap with an embroidered Shoal patch and a contrast brim, modelled on old club and tournament caps."),
- "s05": (A, "Corduroy Hat", "$44", "shoal-golf-co-corduroy-hat",
-   "The corduroy version, with Shoal in embroidered script. Adjustable, one size."),
- "s06": (f"{A} x No Dirt", "Caddie Towel", "$35", "shoal-caddie-towel-white-with-green-stripes",
-   "A 44 by 22 inch tour-size towel made with No Dirt, with a built-in scrub pad for clubfaces and grooves. Five colourways, from white with green stripes to olive with cream."),
-}
-SECTIONS = [
- ("The Bags", "bags", ["s01","s02","s03"],
-  "<strong>Three picks &middot; $70&ndash;$450</strong>The Standard is the reason to know Shoal. The Simple Sunday is the lighter, cheaper way in, and it is in stock."),
- ("The Rest of the Kit", "kit", ["s04","s05","s06"],
-  "<strong>Three picks &middot; $35&ndash;$44</strong>Two caps and a tour towel: the small things that match the bag. All three were in stock when we checked, and the towel comes in five colourways."),
-]
-N = 6
-PQ = {
- "kit": ("crafted not to distract, but to complement the traditions of golf", "Shoal Golf Co.&rsquo;s mission"),
-}
-BANDS = {
- "bags": ("Crafted for the walk", "Shoal's own photos.", [("btk-band-1","A golfer on a foggy tee box between cypress trees","Fog on the tee"),("btk-band-2","The Grey Standard Bag on a desert course","Desert nine"),("btk-band-3","The Tan Standard Bag among desert grass and boulders","Last light")]),
- "kit": ("The small things", "", [("btk-band-4","The Navy Standard Bag on a course with palms behind","Navy"),("btk-band-5","The Salmon Standard Bag on a course lined with palms","Salmon"),("btk-band-6","The White Standard Bag lying on a practice range","The White")]),
- "after": ("Out on the links", "", [("btk-band-7","A links fairway under a long bank of cloud","Links"),("btk-band-8","The Sage Standard Bag standing on a fairway","Sage"),("btk-band-9","The Simple Sunday Bag lying on the grass","The Sunday")]),
-}
-TAKE = """
-<section class="products" data-btk="take">
-  <div class="writeup-body">
-    <div class="drop-tag grass">The TGI Take</div>
-    <p>Shoal Golf Co. makes golf bags for people who walk, and it makes very few of them. The core of the brand is one bag, the Standard: waxed canvas, leather trim and a four-way top, sold in numbered colour runs that open as preorders a few times a year. Shoal says the bag was &ldquo;inspired by four years of collegiate play,&rdquo; and it describes the goal as a bag &ldquo;that feels as natural to the game as the walk itself.&rdquo;</p>
-    <p>That restraint is the appeal. There is no cooler pocket and no logo the size of a dinner plate, just heavy canvas that will crease and darken with years of carrying, and it looks as right at a muni as at an old private club. The new Simple Sunday Bag takes the idea further: 2.65 pounds, one strap and no internal rod, made for a nine-hole evening or a quick range session.</p>
-    <p>The colours are where Shoal lets itself have some fun. Each one gets its own note on the site: Sage for windswept fairways and coastal grasses, Teal for the colours beyond the fairway that shift between blue and green in different light, Salmon for warm summer evenings and faded coastal tones, and Grey as the plain, versatile one. The small things follow the same rules. The No Dirt towel is a proper tour size with a scrub pad woven in, the shag bag swaps range mesh for waxed canvas, and the caps borrow from old club and tournament hats. Nothing here is loud, and nothing pretends to be technical gear.</p>
-    <p>On quality, the most useful outside view we found comes from a golf style editor who carries a Standard as his own bag. He wrote in August that it &ldquo;looks fantastic, feels genuinely premium,&rdquo; with a little more club tangle than the bags he compared it with, and with midsize grips said it is &ldquo;barely noticeable.&rdquo; The honest caveat is availability. At $450 the Standard is a considered buy, and every colour was sold out when we checked, so pick your colour now and be ready when the next window opens. Prices were read on Shoal&rsquo;s own store on 4 October 2026.</p>
-  </div>
-  <aside class="sidebar">
-    <div class="sidebar-card">
-      <div class="sidebar-label">Details</div>
-      <div class="sidebar-detail"><span class="l">Based</span><span>United States</span></div>
-      <div class="sidebar-detail"><span class="l">Founder</span><span>Not named; the brand cites four years of college golf</span></div>
-      <div class="sidebar-detail"><span class="l">Known for</span><span>Waxed-canvas carry bags in numbered colour runs</span></div>
-      <div class="sidebar-detail"><span class="l">Range here</span><span>$35&ndash;$450</span></div>
-      <div class="sidebar-detail"><span class="l">Our pick</span><span>The Simple Sunday Bag, $250</span></div>
-      <a href="https://shoalgolfco.com/" target="_blank" rel="noopener" class="sidebar-cta">Visit Shoal &#8599;</a>
-      <div class="hashtags">
-        <span class="hashtag">#ShoalGolfCo</span>
-        <span class="hashtag">#CraftedForTheWalk</span>
-        <span class="hashtag">#BrandToKnow</span>
-        <span class="hashtag">#WalkingGolf</span>
-      </div>
-    </div>
-  <div class="aff-disclosure" style="font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.5;margin-top:14px;line-height:1.6;">Some links may earn TGI a commission &mdash; <a href="/disclosure" style="border-bottom:1px solid currentColor;">details</a></div>
-  </aside>
-</section>
-"""
-FAQ = [
- ("Is the Shoal Standard Bag in stock?", "Not on 4 October 2026: all ten colours were sold out. Shoal releases the Standard in numbered colour runs through preorder windows. One spring release offered 60 Olive, 40 Tan, 25 Grey, 20 Light Blue and 10 Navy."),
- ("How much does the Shoal Standard Bag weigh?", "6.4 pounds without straps, in 16 oz waxed canvas. The Sage colourway uses a lighter 12 oz canvas. The Simple Sunday Bag weighs 2.65 pounds."),
- ("What is the difference between the Standard and the Simple Sunday?", "The Standard ($450) is a full stand bag with a 4-way top, a large belly pocket and single and double straps. The Simple Sunday ($250) is soft and unstructured, with an 8-inch top, one divider, one strap and no internal rod, so it folds for travel."),
- ("What colours does the Standard Bag come in?", "Ten: Grey, Olive, Tan, Navy, Teal, Sage, White, Charcoal, Slate Grey and Salmon. All ten were sold out on 4 October 2026; White, Charcoal, Slate Grey and Salmon arrived in the summer release."),
- ("Who founded Shoal Golf Co.?", "The brand does not name its founder on its site. It says the bag was inspired by four years of collegiate play."),
- ("What is the Shoal x No Dirt towel?", "A 44 by 22 inch tour-size caddie towel made with No Dirt, with a built-in scrub pad for cleaning clubfaces. It cost $35 in five colourways on 4 October 2026."),
-]
+exec(open(pathlib.Path(__file__).resolve().parent.joinpath('research/shoal/content2.py')).read())
 FRN = json.loads((ROOT / "research/shoal/frames.json").read_text())
+FR2 = json.loads((ROOT / "research/shoal/frames2.json").read_text())
+FRN["r01"] = FR2["r01"]
+FRN["m01"] = FR2["m01"]
 OUT = ROOT / f"drops/{SLUG}.html"
 URL = f"https://thegrassyissue.com/drops/{SLUG}"
 def card(k, idx):
     brand, item, price, handle, copy = P[k]
-    url = SHOP + handle
+    url = handle if handle.startswith("http") else SHOP + handle
     fr = FRN[k]
     label = H.unescape(f"{brand} {item}").replace('"', "")
     imgs = "".join(f'<div class="pg-frame"><img src="{f}" alt="{H.escape(label)} &middot; view {j+1} of {len(fr)}" loading="lazy" /></div>'
@@ -128,11 +54,11 @@ def head_top():
     items, pos = [], 1
     for sec in SECTIONS:
         for h in sec[2]:
-            items.append({"@type": "ListItem", "position": pos, "url": SHOP + P[h][3], "name": H.unescape(f"{P[h][0]} {P[h][1]}")})
+            items.append({"@type": "ListItem", "position": pos, "url": P[h][3] if P[h][3].startswith("http") else SHOP + P[h][3], "name": H.unescape(f"{P[h][0]} {P[h][1]}")})
             pos += 1
     blocks = [
         {"@context": "https://schema.org", "@type": "Article", "headline": TITLE, "description": DESC,
-         "url": URL, "image": og, "datePublished": "2026-10-04", "dateModified": "2026-10-04",
+         "url": URL, "image": og, "datePublished": DATE_PUB, "dateModified": DATE_MOD,
          "author": {"@type": "Person", "@id": "https://thegrassyissue.com/about#lenny", "name": "Lenny Harrington",
                     "url": "https://thegrassyissue.com/about", "sameAs": ["https://instagram.com/thegrassyissue"]},
          "publisher": {"@type": "Organization", "name": "The Grassy Issue", "url": "https://thegrassyissue.com/"},
@@ -194,7 +120,100 @@ def section(sec, n0):
             f'  <div class="drop-tag grass">{len(ids)} {"pick" if len(ids)==1 else "picks"}</div>\n'
             f'  <h2 class="products-hdr" id="{anchor}">{h2}</h2>\n'
             f'  <p class="cat-kicker">{kicker}</p>\n'
-            f'    <div class="products-grid">\n{cards}\n    </div>\n</section>\n'), n0 + len(ids)
+            f'    <div class="products-grid" data-n="{len(ids)}">\n{cards}\n    </div>\n</section>\n'), n0 + len(ids)
+
+
+CSS2 = """<style>/*TGI-SHOAL-V2*/
+.sv-glance{max-width:1080px;margin:28px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.sv-glance div{padding:14px 14px 16px;border-right:1px solid rgba(20,20,20,.15)}.sv-glance div:last-child{border-right:0}
+.sv-glance .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grass);margin-bottom:6px}
+.sv-glance .v{font-family:var(--serif);font-size:15px;line-height:1.35}
+.sv-rev{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1080px;margin:0 auto}
+.sv-col h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.sv-q{background:#fff;border-left:3px solid var(--grass);padding:14px 16px;margin:0 0 12px}.sv-col.bad .sv-q{border-left-color:#C7362C}
+.sv-q p{font-family:var(--serif);font-size:16px;line-height:1.45;margin:0 0 8px}
+.sv-q .who{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.sv-rating{display:flex;gap:18px;align-items:center;max-width:1080px;margin:0 auto 24px;padding:16px 18px;background:var(--grass);color:#fff}
+.sv-rating .big{font-family:var(--serif);font-size:40px;line-height:1}.sv-rating .t{font-family:var(--serif);font-size:15px;line-height:1.45}
+.sv-score{max-width:820px;margin:0 auto}.sv-row{display:grid;grid-template-columns:120px 110px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(20,20,20,.12)}
+.sv-row .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}.sv-dots{letter-spacing:3px;color:var(--grass);font-size:15px}.sv-dots i{color:rgba(20,20,20,.18);font-style:normal}
+.sv-row .n{font-family:var(--serif);font-size:15px;line-height:1.4}
+.sv-tbl{width:100%;max-width:1080px;margin:0 auto;border-collapse:collapse;background:#fff;font-family:var(--serif);font-size:15px}
+.sv-tbl th,.sv-tbl td{padding:11px 12px;border-bottom:1px solid rgba(20,20,20,.12);text-align:left;vertical-align:top}
+.sv-tbl th{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.sv-tbl td:first-child{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;width:150px}
+.sv-wrap{overflow-x:auto;max-width:1080px;margin:0 auto}
+.sv-colors{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1080px;margin:0 auto}
+.sv-colors figure{margin:0}.sv-colors img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.sv-colors figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px 0 0;display:flex;justify-content:space-between;gap:6px}
+.sv-colors .st{padding:2px 6px;background:var(--grass);color:#fff;font-size:9px}.sv-colors .st.out{background:transparent;color:var(--ink);border:1px solid rgba(20,20,20,.35)}
+.sv-steps{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sv-step{background:#fff;padding:16px 18px}.sv-step .h{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grass);margin-bottom:6px}
+.sv-step p{font-family:var(--serif);font-size:15px;line-height:1.5;margin:0}
+.products-grid[data-n]{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.products-grid[data-n]>.product-card{flex:0 0 calc((100% - 48px)/3);min-width:0}@media(max-width:820px){.products-grid[data-n]>.product-card{flex-basis:calc((100% - 24px)/2)}}@media(max-width:480px){.products-grid[data-n]>.product-card{flex-basis:100%}}
+.sv-fig{margin:0 0 12px}.sv-fig img{width:100%;display:block}.sv-fig figcaption{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65;padding:6px 0 0}
+.sv-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;max-width:1080px;margin:0 auto;align-items:center}
+.sv-2col.r{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.sv-2col .sv-score,.sv-2col .sv-wrap{max-width:none;margin:0}
+.sv-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:0 auto 22px}.sv-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.sv-step{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:start}.sv-step img{width:110px;height:110px;object-fit:cover;display:block}
+@media(max-width:820px){.sv-2col,.sv-2col.r{grid-template-columns:1fr}.sv-strip{grid-template-columns:repeat(3,1fr);gap:8px}.sv-step{grid-template-columns:84px 1fr}.sv-step img{width:84px;height:84px}}
+.sv-note{max-width:820px;margin:16px auto 0;font-family:var(--serif);font-size:15.5px;line-height:1.55}
+@media(max-width:820px){.sv-glance{grid-template-columns:1fr 1fr}.sv-glance div{border-bottom:1px solid rgba(20,20,20,.12)}.sv-rev{grid-template-columns:1fr}.sv-colors{grid-template-columns:repeat(2,1fr)}.sv-steps{grid-template-columns:1fr}.sv-row{grid-template-columns:96px 90px 1fr}}
+</style>
+"""
+
+def sec_open(tag, title, anchor, kicker):
+    return (f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">{tag}</div>\n'
+            f'  <h2 class="products-hdr" id="{anchor}">{title}</h2>\n  <p class="cat-kicker">{kicker}</p>\n')
+
+def glance():
+    return '\n<div class="sv-glance">' + ''.join(f'<div><div class="l">{l}</div><div class="v">{v}</div></div>' for l, v in GLANCE) + '</div>\n'
+
+def reviews():
+    M = FR2["mag"]
+    fig = lambda k, cap, alt: f'<figure class="sv-fig"><img src="{M[k]}" alt="{alt}" loading="lazy" /><figcaption>{cap}</figcaption></figure>'
+    def q(items, figs):
+        out = ""
+        for i, (t, w, d) in enumerate(items):
+            out += f'<div class="sv-q"><p>&ldquo;{t}&rdquo;</p><div class="who">{w} &middot; {d}</div></div>'
+            if i in figs: out += figs[i]
+        return out
+    return (sec_open("The reviews", "What Owners Say About Shoal", "reviews",
+            "<strong>Quoted as written</strong>Shoal&rsquo;s store has no review section, so these come from the Shop app and a golf forum. Most of the forum detail is one Teal Standard owner writing over three months, from unboxing in July to the end of October, so read it as one person&rsquo;s long-term notes. The short version: comfortable, good-looking, light on storage.")
+            + '<div class="sv-rating"><div class="big">5.0</div><div class="t">Average from 37 ratings on Shopify&rsquo;s Shop app, December 17, 2026.</div></div>'
+            + f'<div class="sv-rev"><div class="sv-col good"><h3>What they like</h3>{q(REVIEWS_GOOD, {})}</div>'
+            f'<div class="sv-col bad"><h3>What they don&rsquo;t</h3>{q(REVIEWS_BAD, {})}</div></div>\n</section>\n')
+
+def scorecard():
+    rows = ''.join(f'<div class="sv-row"><div class="k">{k}</div><div class="sv-dots">{"&#9679;"*n}<i>{"&#9679;"*(5-n)}</i></div><div class="n">{t}</div></div>' for k, n, t in SCORES)
+    return (sec_open("The verdict", "How the Standard Scores", "verdict",
+            "<strong>Out of five</strong>Our read of what owners report and what the specs say.")
+            + f'<div class="sv-2col"><figure class="sv-fig"><img src="{FR2["mag"]["score"]}" alt="The Tobacco Shoal Standard Bag standing on a fairway" loading="lazy" /><figcaption>The Standard in Tobacco</figcaption></figure><div class="sv-score">{rows}</div></div>\n</section>\n')
+
+def table(T, tag, title, anchor, kicker, note="", strip=None, side=None):
+    head = ''.join(f'<th>{c}</th>' for c in T["cols"])
+    body = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in T["rows"])
+    tbl = f'<div class="sv-wrap"><table class="sv-tbl"><tr>{head}</tr>{body}</table></div>'
+    st = ('<div class="sv-strip">' + ''.join(f'<figure class="sv-fig"><img src="{FR2["mag"][k]}" alt="{a}" loading="lazy" /><figcaption>{c}</figcaption></figure>' for k, a, c in strip) + '</div>') if strip else ''
+    if side:
+        k, a, c = side
+        tbl = f'<div class="sv-2col r"><div>{tbl}' + (f'<p class="sv-note" style="max-width:none">{note}</p>' if note else '') + f'</div><figure class="sv-fig"><img src="{FR2["mag"][k]}" alt="{a}" loading="lazy" /><figcaption>{c}</figcaption></figure></div>'
+        note = ""
+    return (sec_open(tag, title, anchor, kicker) + st + tbl
+            + (f'<p class="sv-note">{note}</p>' if note else '') + '\n</section>\n')
+
+def colors():
+    figs = ''.join(f'<figure><img src="{FR2["colors"][k]}" alt="The {H.escape(n)} Shoal Standard Bag on a golf course" loading="lazy" /><figcaption><span>{n}</span><span class="st{"" if st=="Preorder" else " out"}">{st}</span></figcaption></figure>' for n, k, st in COLORS)
+    return (sec_open("Every color", "The Standard, Color by Color", "colors",
+            "<strong>Stock on December 17, 2026</strong>Six colors open for preorder, five sold out. The new Black is also on preorder; we&rsquo;ve left its photos out because they don&rsquo;t look like real photographs. The White has been retired.")
+            + f'<div class="sv-colors">{figs}</div>\n</section>\n')
+
+def howto():
+    steps = ''.join(f'<div class="sv-step"><img src="{FR2["mag"][f"step-{i}"]}" alt="A Shoal Standard Bag on a golf course" loading="lazy" /><div><div class="h">{i}. {h}</div><p>{t}</p></div></div>' for i, (h, t) in enumerate(HOWTO, 1))
+    return (sec_open("How to buy", "How Shoal Preorders Work", "how-to-buy",
+            "<strong>Four things to know</strong>You don&rsquo;t just add a Standard to your cart. Here&rsquo;s how the runs work.")
+            + f'<div class="sv-steps">{steps}</div>\n</section>\n')
 
 
 def main(apply_):
@@ -214,21 +233,23 @@ def main(apply_):
   <h1>{H1}</h1>
   <div class="drop-meta">
     <span>Waxed canvas, made for walking</span><span class="dot"></span>
-    <span>6 picks &middot; checked 4 October 2026</span>
+    <span>8 picks &middot; checked December 17, 2026</span>
   </div>
 </header>
 
 <div class="drop-hero"><div class="drop-hero-img"><img src="{IMG}/btk-hero.jpg" alt="A Tan Shoal Standard Bag among desert grass and boulders above a golf course at sunset" fetchpriority="high" /></div></div>
 """
     body += TAKE
+    body += reviews()
     n = 1
     for s in SECTIONS:
         if s[1] in BANDS: body += band(s[1])
         if s[1] in PQ: body += pq(s[1])
         o, n = section(s, n); body += o
     if "after" in BANDS: body += band("after")
+    body += CLOSE
     body += faq_html()
-    out = head_top() + head_rest + body + tail
+    out = head_top() + head_rest.replace("</head>", CSS2 + "</head>", 1) + body + tail
     print(f"  {n-1} cards")
     if not apply_:
         print("  dry run — pass --apply"); return
@@ -239,7 +260,7 @@ def main(apply_):
     for leak in ("Manors Revisited", "Nicklaus", "Enron"):
         if leak in above: bad.append("leak " + leak)
     if fin.count('class="product-card"') != N: bad.append("card count")
-    if re.search(r"\bworth\b", re.sub(r"<[^>]+>", " ", above), re.I): bad.append("banned word")
+    if re.search(r"\b(worth|genuinely|honestly|straightforward|selling out)\b", re.sub(r"<[^>]+>", " ", above), re.I): bad.append("banned word")
     for f in set(re.findall(rf'src="({IMG}/[^"]+)"', fin)):
         if not (ROOT / f.lstrip("/")).is_file(): bad.append("missing " + f)
     for href in set(re.findall(r'href="(/(?:drops|guides)/[^"#]+)"', above)):

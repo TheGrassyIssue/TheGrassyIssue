@@ -6149,7 +6149,7 @@
    "profile": false,
    "feature": "Guest Field Guide",
    "feature_cta": "Read the guide",
-   "feature_img": "/images/guest-london-sounder/b-firsttee.jpg"
+   "feature_img": "/images/guest-london-sounder/bp-feature.jpg"
   },
   {
    "url": "/drops/golf-brands-brought-back",
@@ -9427,7 +9427,7 @@
    "profile": false,
    "feature": "Guest Field Guide",
    "feature_cta": "Read the guide",
-   "feature_img": "/images/guest-sf-sloat/b-lincoln.jpg"
+   "feature_img": "/images/guest-sf-sloat/bp-feature.jpg"
   },
   {
    "url": "/drops/what-makes-a-small-golf-brand-stand-out",
@@ -9814,7 +9814,7 @@
    "profile": false,
    "feature": "Guest Field Guide",
    "feature_cta": "Read the guide",
-   "feature_img": "/images/guest-minnesota-hinotori/b-crew-spring.jpg"
+   "feature_img": "/images/guest-minnesota-hinotori/bp-feature.jpg"
   },
   {
    "url": "/drops/swell-marks-hinotori-studio-grain-indie-golf-brands",
@@ -9878,6 +9878,11 @@
    "url": "/drops/brand-to-know-paris-golf-gallery",
    "title": "Brand to Know: Paris Golf Gallery, the Showroom That Says Golf Is the New Skateboarding",
    "profile": true
+  },
+  {
+   "url": "/drops/three-brands-paris-golf-gallery-vibe-caddy-flappa-studio",
+   "title": "Streetwear Golf: Paris Golf Gallery, Vibe Caddy and Flappa",
+   "profile": false
   }
  ],
  "itl-golf": [
@@ -10286,6 +10291,20 @@
   {
    "url": "/drops/three-brands-goldenrod-golf-no-return-club-winslow",
    "title": "Late in the Season: Goldenrod, No Return Club and Winslow",
+   "profile": false
+  }
+ ],
+ "vibe-caddy": [
+  {
+   "url": "/drops/three-brands-paris-golf-gallery-vibe-caddy-flappa-studio",
+   "title": "Streetwear Golf: Paris Golf Gallery, Vibe Caddy and Flappa",
+   "profile": false
+  }
+ ],
+ "flappa-studio": [
+  {
+   "url": "/drops/three-brands-paris-golf-gallery-vibe-caddy-flappa-studio",
+   "title": "Streetwear Golf: Paris Golf Gallery, Vibe Caddy and Flappa",
    "profile": false
   }
  ]

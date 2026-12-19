@@ -118,13 +118,24 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 .bp2-feat .d{font-family:var(--serif);font-size:14.5px;line-height:1.5;opacity:.9}
 .bp2-feat .r{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.7);align-self:flex-start;padding-bottom:2px}
 .bp2-feat:hover .t{text-decoration:underline}
+.bp2-guide{grid-template-columns:1fr calc((100% - 44px)/2);background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
+.bp2-guide .g-img{order:2;position:relative;overflow:hidden;min-height:360px}
+.bp2-guide .g-img img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .6s ease}
+.bp2-guide:hover .g-img img{transform:scale(1.03)}
+.bp2-guide .g-flag{position:absolute;top:14px;left:14px;background:var(--flag,#C7362C);color:var(--paper);font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px}
+.bp2-guide .b{order:1;padding:34px 36px}
+.bp2-guide .c{opacity:.65}
+.bp2-guide .t{font-style:italic;font-weight:400;font-size:28px;line-height:1.12;letter-spacing:-.01em;margin-bottom:12px}
+.bp2-guide .d{opacity:.8}
+.bp2-guide .r{margin-top:18px;border:1px solid var(--paper);padding:9px 14px;font-size:10px}
+.bp2-guide:hover .t{text-decoration:none}.bp2-guide:hover .r{background:var(--paper);color:var(--ink)}
 .bp2-stories .bp-grid{padding:0;margin:0 0 70px;grid-template-columns:repeat(3,1fr)}
 .bp2-stories .bp-card{border-radius:0}
 .bp2-stories .bp-thumb{aspect-ratio:4/3}
 .bp2-stories .bp-title{font-size:19px;font-weight:700;line-height:1.22}
 @media(max-width:900px){.bp2-stories .bp-grid{grid-template-columns:repeat(2,1fr)}.bp2-feat{grid-template-columns:calc((100% - 22px)/2) 1fr}}
 @media(max-width:760px){.bp2-find{grid-template-columns:1fr;gap:24px}.bp2-box{border-left:0;padding-left:0;border-top:1px solid rgba(20,20,20,.15);padding-top:20px}
- .bp2-feat{grid-template-columns:1fr}.bp2-stories .bp-grid{grid-template-columns:1fr}.bp2-hero{height:440px}}
+ .bp2-feat{grid-template-columns:1fr}.bp2-guide .g-img{order:0;min-height:0;aspect-ratio:4/3}.bp2-guide .b{padding:22px 20px}.bp2-guide .t{font-size:23px}.bp2-stories .bp-grid{grid-template-columns:1fr}.bp2-hero{height:440px}}
 
 /*TGI-MOBILE-BTN-V1*/
 .nav-toggle{display:none;width:28px;height:20px;flex-direction:column;justify-content:space-between;padding:0;background:none;border:none;cursor:pointer}
@@ -189,7 +200,7 @@ footer{border-top:1px solid rgba(20,20,20,.15);padding:26px 24px 60px;max-width:
 <section class="bp2-stories">
 <div class="bp2-kick">On The Grassy Issue</div>
 <h2 class="bp-gridhdr">Every story featuring SLOAT</h2>
-<a class="bp2-feat" href="/drops/brand-to-know-sloat"><img src="/images/sloat/card-hero.jpg" alt="SLOAT: San Francisco Golf Clothes in Natural Fibers Only" loading="lazy"><div class="b"><div class="c">The Profile &middot; Oct 21, 2026</div><div class="t">SLOAT: San Francisco Golf Clothes in Natural Fibers Only</div><div class="d">Organic cotton fleece, merino polos and Ventile outerwear made in Portugal, hats made in Queens. All 16 pieces, $65 to $595.</div><div class="r">Read the profile &rarr;</div></div></a><a class="bp2-feat" href="/drops/guest-field-guide-san-francisco-sloat"><img src="/images/guest-sf-sloat/b-lincoln.jpg" alt="San Francisco, According to SLOAT: Where the Founders Play, Eat and Surf" loading="lazy"><div class="b"><div class="c">Guest Field Guide &middot; Nov 25, 2026</div><div class="t">San Francisco, According to SLOAT: Where the Founders Play, Eat and Surf</div><div class="d">SLOAT founders Dan Fibiger and Teague Moriarty on golf along Sloat Boulevard: the Presidio, Harding Park and Crystal Springs, two rounds they travel for, where they eat…</div><div class="r">Read the guide &rarr;</div></div></a>
+<a class="bp2-feat" href="/drops/brand-to-know-sloat"><img src="/images/sloat/card-hero.jpg" alt="SLOAT: San Francisco Golf Clothes in Natural Fibers Only" loading="lazy"><div class="b"><div class="c">The Profile &middot; Oct 21, 2026</div><div class="t">SLOAT: San Francisco Golf Clothes in Natural Fibers Only</div><div class="d">Organic cotton fleece, merino polos and Ventile outerwear made in Portugal, hats made in Queens. All 16 pieces, $65 to $595.</div><div class="r">Read the profile &rarr;</div></div></a><a class="bp2-feat bp2-guide" href="/drops/guest-field-guide-san-francisco-sloat"><div class="g-img"><img src="/images/guest-sf-sloat/bp-feature.jpg" alt="San Francisco, According to SLOAT: Where the Founders Play, Eat and Surf" loading="lazy"><span class="g-flag">Guest Field Guide</span></div><div class="b"><div class="c">A Special Field Note &middot; Nov 25, 2026</div><div class="t">San Francisco, According to SLOAT: Where the Founders Play, Eat and Surf</div><div class="d">SLOAT founders Dan Fibiger and Teague Moriarty on golf along Sloat Boulevard: the Presidio, Harding Park and Crystal Springs, two rounds they travel for, where they eat…</div><div class="r">Read the guide &rarr;</div></div></a>
 <div class="bp-grid">
   <a class="bp-card" href="/drops/winter-golf-earth-tones">
     <div class="bp-thumb"><img src="/images/winter-earth/card-hero.jpg" loading="lazy" alt="Winter Earth Tones: Six Golf Color Pairings for the Cold"></div>
@@ -521,6 +532,30 @@ function closeMenu(){var b=document.querySelector('.nav-toggle'),d=document.getE
   #tgi-sbox{flex:1 0 100%;order:3}
   #tgi-search-results{width:100%;right:auto;left:0}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
