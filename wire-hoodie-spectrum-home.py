@@ -19,7 +19,7 @@ CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "hoodie-spectrum"
 
 SLIDES = [
-    ("card-hero", "A golfer in a navy Mantra Golf hoodie on a rocky links course",
+    ("card-hero", "A color wheel made of golf hoodies from the post",
      "The Edit", "The Hoodie Spectrum",
      "One simple product, 112 directions: hoodies from 58 independent brands, white to black."),
     ("h41-1", "Golf Wang Save The Bees hoodie in orange",

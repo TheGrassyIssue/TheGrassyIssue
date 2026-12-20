@@ -196,7 +196,7 @@ H1 = "The Hoodie Spectrum"
 BC = "The Hoodie Spectrum"
 URL = f"https://thegrassyissue.com/drops/{SLUG}"
 OUT = ROOT / f"drops/{SLUG}.html"
-HERO_ALT = "A golfer in a navy Mantra Golf hoodie chipping beside the flag on a rocky links green"
+HERO_ALT = "A color wheel made of hoodies from this post, bright colors around the outside and neutrals from cream to black inside"
 
 TAKE = """
 <section class="products" data-btk="take">
