@@ -65,6 +65,31 @@ CONFIG = {
    aside=("The idea", "Not Augusta or Pebble: the muni, the small club and the hidden gem you play every week."),
    tall=None,  # home1 is the hero photo; no other unused real photo
    wide=None, small=None),
+ "brand-to-know-greyson-clothiers": dict(
+   head="From the Polo Floor to the Pack", kicker=("Since 2015", "A Duke golfer, a job at Ralph Lauren and a brand named for his daughter."),
+   aside=("The name", "Schaefer named the brand after his first daughter, Greyson."),
+   tall=("research/greyson/raw/k23-10", .5, .5, "Close-up of a light blue Greyson knit cardigan with its neck label and a button", "The knit, up close"),
+   wide=None,
+   small=("research/greyson/raw/k11-15", .5, .5, "Close-up of the collar and buttons of a grey Greyson knit polo", "A knit polo collar")),
+ "brand-to-know-briefing-golf": dict(
+   lift=[0, 1, 3],
+   head="From Gun Case to Golf Bag", kicker=("Tokyo, since 1998", "A Japanese label, an American military factory and a tote based on a gun case."),
+   aside=("The pause", "After September 11, 2001, its American factory went entirely to military work. BRIEFING came back in 2003."),
+   tall=("research/briefing/life/cut1_0001_e89a121d-493a-4348-a513-8bafc6e668d1.jpg", .5, .3, "A man in a grey coat with a black BRIEFING backpack outside a brick building", "From BRIEFING&rsquo;s own photos"),
+   wide=("research/briefing/life/14.jpg", .5, .2, "A BRIEFING store front with bags and clothes on display", "The shops", "Stores in Japan, Taiwan and South Korea, and none in the U.S."),
+   small=("research/briefing/life/182A0544.jpg", .45, .5, "A man with a black BRIEFING backpack walking on a grassy coastal hill", "Off the course, from BRIEFING&rsquo;s own photos")),
+ "brand-to-know-radmor": dict(
+   lift=[0, 1, 3],
+   head="Half of Each Name", kicker=("Seattle", "Two college teammates, a denim maker and golf clothes without virgin polyester."),
+   aside=("The fiber", "Peruvian Pima cotton and Tencel instead of what Conrad calls an oil-based plastic."),
+   tall=("research/radmor/raw/hero-wide", .35, .5, "A man in a cream Radmor knit polo and navy trousers sitting in a wooden chair on a terrace with mountains behind", "From Radmor&rsquo;s own photos"),
+   wide=("research/radmor/raw/w-Tindall_2_Shopify_Wide.jpg", .5, .2, "A golfer in a dark Radmor jacket and cap on a tree-lined fairway", "Radmor", "Started by two University of Washington golf teammates."),
+   small=None),
+ "brand-to-know-penfold-golf": dict(
+   lift=[1, 2, 3],
+   head="Birmingham, 1927, and Back Again", kicker=("Since 1927", "A ball maker, a war, a long quiet spell and a cheeky email."),
+   aside=("The comeback", "Gavin Perrett restarted the brand from his attic in January 2020."),
+   tall=None, wide=None, small=None),  # every Penfold lifestyle photo is already on this page or Brought Back
  "brand-to-know-forresters-outerwear": dict(
    head="Rainwear From Portland, Again", kicker=("Portland, Oregon", "A golfer who hated rain delays, a long nap, and a comeback."),
    aside=("The founder", "Fiske Forrester &ldquo;refused to let poor weather ruin a round.&rdquo;"),
@@ -111,6 +136,14 @@ def apply_page(slug, cfg, write):
     take = s[a:b]
     if redo:
         paras, new_take = paras_redo, take
+    elif cfg.get("lift"):  # story lives inside the Take: lift these plain <p> paragraphs (by index) out of it
+        body_end = take.index("<aside") if "<aside" in take else len(take)
+        ps = list(re.finditer(r'\s*<p>(.*?)</p>', take[:body_end], re.S))
+        pick = [ps[i] for i in cfg["lift"]]
+        paras = [m.group(1) for m in pick]
+        new_take = take
+        for m in reversed(pick):
+            new_take = new_take[:m.start()] + new_take[m.end():]
     else:
         h = re.search(r'\s*<h2 class="products-hdr btk-story-hdr">[^<]*</h2>', take)
         assert h, slug
