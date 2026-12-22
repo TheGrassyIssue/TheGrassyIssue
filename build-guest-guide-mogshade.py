@@ -21,7 +21,7 @@ exec(_src.split("# ---------- WHERE WE PLAY ----------")[0].split('"""', 2)[2])
 _hin = (ROOT / "build-guest-guide-hinotori.py").read_text(encoding="utf-8")
 exec(_hin[_hin.index("CSS = CSS.replace("):_hin.index("# ---------- WHERE I PLAY ----------")])  # CSS + course()
 
-CSS = CSS.replace("</style>", "div.gg-course.nophoto{grid-template-columns:minmax(0,1fr)!important}div.gg-course.nophoto>div:first-child{max-width:820px}.gg-rimgs[data-n=\"1\"] img{aspect-ratio:2/1!important}.gg-sub{margin:56px auto 0;max-width:1240px}.gg-sub:first-child{margin-top:28px}.gg-subh{display:flex;align-items:baseline;gap:16px;background:#2D4A2B;color:#F4F1EA;padding:16px 22px;margin-bottom:6px}.gg-subh .n{font-family:var(--serif);font-size:34px;line-height:1;opacity:.6}.gg-subh .k{font-family:var(--serif);font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1}.gg-subh .s{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-left:auto}@media(max-width:600px){.gg-subh .s{display:none}}.products-grid[data-n=\"4\"]{max-width:820px;margin-left:auto;margin-right:auto}@media(min-width:821px){.products-grid[data-n=\"4\"]>.product-card{flex-basis:calc((100% - 24px)/2)}}</style>")
+CSS = CSS.replace("</style>", ".products-grid .product-desc{font-size:14px;text-rendering:geometricPrecision}.products-grid .product-name{text-rendering:geometricPrecision}div.gg-course.nophoto{grid-template-columns:minmax(0,1fr)!important}div.gg-course.nophoto>div:first-child{max-width:820px}.gg-rimgs[data-n=\"1\"] img{aspect-ratio:2/1!important}.gg-sub{margin:56px auto 0;max-width:1240px}.gg-sub:first-child{margin-top:28px}.gg-subh{display:flex;align-items:baseline;gap:16px;background:#2D4A2B;color:#F4F1EA;padding:16px 22px;margin-bottom:6px}.gg-subh .n{font-family:var(--serif);font-size:34px;line-height:1;opacity:.6}.gg-subh .k{font-family:var(--serif);font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1}.gg-subh .s{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-left:auto}@media(max-width:600px){.gg-subh .s{display:none}}.products-grid[data-n=\"4\"]{max-width:820px;margin-left:auto;margin-right:auto}@media(min-width:821px){.products-grid[data-n=\"4\"]>.product-card{flex-basis:calc((100% - 24px)/2)}}</style>")
 SLUG = "guest-field-guide-portugal-mogshade"
 URL = f"https://thegrassyissue.com/drops/{SLUG}"
 IMG = "/images/guest-portugal-mogshade"
@@ -42,8 +42,8 @@ COURSES = [
    ("The hole he loves", "&ldquo;#3.&rdquo;"),
    ("One tip", "&ldquo;Don&rsquo;t let the scorecard fool you. It&rsquo;s a short golf course, but you need to think your way around it. Irons off the tee are the smart play.&rdquo;")],
   "Rua do Golfe 17, Belas. No. 3 is a 176-meter par 3 the club calls one of the most beautiful in Portugal. Visitors book tee times online; 2026 green fees ran &euro;68&ndash;79 (about $73&ndash;85).",
-  [("c-lsc-a.jpg", "A tree-lined green with two bunkers at Lisbon Sports Club", f"Lisbon Sports Club &middot; {VIA}"),
-   ("c-lsc-b.jpg", "A golfer tossing a ball under huge pine trees at Lisbon Sports Club", f"Under the pines &middot; {VIA}")]),
+  [("c-lsc-a.jpg", "The tree-lined first green with two bunkers at Lisbon Sports Club", "Hole 1, Lisbon Sports Club &middot; &copy; JGF.WORKS"),
+   ("c-lsc-b.jpg", "A golfer tossing a ball under huge pine trees at Lisbon Sports Club", "Under the pines &middot; &copy; JGF.WORKS")]),
  ("02", "PGA Aroeira I", "Charneca da Caparica &middot; resort course &middot; 18 holes, par 72",
   [("The course", "Frank Pennink&rsquo;s course from the early 1970s, also called the Pines Classic, about 25 km south of Lisbon across the Tagus. It runs through protected umbrella-pine woodland and hosted the Portuguese Open in 1996 and 1997."),
    ("Nic&rsquo;s take", "&ldquo;It&rsquo;s a course I know particularly well, having spent quite a bit of time there teaching golf. At dawn, the interplay of light and shade is spectacular.&rdquo;"),
@@ -58,8 +58,8 @@ COURSES = [
    ("The hole he loves", "&ldquo;#4.&rdquo;"),
    ("One tip", "&ldquo;Leave your expectations and the scorecard at home. Embrace the imperfections and enjoy the golf course for what it is and what it could be. If you manage to find it!&rdquo;")],
   "Location withheld at Nic&rsquo;s request.",
-  [("c-mys-a.jpg", "Black-and-white photo of a golfer chipping toward a flag in the dunes by the sea", f"The mystery nine &middot; {VIA}"),
-   ("c-mys-b.jpg", "Black-and-white photo of a stone Hole No. 5 marker in long grass", f"Hole No. 5 &middot; {VIA}")]),
+  [("c-mys-a.jpg", "Black-and-white photo of a golfer chipping toward a flag in the dunes by the sea", "The mystery nine &middot; &copy; JGF.WORKS"),
+   ("c-mys-b.jpg", "Black-and-white photo of a stone Hole No. 5 marker in long grass", "Hole No. 5 &middot; &copy; JGF.WORKS")]),
 ]
 SPECIAL = [
  ("04", "Terras da Comporta: Dunas and Torre", "Comporta &middot; Alentejo coast &middot; two courses",
@@ -67,15 +67,15 @@ SPECIAL = [
    ("Nic&rsquo;s take", "&ldquo;Something quite unusual for Portugal. Two courses that make me want to play again immediately after finishing, where tee shots and approaches stimulate your brain.&rdquo;"),
    ("Insider knowledge", "&ldquo;The courses really mess with your depth perception, so trust the yardages rather than your eyes. And play them now, while the landscape remains largely untouched by the planned villa developments. Finish the day with food and drinks on Comporta beach.&rdquo;")],
   "Around 730 homes and four hotels are planned across the estate.",
-  [("c-com-a.jpg", "A golfer on a ridge beside two umbrella pines at Terras da Comporta", f"Terras da Comporta &middot; {VIA}"),
-   ("c-com-b.jpg", "A swirling sandy waste bunker with a lone tree, seen from above, at Terras da Comporta", f"From above &middot; {VIA}")]),
+  [("c-com-a.jpg", "A golfer on a ridge beside two umbrella pines at Terras da Comporta", "Terras da Comporta &middot; &copy; Juha Tuukkanen"),
+   ("c-com-b.jpg", "A swirling sandy waste bunker with a lone tree, seen from above, at Terras da Comporta", "From above &middot; &copy; Juha Tuukkanen")]),
  ("05", "Tr&oacute;ia", "Tr&oacute;ia Peninsula &middot; Robert Trent Jones Sr., 1980 &middot; closed until March 2027",
   [("The course", "At the northern tip of the Tr&oacute;ia Peninsula, between the Atlantic and the Sado estuary, with the Arr&aacute;bida hills across the water. Robert Trent Jones Sr. laid it out in 1980, and it hosted the 1983 Portuguese Open. It is closed while RTJ II (Bruce Charlton and Mike Gorman) reworks it, with reopening set for March 2027."),
    ("Nic&rsquo;s take", "&ldquo;The original Robert Trent Jones Sr. layout was one of my favourite courses in Portugal. Sand, pine trees, the ocean and the Arr&aacute;bida mountains in the background. Following an extensive redesign, I&rsquo;m curious to see whether Tr&oacute;ia has retained its understated character, and particularly what&rsquo;s become of the iconic third hole &hellip;&rdquo;"),
    ("Insider knowledge", "&ldquo;Take the ferry from Set&uacute;bal. It&rsquo;s part of the experience.&rdquo;")],
   "The third is a 368-meter par 4 that Jones rated among the best holes he designed. From Set&uacute;bal, Atlantic Ferries runs a 25-minute car ferry and a 15-minute passenger catamaran.",
-  [("c-troia-a.jpg", "Sunrise over a tee and green beside a lake, with umbrella pines, at Tr&oacute;ia", "Tr&oacute;ia before the redesign &middot; Leading Courses"),
-   ("c-troia-b.jpg", "A green with a flagstick and front bunkers framed by pines at Tr&oacute;ia", "Tr&oacute;ia in 2020 &middot; UK Golf Guy")]),
+  [("c-troia-a.jpg", "Nicola Mulinaris, out of focus, mid-swing with yellow flags behind him at Tr&oacute;ia", "Nic at Tr&oacute;ia &middot; &copy; Juha Tuukkanen"),
+   ("c-troia-b.jpg", "A golfer watching his ball run toward a yellow flag on a grassy green at Tr&oacute;ia", "Tr&oacute;ia &middot; &copy; Juha Tuukkanen")]),
 ]
 
 # ---------- AFTER THE ROUND ----------
@@ -86,7 +86,7 @@ AFTER = [
   "Dinner Monday through Saturday; seafood from the Sesimbra and Peniche auctions, tiramis&ugrave; by the slice. Photos: A&rsquo;Paranza, via Mogshade",
   [("r-par-1.jpg", "A bowl of paccheri pasta with a glass of white wine at A'Paranza"), ("r-par-2.jpg", "A slice of tiramisu with an amaretti biscuit at A'Paranza")]),
  ("Eat", "Pizzin", "Pop-ups around Lisbon &middot; pizza", "Wherever Bruno happens to be cooking. Follow him on Instagram, track down his next pop-up and order whatever pizza he&rsquo;s making that day.",
-  "Bruno Contin&rsquo;s roving pizza nights, like a one-off at Salta in November 2026. Photos: Pizzin, via Mogshade",
+  "Bruno Contin&rsquo;s roving pizza nights, like a one-off at Salta in November 2026. Follow <a href='https://www.instagram.com/pizzin.lx/' target='_blank' rel='noopener'>@pizzin.lx</a> for the next one. Photos: Pizzin, via Mogshade",
   [("r-piz-1.jpg", "A pizza with burrata and green pesto on a plate beside a glass of white wine"), ("r-piz-2.jpg", "A grinning cook in glasses holding up a pizza")]),
  ("Drink", "A Viagem das Horas", "Rua Actor Jos&eacute; Ricardo 1, Arroios &middot; natural wine", "Natural wines, vinyl records and good people. Very easy to lose track of time here.",
   "Across the street from Alfredo. It has opened weeknights only, so check before a weekend visit. Photos: Gabriell Vieira for Time Out Lisboa", [("r-via-1.jpg", "The corner terrace of A Viagem das Horas on a cobbled Arroios street"), ("r-via-2.jpg", "A bowl of raw marinated fish with spring onion and nori at A Viagem das Horas")]),
@@ -99,14 +99,14 @@ AFTER = [
   "Across from the National Museum of Ancient Art; emerging international artists, residencies and talks. Tuesday to Saturday afternoons. Photo: ERITAGE, via Mogshade",
   [("r-erit-1.jpg", "A man in a cap taking a photo with a film camera on a Lisbon street of pink buildings")]),
  ("Hang out", "Coletivo Gira", "Marvila and around Lisbon &middot; roda de samba", "Find out where their next roda de samba is happening. A little taste of Brazil in Lisbon.",
-  "A samba circle started in 2020 by Brazilian women in Lisbon. Since January 2026, a weekly roda on Saturday late afternoons at F&aacute;brica Bra&ccedil;o de Prata. Photo: F&aacute;brica Bra&ccedil;o de Prata by Vitor Oliveira, Wikimedia Commons", [("r-gira-1.jpg", "The old factory building of F&aacute;brica Bra&ccedil;o de Prata in Marvila")]),
+  "A samba circle started in 2020 by Brazilian women in Lisbon. The roda moves around, so check @gira.coletivo for where the next one is; F&aacute;brica Bra&ccedil;o de Prata in Marvila is one of the places it has been held. Photo: F&aacute;brica Bra&ccedil;o de Prata by Vitor Oliveira, Wikimedia Commons", [("r-gira-1.jpg", "The old factory building of F&aacute;brica Bra&ccedil;o de Prata in Marvila, one of the places the roda has been held")]),
  ("Hang out", "Jardim do Torel", "Colina de Santana &middot; garden", "A little green oasis above the city, with beautiful views over Lisbon. Bring a book, grab a coffee and enjoy a quieter side of the city, away from the crowds.",
   "Up the Elevador do Lavra funicular or on foot up Rua do Telhal; it looks across Avenida da Liberdade to the river. Photos: GualdimG, Wikimedia Commons (CC BY-SA 4.0)", [("r-tor-1.jpg", "The lawn of Jardim do Torel under a plane tree, looking out over Lisbon"), ("r-tor-2.jpg", "A yellow villa above the Jardim do Torel garden")]),
  ("Visit", "Gulbenkian", "Lisbon &middot; museum and garden", "Go for the art, stay for the gardens. A wonderful escape from the city without actually leaving it.",
   "The museum reopened in July 2026 after a restoration; the garden is by Viana Barreto and Ribeiro Telles. Photo: Gulbenkian Foundation, via Mogshade",
   [("r-gulb-1.jpg", "Lit library windows seen through garden branches at the Gulbenkian")]),
  ("Visit", "Fabricaal", "Rua dos Mendes 79, Reguengos de Monsaraz &middot; weaving workshop", "Watch traditional Alentejo blankets being woven on &hellip; wooden looms. Particularly rewarding if you already own a Mogshade piece made from their fabrics.",
-  "The old F&aacute;brica Alentejana de Lanif&iacute;cios, with roots in a 1930s workshop. Visitors can watch the weavers on weekdays, mornings and afternoons (mornings only in July and August). Photos: De La Espada", [("r-fab-1.jpg", "Fabricaal&rsquo;s whitewashed arched workshop with striped mantas hanging beside the looms"), ("r-fab-2.jpg", "Close-up of a wooden loom beam and warp threads with a striped weave at Fabricaal")]),
+  "The old F&aacute;brica Alentejana de Lanif&iacute;cios, with roots in a 1930s workshop. Visitors can watch the weavers on weekdays, mornings and afternoons (mornings only in July and August). Photos: &copy; Miguel Santos, via Mogshade", [("r-fab-1.jpg", "A red and natural wool manta laid over whitewashed steps between stone columns"), ("r-fab-2.jpg", "An old typed history of the F&aacute;brica Alentejana de Lanif&iacute;cios beside raw wool and a wooden shuttle")]),
  ("Visit", "Serra da Arr&aacute;bida", "Between Set&uacute;bal, Sesimbra and Palmela &middot; natural park", "Easily one of my favourite landscapes in Portugal. Mountains, forests, ridiculously beautiful water and excellent seafood nearby.",
   "A natural park since 1976. It faces Tr&oacute;ia across the Sado, so the two fit into one trip. Photos: Pemanuelp and Diego Delso, Wikimedia Commons (CC BY-SA 4.0)", [("r-arr-1.jpg", "The turquoise cove of Portinho da Arr&aacute;bida below wooded hills"), ("r-arr-2.jpg", "Praia do Portinho beach under the steep green Arr&aacute;bida hills")]),
 ]
@@ -170,14 +170,14 @@ IV = [
    ["Many of our products originated from conversations with artisans in their workshops. Portugal is where most of our ideas come from. When a customer buys a headcover and ends up asking me about a Portuguese sheep breed, I feel we&rsquo;re doing something right."], None),
  ]),
 ]
-WK = "From the mills and workshops Mogshade works with &middot; Mogshade"
+WK = "A mill in the Serra da Estrela mountains &middot; Mogshade"
 IVSIDE = {
  "Mogshade": [("s-warp.jpg", "Cream and blue warp threads fanning into a loom", WK),
               ("s-card.jpg", "A web of carded wool falling from an old mill machine", WK),
               ("s-skeins.jpg", "Skeins of colored yarn on a rack in front of a color-swatch wall", WK)],
- "The game and you": [("b-walk.jpg", "Nicola Mulinaris in a cream cap walking off a course with his bag and headcovers", f"{NM} &middot; {MG}")],
- "Portugal": [("s-blankets.jpg", "A stack of woven wool blankets tucked under giant granite boulders", f"Serra country &middot; {MG}"),
-              ("s-pine.jpg", "A lone pine among granite boulders above a valley", MG)],
+ "The game and you": [("b-walk.jpg", "Nicola Mulinaris in a cream cap walking off a course with his bag and headcovers", f"{NM} &middot; &copy; Juha Tuukkanen")],
+ "Portugal": [("s-blankets.jpg", "A stack of woven wool blankets tucked under giant granite boulders", f"Serra da Estrela &middot; {MG}"),
+              ("s-pine.jpg", "A lone pine among granite boulders above a valley in the Serra da Estrela", f"Serra da Estrela &middot; {MG}")],
 }
 IVPQ = {
  "Mogshade": ("Practise your putting, then hang it on the wall.", "Nicola Mulinaris, on the Fluffy Roll"),
@@ -200,7 +200,7 @@ def interview():
 # ---------- FAVORITE PIECES ----------
 PIECES = [
  ("case", "https://www.mogshadegolf.com/products/chiclete-glasses-case", "Chiclete Glasses Case (Fabricaal)", "&euro;46 (about $50)", False,
-  "&ldquo;A piece of centuries-old Alentejo textile tradition.&rdquo; Hand-loomed merino from Fabricaal."),
+  "&ldquo;A piece of centuries-old Alentejo textile tradition.&rdquo; Hand-loomed merino wool from Fabricaal."),
  ("lobeira", "https://www.mogshadegolf.com/collections/churra", "Lobeira Headcover (churra wool)", "&euro;104&ndash;109 (about $112&ndash;118)", True,
   "&ldquo;The weight, texture and slightly rugged character of churra wool.&rdquo; Woven with Ra-Ro on a manual loom in Guarda. Sold out; the Churra Mono and Risca covers (from &euro;84, about $91) are in stock."),
  ("ccase", "https://www.mogshadegolf.com/products/only-human-course-case", "Only Human Course Case", "&euro;96 (about $104)", False,
@@ -210,7 +210,7 @@ PIECES = [
  ("cap", "https://www.mogshadegolf.com/products/draw-x-mogshade-forest-cap", "Draw X Mogshade Forest Cap", "&euro;69 (about $75)", False,
   "A houndstooth wool cap (70% wool, 30% recycled polyester) made with Draw. Built for a windy walking round, which is how Nic plays."),
  ("fluffy", "https://www.mogshadegolf.com/products/fluffy-roll-putting-aid", "Fluffy Roll Putting Aid (with FOFOS)", "&euro;195&ndash;230 (about $211&ndash;248)", True,
-  "The piece Nic is proudest of: a hand-tufted putting mat to hang on the wall. Every design so far is sold out; watch the shop for the next run."),
+  "The piece Nic is proudest of: a hand-tufted putting mat to hang on the wall, made with <a href='https://www.instagram.com/fluffy__bastards/' target='_blank' rel='noopener'>FOFOS</a>. Every design so far is sold out; watch the shop for the next run."),
 ]
 
 
@@ -227,7 +227,7 @@ def piece(k, url, name, price, sold, why):
             f'<div class="product-desc">{why}</div><a href="{url}" target="_blank" rel="noopener" class="product-link">Shop &#8599;</a></div></div>')
 
 
-HITS = [("Handicap", "1.9"), ("Walk or ride", "Walk"),
+HITS = [("Handicap", "2"), ("Walk or ride", "Walk"),
         ("Club I&rsquo;d keep", "Nike forged 56&deg; wedge"), ("Dream course", "&ldquo;The next one I am going to play.&rdquo;"),
         ("Post-round order", "Tosta mista"), ("One word for my swing", "Unpredictable"),
         ("On the speaker", "&ldquo;No music. Just the sounds of nature.&rdquo;"), ("Based in", "Lisbon")]
@@ -311,13 +311,13 @@ def main(live):
     <p><strong>No. 04 is Portugal, by Mogshade.</strong> Nicola Mulinaris makes headcovers, cases and wall pieces in Lisbon from Portuguese wool: rescued rolls from the Serra da Estrela mills, churra from a protected mountain sheep, and hand-loomed merino from the Alentejo. We wrote about it in <a href="/drops/brand-to-know-mogshade">our Brand to Know</a>.</p>
   </div>
   <div class="gg-guide2">
-    <figure><img src="{IMG}/guide-a.jpg" alt="Nicola Mulinaris in a cream cap and white tee on a sandy course" loading="lazy" /><figcaption>{NM} &middot; {MG}</figcaption></figure>
+    <figure><img src="{IMG}/guide-a.jpg" alt="Nicola Mulinaris in a dark cap and black layers swinging under the pines" loading="lazy" /><figcaption>{NM} &middot; {MG}</figcaption></figure>
     <figure><img src="{IMG}/guide-b.jpg" alt="Nicola Mulinaris walking in the dunes carrying a red bag with Mogshade headcovers" loading="lazy" /><figcaption>On the course &middot; {MG}</figcaption></figure>
     <div class="gg-gtext">
       <div class="drop-tag grass">Your Guide</div>
       <h3>{NM}, Mogshade</h3>
       <p class="gg-gq">&ldquo;An Italian factotum living in Portugal, with a lifelong obsession with golf and a growing fascination with traditional craftsmanship.&rdquo;</p>
-      <p class="gg-gb">Nic grew up in northern Italy, started playing in 1997 and has taught the game. He plays off 1.9, walks, and calls his swing unpredictable.</p>
+      <p class="gg-gb">Nic grew up in northern Italy, started playing in 1997 and has taught the game. He plays off 2, walks, and calls his swing unpredictable.</p>
       <p class="gg-gl"><a href="https://www.instagram.com/mogshade_golf/" target="_blank" rel="noopener">@mogshade_golf</a> &middot; <a href="https://www.mogshadegolf.com" target="_blank" rel="noopener">mogshadegolf.com</a></p>
     </div>
   </div>
@@ -336,8 +336,8 @@ def main(live):
                     '<div class="gg-wrap">' + "".join(course(*c) for c in SPECIAL) + "</div>",
                     "<strong>Special days.</strong> Down the coast to Comporta and across the Sado to Tr&oacute;ia.")
     body += ('<section class="products" style="padding-top:0!important;border-top:none">' + band([
-        ("b-comp3.jpg", "A golfer putting, framed by a pine trunk, at Terras da Comporta", f"Terras da Comporta &middot; {VIA}"),
-        ("b-mys3.jpg", "Black-and-white view down a dune links hole toward the ocean", f"The mystery nine &middot; {VIA}"),
+        ("b-comp3.jpg", "A golfer putting, framed by a pine trunk, at Terras da Comporta", "Terras da Comporta &middot; &copy; Juha Tuukkanen"),
+        ("b-mys3.jpg", "Black-and-white view down a dune links hole toward the ocean", "The mystery nine &middot; &copy; JGF.WORKS"),
         ("b-fringe.jpg", "The fringed edge of a woven wool blanket on a lichen-covered rock", MG)]) + '</section>')
     body += section("After the Round", "Tascas, Mezcal and Samba", "after", after(),
                     "<strong>Twelve stops, mostly in Lisbon.</strong> Nic&rsquo;s words in quotes; the notes are ours.")
@@ -355,7 +355,7 @@ def main(live):
     <h2 class="products-hdr" id="come-play">Start Under the Pines</h2>
     <p>Play Lisbon Sports Club with irons off the tee, catch Aroeira at dawn, then eat at Alfredo and cross the street for a glass at A Viagem das Horas. Save a day for Comporta, and wait for spring to see what&rsquo;s become of Tr&oacute;ia. Follow <a href="https://www.instagram.com/mogshade_golf/" target="_blank" rel="noopener">@mogshade_golf</a> for the next Fluffy Roll.</p>
     <p>If you run a small golf brand and want to write a guide to your place, <a href="/work-with-us">tell us</a>. If we got a detail wrong, tell us that too.</p>
-    <p class="gg-facts" style="margin-top:18px">Photos: Nicola Mulinaris and Mogshade; venue photos supplied by A&rsquo;Paranza, Pizzin, Bodega Chafa, ERITAGE and the Gulbenkian Foundation via Mogshade; Alfredo; Gabriell Vieira for Time Out Lisboa; De La Espada; Leading Courses and UK Golf Guy (Tr&oacute;ia); Wikimedia Commons contributors GualdimG, Pemanuelp, Diego Delso and Vitor Oliveira; product photos from mogshadegolf.com.</p>
+    <p class="gg-facts" style="margin-top:18px">Photos: Nicola Mulinaris and Mogshade; course photos &copy; JGF.WORKS and &copy; Juha Tuukkanen; Fabricaal photos &copy; Miguel Santos; venue photos supplied by A&rsquo;Paranza, Pizzin, Bodega Chafa, ERITAGE and the Gulbenkian Foundation via Mogshade; Alfredo; Gabriell Vieira for Time Out Lisboa; Wikimedia Commons contributors GualdimG, Pemanuelp, Diego Delso and Vitor Oliveira; product photos from mogshadegolf.com.</p>
     <div class="drop-tag grass" style="margin-top:34px">More Like This</div>
     <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:17px">{rel}</ul>
   </div>
