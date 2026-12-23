@@ -103,6 +103,7 @@
   "/drops/far-and-wide-vol-2-golf-brands-around-the-world"
  ],
  "/drops/heathlander-reinland-matize-golf-brands": [
+  "/drops/brand-to-know-matize",
   "/drops/pierre-pluto-borde-golf-brands",
   "/drops/brand-to-know-mogshade"
  ],
@@ -413,6 +414,7 @@
   "/drops/how-fancy-should-a-golf-bag-be"
  ],
  "/drops/guest-field-guide-portugal-mogshade": [
+  "/drops/brand-to-know-matize",
   "/drops/brand-to-know-mogshade",
   "/drops/guest-field-guide-minnesota-hinotori",
   "/drops/guest-field-guide-london-sounder"
@@ -425,5 +427,13 @@
  ],
  "/drops/10-indie-ball-marker-brands-worth-knowing": [
   "/drops/brand-to-know-hatch-golf"
+ ],
+ "/drops/brand-to-know-matize": [
+  "/drops/heathlander-reinland-matize-golf-brands",
+  "/drops/brand-to-know-mogshade",
+  "/drops/guest-field-guide-portugal-mogshade"
+ ],
+ "/drops/brand-to-know-mogshade": [
+  "/drops/brand-to-know-matize"
  ]
 }

@@ -3,7 +3,8 @@
  "_skimlinks": {
   "provider": "skimlinks",
   "publisher_id": "308476X1796792",
-  "note": "Set provider to 'skimlinks' or 'sovrn' + publisher_id once the account exists; apply-affiliates.py --apply then installs the snippet sitewide. Covers big-box merchants (PGA Tour Superstore, Dick's, adidas, TaylorMade, etc.) automatically."
+  "note": "Set provider to 'skimlinks' or 'sovrn' + publisher_id once the account exists; apply-affiliates.py --apply then installs the snippet sitewide. Covers big-box merchants (PGA Tour Superstore, Dick's, adidas, TaylorMade, etc.) automatically.",
+  "status": "APPROVED 18 Dec 2026 (approvals@skimlinks.com). Snippet live sitewide."
  },
  "merchants": {
   "studentsgolf.com": {
@@ -12,7 +13,7 @@
    "template": null,
    "id": null,
    "status": "pending-signup",
-   "links_on_site": 56
+   "links_on_site": 137
   },
   "malbon.com": {
    "program": "unknown — mentions affiliate on site; likely invite via outreach",
@@ -20,7 +21,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 59
+   "links_on_site": 170
   },
   "metalwood.studio": {
    "program": "unknown — mentions affiliate on site; likely invite via outreach",
@@ -28,7 +29,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 34
+   "links_on_site": 139
   },
   "sugarloafsocialclub.com": {
    "program": "none detected — ask in outreach (Shopify Collabs)",
@@ -36,7 +37,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 62
+   "links_on_site": 142
   },
   "radry.com": {
    "program": "none detected — ask in outreach",
@@ -44,7 +45,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 46
+   "links_on_site": 54
   },
   "lofgolf.com": {
    "program": "none detected — ask in outreach",
@@ -52,7 +53,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 44
+   "links_on_site": 71
   },
   "seamusgolf.com": {
    "program": "none detected — ask in outreach",
@@ -60,7 +61,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 44
+   "links_on_site": 94
   },
   "walkergolfthings.com": {
    "program": "none detected — ask in outreach",
@@ -68,7 +69,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 41
+   "links_on_site": 129
   },
   "jonessportsco.com": {
    "program": "none detected — ask in outreach",
@@ -76,7 +77,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 41
+   "links_on_site": 81
   },
   "manorsgolf.com": {
    "program": "none detected — ask in outreach",
@@ -84,7 +85,7 @@
    "template": null,
    "id": null,
    "status": "pending-outreach",
-   "links_on_site": 40
+   "links_on_site": 145
   },
   "axxa.com.au": {
    "program": "GoAffPro (axxa-golf.goaffpro.com) — Lenny holds the account",
@@ -101,8 +102,264 @@
    "template": null,
    "id": null,
    "status": "pending-signup",
-   "links_on_site": 60,
+   "links_on_site": 46,
    "note": "Once approved, paste the Impact deep-link pattern as template, e.g. https://<sub>.pxf.io/c/<partnerId>/<adId>/<campaignId>?u={url} (copy the exact one from Impact's Create a Link tool), set status=active, deploy. Check one wrapped link lands on the right product page first."
+  },
+  "fyfegolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 156
+  },
+  "devereuxgolf.com": {
+   "program": "Impact, via GIS Affiliate (signup link pending from Aaron)",
+   "mode": "wrap",
+   "template": null,
+   "id": null,
+   "status": "pending-signup",
+   "links_on_site": 107
+  },
+  "apresgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 83
+  },
+  "mogshadegolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 81
+  },
+  "sentinelgolf.us": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 81
+  },
+  "publicdrip.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 78
+  },
+  "soundergolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 78
+  },
+  "gumtreegolfandnature.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 76
+  },
+  "casualist.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 75
+  },
+  "radmorgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 74
+  },
+  "bold-golf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 72
+  },
+  "criquetshirts.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 69
+  },
+  "oddritualgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 67
+  },
+  "fellagolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 65
+  },
+  "clampgolfcompany.co.uk": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 65
+  },
+  "local-rule.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 64
+  },
+  "localgc.co.nz": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 63
+  },
+  "matchstickgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 62
+  },
+  "siegelmanstable.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 61
+  },
+  "quietgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 58
+  },
+  "goldensoulgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 57
+  },
+  "sundaygolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 56
+  },
+  "whimgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 54
+  },
+  "palmgolfco.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 54
+  },
+  "captainshelmgolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 53
+  },
+  "ashworth-golf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 52
+  },
+  "eastsidegolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 52
+  },
+  "macadegolf.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 51
+  },
+  "readthegreen.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 50
+  },
+  "nationgolfco.com": {
+   "program": "not checked yet",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 50
+  },
+  "matizegolf.com": {
+   "program": "Shopify Collabs (matizegolf.com/pages/collabs): 15% code + commission",
+   "mode": "param",
+   "template": null,
+   "id": null,
+   "status": "pending-outreach",
+   "links_on_site": 35,
+   "note": "Collabs not an option; ask Matize directly"
   }
+ },
+ "_accounts": {
+  "impact": "Publisher account exists (Impact account ID 8313948). SLOAT declined 28 Nov 2026 (brand alignment).",
+  "gis_affiliate": "Aaron Pagenkopf (GIS Affiliate) is sending signup links for Devereux, Donald Ross and Hammer Made (thread 'GIS Affiliate / The Grassy Issue', 18 Dec 2026).",
+  "goaffpro_axxa": "Active, ref=gfinczjd.",
+  "shopify_collabs": "No website connection (FB Page/IG/TikTok/YouTube only); new creator signups closed. Route: brand application page or direct invite from brand (checked 23 Dec 2026).",
+  "impact_publisher_tag": "Installed 23 Dec 2026 on all public pages via apply-impact-tag.py (in Deploy TGI.command after apply-affiliates). trackImpression; Transform Links is controlled by the toggle in Impact > Tools > Ad Tools."
  }
 }
