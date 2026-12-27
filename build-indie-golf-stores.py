@@ -14,7 +14,7 @@ exec(open(pathlib.Path(__file__).resolve().parent.joinpath('research/indie-golf-
 FRN = json.loads((ROOT / "research/indie-golf-stores/frames.json").read_text())
 OUT = ROOT / f"drops/{SLUG}.html"
 URL = f"https://thegrassyissue.com/drops/{SLUG}"
-GRID_CSS = ('<style>/*TGI-AG-GRID*/.products-grid[data-n]{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.products-grid[data-n]>.product-card{flex:0 0 calc((100% - 48px)/3);min-width:0}@media(max-width:820px){.products-grid[data-n]>.product-card{flex-basis:calc((100% - 24px)/2)}}.products-grid[data-n="4"]{max-width:820px;margin-left:auto;margin-right:auto}.products-grid[data-n="4"]>.product-card{flex-basis:calc((100% - 24px)/2)}@media(max-width:480px){.products-grid[data-n]>.product-card{flex-basis:100%}}</style>\n')
+GRID_CSS = '<style>/*TGI-STORES-V2*/.st-gal{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1120px;margin:8px auto 30px}.st-gal figure{margin:0}.st-gal figure.wide{grid-column:1/-1}.st-gal img{display:block;width:100%;height:auto}.st-gal figcaption{font-family:var(--mono,monospace);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-top:7px}.st-visit{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;max-width:900px;margin:0 auto 30px;font-family:var(--mono,monospace);font-size:11px;letter-spacing:.08em;text-transform:uppercase}.st-visit span{opacity:.75}.st-visit a{border-bottom:1px solid currentColor}.st-home{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;opacity:.6;margin:6px 0 16px}.st-body{max-width:740px;margin:0 auto 26px;font-size:18px;line-height:1.7}.products-grid.st-picks{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:24px;max-width:1080px;margin:0 auto 40px}.products-grid.st-picks>.product-card{flex:0 0 calc((100% - 48px)/3);max-width:calc((100% - 48px)/3);min-width:0;display:flex;flex-direction:column}.products-grid.st-picks>.product-card .product-body{flex:1;display:flex;flex-direction:column}.products-grid.st-picks>.product-card .product-link{margin-top:auto}@media(max-width:820px){.products-grid.st-picks>.product-card{flex-basis:calc((100% - 24px)/2);max-width:calc((100% - 24px)/2)}}@media(max-width:560px){.st-gal{grid-template-columns:1fr}.products-grid.st-picks>.product-card{flex-basis:100%;max-width:100%}.st-body{font-size:17px}}</style>\n'
 def card(k, idx):
     brand, item, price, url, copy = P[k]
     fr = FRN[k]
@@ -116,19 +116,17 @@ def swatch(k):
 def section(sec, n0):
     h2, anchor, ids, kicker = sec
     cards = "\n".join(card(k, n0 + j) for j, k in enumerate(ids))
-    figs = "\n".join(f'  <figure><img src="{IMG}/{f}.jpg" alt="{alt}" loading="lazy" /><figcaption class="ig-cap">{cap}</figcaption></figure>' for f, alt, cap in BANDS[anchor])
-    two = ' style="grid-template-columns:repeat(2,1fr);max-width:760px;margin-left:auto;margin-right:auto"' if len(BANDS[anchor]) == 2 else ''
-    grid = f'  <div class="ig-grid"{two}>\n{figs}\n  </div>\n' if figs else ''
-    rows = "".join(f'<tr style="border-bottom:1px solid rgba(20,20,20,.12)"><td style="padding:8px 10px 8px 0;text-align:left;opacity:.6;white-space:nowrap;vertical-align:top">{a}</td><td style="padding:8px 0;text-align:left">{b}</td></tr>' for a, b in FACTS[anchor])
-    facts = f'  <table style="width:100%;max-width:760px;margin:0 auto 26px;border-collapse:collapse;font-family:var(--mono,monospace);font-size:12px;letter-spacing:.03em;line-height:1.55">{rows}</table>\n'
-    tag = f'{len(ids)} picks' if ids else 'In store only'
-    pg = f'    <div class="products-grid" data-n="{len(ids)}">\n{cards}\n    </div>\n' if ids else ''
+    figs = "\n".join(f'  <figure class="{kind}"><img src="{IMG}/{name}.jpg" alt="{alt}" loading="lazy" /><figcaption>{cap}</figcaption></figure>'
+                     for name, _f, _x, _y, kind, alt, cap in GAL[anchor])
+    visit = " ".join((f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' if u else f'<span>{t}</span>') for t, u in VISIT[anchor])
+    home = (f'  <div class="st-home">Bring one home</div>\n    <div class="products-grid st-picks" data-n="{len(ids)}">\n{cards}\n    </div>\n') if ids else ''
     return (f'\n<section class="products" style="margin-top:8px;">\n'
-            f'  <div class="drop-tag grass">{tag}</div>\n'
             f'  <h2 class="products-hdr" id="{anchor}">{h2}</h2>\n'
             f'  <p class="cat-kicker">{kicker}</p>\n'
-            f'  <div class="writeup-body" style="max-width:760px;margin:0 auto 26px">\n    {IDEA[anchor]}\n  </div>\n'
-            f'{facts}{grid}{pg}</section>\n'), n0 + len(ids)
+            f'  <div class="st-visit">{visit}</div>\n'
+            f'  <div class="st-gal">\n{figs}\n  </div>\n'
+            f'  <div class="writeup-body st-body">\n    {IDEA[anchor]}\n  </div>\n'
+            f'{home}</section>\n'), n0 + len(ids)
 
 
 def lookbooks():
