@@ -14,7 +14,7 @@ POST = ROOT / "drops/three-brands-alma-mater-holen-astrological.html"
 SLUG = "/drops/three-brands-alma-mater-holen-astrological"
 KEY = "threebrandsvol8"  # JS object key: no hyphens
 MARK, END = "<!-- TGI-THREEBRANDSVOL8-CARD -->\n", "<!-- /TGI-THREEBRANDSVOL8-CARD -->\n"
-TITLE = "Three Brands: Alma Mater Footwear, Holen Golf and Astrological"
+TITLE = "Hometown Roots, the Hole-in-One Feeling and Signs From the Universe: Three New Golf Brands"
 CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "three-brands-vol8"
 
