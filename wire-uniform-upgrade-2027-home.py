@@ -14,7 +14,7 @@ POST = ROOT / "drops/less-is-more-golf-uniform-upgrade-2027.html"
 SLUG = "/drops/less-is-more-golf-uniform-upgrade-2027"
 KEY = "uniform27"  # JS object key: no hyphens
 MARK, END = "<!-- TGI-UNIFORM27-CARD -->\n", "<!-- /TGI-POSTHOLIDAY26-CARD -->\n"
-TITLE = "Less Is More: The One Golf Uniform Upgrade to Make in 2027"
+TITLE = "One In, One Out: The Only Golf Upgrade You Need This Year"
 CARD_OPEN = '<div class="card" data-type='
 IMGDIR = "uniform-upgrade"
 

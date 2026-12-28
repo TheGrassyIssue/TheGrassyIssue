@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT / "research/uniform-upgrade"))
 from picks import P as PICKS
 FRAMES = json.loads((ROOT / "research/uniform-upgrade/frames.json").read_text())
 DONOR = ROOT / "drops/brand-to-know-mackem-golf.html"
-TITLE = "Less Is More: The One Golf Uniform Upgrade to Make in 2027"
+TITLE = "One In, One Out: The Only Golf Upgrade You Need This Year"
 DESC = ("Buy one better piece instead of five okay ones. Our picks for the bag, pants, outer layer, polo and shoes that upgrade a golf uniform "
         "for 2027, from Shoal, Students, Kingfisher and more.")
-H1 = "Less Is More: The One Golf Uniform Upgrade to Make in 2027"
+H1 = "One In, One Out: The Only Golf Upgrade You Need This Year"
 BC = "Less Is More"
 SLUG = "less-is-more-golf-uniform-upgrade-2027"
 IMG = "/images/uniform-upgrade"
@@ -44,6 +44,9 @@ WHY = {
  'students-heritage': "Students calls it the gateway to its on-course style: a relaxed, vintage-cut pleated slack in a performance fabric that passes for a dress pant, with a silicone grip strip inside the waist that keeps a shirt tucked.",
  'students-calculus': "The newest Students pant takes the oversized fit of its Calculus short to full length, carabiner included.",
  'students-antigravity': "The brand&rsquo;s most traditional straight leg, cut from a fabric light enough for July rounds.",
+ 'metalwood-western': "A track pant with a sewn-in crease: brown poly-cotton with stretch, a drawstring and elastic waist, and a permanent pleat down each leg. Metalwood says they tested them on a plane.",
+ 'quiet-sanmarino': "The most tailored pair here. Cotton with nylon and stretch, a snap front backed by a button, cut long to allow for shrinkage. Navy or bone.",
+ 'fo-range': "Double-knit waffle in bone white, warm enough for cold mornings and relaxed in the leg. The pant for winter rounds when you&rsquo;d rather not wear rain gear.",
  'students-marvel': "Non-stretch 400D nylon in a baggy utility cut, with angled cargo flaps and a snap fly.",
  'students-science': "An adjustable Velcro waist shifts the pleats and the shape as you cinch it. Two sizes cover waists from 30 to 40.",
  'forresters-wp': "A full-zip waterproof shell in loden green, light enough to layer and clean enough to wear off the course. It handles a wet morning and still looks right at lunch.",
@@ -130,7 +133,7 @@ CLOSE = """
 <section class="products" style="margin-top:8px;padding-top:48px">
   <div class="writeup-body" style="max-width:720px;margin:0 auto">
     <div class="drop-tag grass">The Last Word</div>
-    <h2 class="products-hdr" id="last-word">One In, One Out</h2>
+    <h2 class="products-hdr" id="last-word">Make It Count</h2>
     <p>When the new piece arrives, take the one it replaces out of the closet and hand it to a friend who is just getting into the game. The closet stays the same size and gets better every year.</p>
     <p>Want the story behind the makers? Start with our Brand to Know pages on <a href="/drops/brand-to-know-shoal-golf">Shoal Golf</a>, <a href="/drops/brand-to-know-radmor">Radmor</a>, <a href="/drops/students-golf-our-15-favorites">Students</a> and <a href="/drops/brand-to-know-quiet-golf">Quiet Golf</a>.</p>
   </div>
