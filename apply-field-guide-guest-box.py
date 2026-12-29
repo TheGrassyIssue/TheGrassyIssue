@@ -35,9 +35,16 @@ GUIDES = [
     {"url": "/drops/guest-field-guide-portugal-mogshade",
      "img": "/images/special/mogshade-pt.jpg",
      "alt": "Nicola Mulinaris of Mogshade on a sandy Portuguese course",
-     "kicker": "New &middot; Guest Field Guide No. 04",
+     "kicker": "Guest Field Guide No. 04",
      "title": "Portugal, according to Mogshade.",
      "dek": "Nicola Mulinaris of Mogshade on pine courses outside Lisbon, the Comporta dunes, tascas, mezcal, the looms, and an interview."},
+    # Lenny, 29 Dec 2026: "let's deploy"
+    {"url": "/drops/guest-field-guide-atlanta-st-andre",
+     "img": "/images/special/st-andre-atl.jpg",
+     "alt": "Aaron Chewning of St. André lining up a putt with a white clubhouse on the hill behind",
+     "kicker": "New &middot; Guest Field Guide No. 05",
+     "title": "Atlanta, according to St. André.",
+     "dek": "Aaron Chewning of St. André on Druid Hills, Bobby Jones and Heritage, tacos, Decatur pubs, the Plaza, and an interview."},
 ]
 CSS = ('<style>.ggb-wrap{max-width:1400px;margin:0 auto;padding:22px 32px 6px}'
        '.ggb{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:22px;border:.5px solid var(--ink);background:#efe9dc;text-decoration:none;color:inherit}'
