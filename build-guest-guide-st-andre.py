@@ -54,7 +54,7 @@ COURSES = [
    ("The hole he loves", "&ldquo;#5. A BEAST of a par 3. I&rsquo;m talking 250-ish from the tips and very downhill. I never don&rsquo;t double it, but it&rsquo;s always a fun challenge.&rdquo;"),
    ("One tip", "&ldquo;DON&rsquo;T think about the cars on the road holes. DON&rsquo;T THINK ABOUT &rsquo;EM.&rdquo;")],
   "4445 Britt Rd, Tucker.",
-  [("c-hg-a.jpg", "Two golfers on the back tee of the downhill par-3 fifth at Heritage Golf Links", "No. 5 from the tips &middot; Heritage Golf Links"),
+  [("c-hg-a.jpg", "A green set beyond a reedy pond and pines in morning light at Heritage Golf Links", "Over the pond &middot; Heritage Golf Links"),
    ("c-hg-b.jpg", "A wide fairway and a lone tree with the lake beyond at Heritage Golf Links", "From the 9th green &middot; Heritage Golf Links")]),
 ]
 
