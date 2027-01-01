@@ -114,12 +114,12 @@
    "links_on_site": 156
   },
   "devereuxgolf.com": {
-   "program": "Impact, via GIS Affiliate (signup link pending from Aaron)",
+   "program": "Impact, via GIS Affiliate. Signup link from Aaron Pagenkopf, 30 Dec 2026 (thread 'GIS Affiliate / The Grassy Issue'). Lenny applies himself, then sends Aaron the publisher ID.",
    "mode": "wrap",
    "template": null,
    "id": null,
    "status": "pending-signup",
-   "links_on_site": 107
+   "links_on_site": 119
   },
   "apresgolf.com": {
    "program": "not checked yet",
@@ -353,11 +353,27 @@
    "status": "pending-outreach",
    "links_on_site": 35,
    "note": "Collabs not an option; ask Matize directly"
+  },
+  "donaldross.com": {
+   "program": "Impact (Donald Ross Sportswear), via GIS Affiliate. Signup link from Aaron Pagenkopf, 30 Dec 2026. Lenny applies himself.",
+   "mode": "wrap",
+   "template": null,
+   "id": null,
+   "status": "pending-signup",
+   "links_on_site": 1
+  },
+  "hammermade.com": {
+   "program": "Impact (Hammer Made), via GIS Affiliate. Signup link from Aaron Pagenkopf, 30 Dec 2026. Lenny applies himself.",
+   "mode": "wrap",
+   "template": null,
+   "id": null,
+   "status": "pending-signup",
+   "links_on_site": 0
   }
  },
  "_accounts": {
   "impact": "Publisher account exists (Impact account ID 8313948). SLOAT declined 28 Nov 2026 (brand alignment).",
-  "gis_affiliate": "Aaron Pagenkopf (GIS Affiliate) is sending signup links for Devereux, Donald Ross and Hammer Made (thread 'GIS Affiliate / The Grassy Issue', 18 Dec 2026).",
+  "gis_affiliate": "Aaron Pagenkopf (GIS Affiliate) sent Impact signup links for Devereux, Donald Ross and Hammer Made on 30 Dec 2026. After applying, send him the publisher ID (Impact account 8313948) so he can push the reviews.",
   "goaffpro_axxa": "Active, ref=gfinczjd.",
   "shopify_collabs": "No website connection (FB Page/IG/TikTok/YouTube only); new creator signups closed. Route: brand application page or direct invite from brand (checked 23 Dec 2026).",
   "impact_publisher_tag": "Installed 23 Dec 2026 on all public pages via apply-impact-tag.py (in Deploy TGI.command after apply-affiliates). trackImpression; Transform Links is controlled by the toggle in Impact > Tools > Ad Tools."
