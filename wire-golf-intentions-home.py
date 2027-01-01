@@ -23,8 +23,8 @@ SLIDES = [
      "Field Notes", "Add yours",
      "Write your golf intention for the year and see it on the page with everyone else\u2019s."),
     ("card-2", "The words Break 80 with one ball over a grassy mound in low sun",
-     "Ours for 2027", "Break 80 with one ball",
-     "Ours is break 80 with one ball. Then a short guide to picking one you can use on every hole."),
+     "Mine for 2027", "Break 80 with one ball",
+     "Mine is to break 80 with one ball. Then the research on why writing it down helps, and how to pick one."),
 ]
 
 

@@ -262,7 +262,7 @@ page = f'''<!DOCTYPE html>
   </div>
 </section>
 
-<footer><div class="inner"><span>&copy; 2026 The Grassy Issue</span><a href="/">Back to Feed</a></div></footer>
+<footer><div class="inner"><span>&copy; 2027 The Grassy Issue</span><a href="/">Back to Feed</a></div></footer>
 {tail}</body>
 </html>
 '''

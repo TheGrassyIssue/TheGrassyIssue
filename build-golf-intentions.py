@@ -17,34 +17,72 @@ H1 = "What&rsquo;s Your Golf Intention for 2027?"
 DATE = "2027-01-01"
 
 TAKE = [
- "Most golf resolutions are a number: break 90, break 80, get to a 10. A number is good to chase, but it gives you nothing to do on the fourth tee when you&rsquo;re already five over. An intention does. It&rsquo;s one thing you can choose to do on every hole, whatever the card says.",
- "Sports psychologists have tested this. A 2022 review of 27 studies found that goals about how you play had a much bigger effect on performance than goals about the result. So keep the number, and pick an intention that gets you there.",
+ "I want to break 80 with one ball kept in play for all 18 holes. I shot a 78 at Lions once, but I lost a ball and maybe took a generous stroke or two, so it doesn&rsquo;t feel right to count it.",
+ "My scores are usually in the low 80s. The number is good to chase, but it gives me nothing to do on the fourth tee when I&rsquo;m already five over. Keeping one ball in play does. I can choose it on every hole, and it changes the club I hit off the tee, the line I take over water and the shot I play out of the trees.",
+ "I have a little Daruma doll on my windowsill. I wrote &ldquo;break 80&rdquo; underneath it, colored in one eye, and I look at it every day. The other eye gets filled in when it happens. The clubs and gear I&rsquo;m using to get there are in <a href=\"/drops/break-80-kit\">The Break 80 Kit</a>.",
+]
+RESEARCH = [
+ "I wanted to know if writing it on the bottom of a doll was doing anything. It probably is. Gail Matthews, a psychologist at Dominican University of California, split 149 people into five groups and gave them four weeks to work on a goal. The people who wrote theirs down got significantly further than the people who only thought about it. The ones who also sent a friend a progress report every week did best of all. It&rsquo;s a small study, and people graded their own progress.",
+ "A much bigger review backs up the second half. It covered 138 studies and almost 20,000 people, and found that checking your progress makes you more likely to reach a goal. The effect was larger when people wrote that progress down or shared it. Most of those goals were about health, so golf is my leap.",
+ "You may have heard the one about the Yale or Harvard class where the 3 percent with written goals out-earned everyone else. Nobody has ever found that study.",
+ "What you write matters too. A 2022 review of 27 sports studies found that goals about how you play had a much bigger effect on performance than goals about the result. So I keep the number on the doll, and I play for the one ball.",
 ]
 STEPS = [
- ("Name what you want.", "It can be a number or a feeling. Break 80, play more, stop dreading the first tee."),
- ("Turn it into something you can do on every hole.", "Keep it short enough to say out loud on a tee box."),
- ("Decide now what happens when it goes wrong.", "Write it as an if and a then: if I hit one in the trees, then I chip out sideways. Across 94 tests of this kind of plan, people who made one were more likely to follow through."),
-]
-OURS = [
- "We want to break 80 with one ball. The number is 79. The intention is to keep the same ball in play for all 18, which changes the club off the tee, the line over water and the shot out of the trees.",
- "There&rsquo;s a Daruma doll on the windowsill with &ldquo;break 80&rdquo; written underneath and one eye colored in. The other eye gets filled when it happens. The rest of what we carry for the job is in <a href=\"/drops/break-80-kit\">The Break 80 Kit</a>.",
+ ("Name what you want.", "It can be a number or a feeling. Mine is 79. Yours could be to stop dreading the first tee."),
+ ("Turn it into something you can do on every hole.", "I keep mine short enough to say out loud on a tee box."),
+ ("Decide now what happens when it goes wrong.", "Write it as an if and a then, like: if I hit one in the trees, then I chip out sideways. Across 94 tests of this kind of plan, people who made one were more likely to follow through."),
 ]
 BORROW = [
- ("Keep one ball in play.", "This one is for anyone who loses strokes off the tee."),
- ("Carry one swing thought.", "Pick it on the range and leave the rest there. We wrote about that in <a href=\"/drops/one-swing-thought\">One Swing Thought</a>."),
- ("Walk more rounds.", "Choose a number of walking rounds for the year and count them."),
+ ("Keep one ball in play.", "This one is mine, and you&rsquo;re welcome to it."),
+ ("Carry one swing thought.", "Pick it on the range and leave the rest there. I wrote about that in <a href=\"/drops/one-swing-thought\">One Swing Thought</a>."),
+ ("Walk more rounds.", "I walk most of mine. Choose a number for the year and count them."),
  ("Play with someone new once a month.", "Book a single and enjoy the group you get."),
  ("Leave the phone in the bag.", "It comes out for one photo."),
- ("Play the course you keep putting off.", "Pick the date first. Ours is <a href=\"/drops/pnw-golf-trip-gamble-sands-chambers-bay\">the Pacific Northwest</a>."),
+ ("Play the course you keep putting off.", "Pick the date first. My trip this year is <a href=\"/drops/pnw-golf-trip-gamble-sands-chambers-bay\">the Pacific Northwest</a>."),
 ]
 KEEP = [
- "Put it somewhere you&rsquo;ll see before a round. Afterward, answer one question: did I do it? Yes or no is enough, and the page above will keep count for you on this device. Add your email when you write yours and we&rsquo;ll ask you too, four times a year.",
- "Change the intention when the season changes, or when it starts to feel automatic. That second one means it worked.",
+ "Put it somewhere you&rsquo;ll see every day. After a round, answer one question: did I do it? Yes or no is enough, and the page above will keep count for you on this device. Add your email when you write yours and I&rsquo;ll check in four times a year.",
+ "When I have a bad round, I dust myself off. I get in the car, turn on some music and call my wife to tell her I&rsquo;m on my way home. It&rsquo;s golf, and it&rsquo;s fun to have a goal. The second I break 80 with that one ball, I&rsquo;ll have a new one.",
 ]
 SOURCES = [
+ ("Matthews, &ldquo;Goals Research Summary,&rdquo; Dominican University of California (also covers the Yale and Harvard myth)", "https://www.dominican.edu/sites/default/files/2020-02/gailmatthews-harvard-goals-researchsummary.pdf"),
+ ("Harkin et al., &ldquo;Does Monitoring Goal Progress Promote Goal Attainment?&rdquo; <em>Psychological Bulletin</em>, 2016", "https://www.apa.org/news/press/releases/2015/10/progress-goals"),
  ("Williamson et al., &ldquo;The performance and psychological effects of goal setting in sport,&rdquo; <em>International Review of Sport and Exercise Psychology</em>, 2022", "https://doi.org/10.1080/1750984X.2022.2116723"),
  ("Gollwitzer &amp; Sheeran, &ldquo;Implementation intentions and goal achievement,&rdquo; <em>Advances in Experimental Social Psychology</em>, 2006", "https://doi.org/10.1016/S0065-2601(06)38002-1"),
 ]
+
+# Plan B: three putters, three new balls, one brand each. Prices: Takomo Oct 7, Hanna and Gambit Oct 15, Vice web listing, Snell Dec 31, Seed Jan 1.
+PLANB = [
+ ("t", 3, "Takomo", "Lumo M1 Putter", "$219", "https://takomogolf.com/products/lumo-m1-putter",
+  "A new mallet is good for at least two rounds of confidence. The Lumo M1 is low torque, comes with a SuperStroke grip and a headcover, and costs less than most putters that promise the same thing."),
+ ("h", 3, "Hanna Golf", "Salt Lake Zip Putter", "$330", "https://hannagolf.com/products/salt-lake-zip-milled-putter",
+  "Hanna mills this zero-torque fang from stainless steel. It can also scoop a ball off the green, which saves your back after the third putt."),
+ ("g", 3, "Gambit Golf", "GP-W1 Putter", "$325", "https://gambitgolf.com/products/gp-w1",
+  "Gambit mills this wide blade in Ohio, with a center shaft and the name in copper script on the back. It looks like a classic putter and holds steadier through the stroke."),
+ ("v", 1, "Vice Golf", "Pro Royal Gold, Dozen", "$44.99", "https://vicegolf.com/products/vice-pro-royal-gold",
+  "This ball is half purple and half gold, so it&rsquo;s very hard to lose. It suits anyone trying to finish with the ball they started with."),
+ ("e", 3, "Seed Golf", "Favourites Sampler, Dozen", "$39", "https://seedgolf.co/products/favourites",
+  "Seed designs its balls in Ireland, and this new box holds three each of four of them. Pick the SD-01 Classics for four finishes on one ball, or the Pro Selection for four different builds. Then choose one and stick with it."),
+ ("s", 3, "Snell Golf", "PR4, Dozen", "$30.99", "https://www.snellgolf.com/products/pr4-golf-ball",
+  "Snell&rsquo;s new four-piece ball comes in white or a yellow you can see from the next fairway. It&rsquo;s built for faster swings, with low spin off the driver."),
+]
+GRID_CSS = ('<style>/*TGI-AG-GRID*/.products-grid[data-n]{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}.products-grid[data-n]>.product-card{flex:0 0 calc((100% - 48px)/3);min-width:0}@media(max-width:820px){.products-grid[data-n]>.product-card{flex-basis:calc((100% - 24px)/2)}}.products-grid[data-n="4"]{max-width:820px;margin-left:auto;margin-right:auto}.products-grid[data-n="4"]>.product-card{flex-basis:calc((100% - 24px)/2)}@media(max-width:480px){.products-grid[data-n]>.product-card{flex-basis:100%}}@media(max-width:720px){.ig-grid>figure:last-child:nth-child(3){grid-column:1/-1}}.product-card[data-frames="1"] .pg-arw,.product-card[data-frames="1"] .pg-count,.product-card[data-frames="1"] .pg-dots{display:none!important}</style>\n')
+
+
+def planb():
+    cards = ""
+    for n, (k, c, brand, item, price, url, copy) in enumerate(PLANB, 1):
+        lab = H.escape(f"{brand} {item}")
+        fr = "".join(f'<div class="pg-frame"><img src="{IMG}/b-{k}-{i}.jpg" alt="{lab} &middot; view {i} of {c}" loading="lazy" /></div>' for i in range(1, c + 1))
+        nav = ('<button class="pg-arw prev" aria-label="Previous image">&#8249;</button><button class="pg-arw next" aria-label="Next image">&#8250;</button>'
+               f'<span class="pg-count">1/{c}</span><div class="pg-dots">' + "".join(f'<button class="pg-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="View image {i+1}"></button>' for i in range(c)) + '</div>') if c > 1 else ""
+        cards += (f'<div class="product-card" id="p-{n}" data-frames="{c}"><div class="product-gallery"><div class="pg-track">{fr}</div>{nav}</div>'
+                  f'<div class="product-body"><div class="product-brand">{brand}</div><div class="product-name">{item} &middot; {price}</div><div class="product-desc">{copy}</div>'
+                  f'<a href="{url}" target="_blank" rel="noopener" class="product-link">Shop &#8599;</a></div></div>\n')
+    return (f'\n<section class="products" style="margin-top:8px;">\n  <div class="drop-tag grass">Plan B</div>\n  <h2 class="products-hdr" id="plan-b">If This Doesn&rsquo;t Work</h2>\n'
+            f'  <p class="cat-kicker"><strong>Three putters, three new balls</strong>You can always do what golfers have always done, and buy a putter.</p>\n'
+            f'    <div class="products-grid" data-n="{len(PLANB)}">\n{cards}    </div>\n</section>\n')
+
 
 CSS = """<style>/*TGI-INTENT*/
 .gi{--cream:#FFFBEF;--gl:rgba(20,20,20,.22);--gm:#65615A;font-family:var(--serif)}
@@ -201,12 +239,13 @@ def main(apply_):
 <!--TGI-BY--><p class="tgi-byline">By <a href="/about" rel="author">Lenny Harrington</a> &middot; January 1, 2027</p><!--/TGI-BY-->
 </header>
 {WIDGET}"""
-    body += prose(TAKE, tag="The TGI Take", h2="Why an Intention Helps", anchor="why")
+    body += prose(TAKE, tag="Mine for 2027", h2="Break 80 With One Ball", anchor="mine")
+    body += prose(RESEARCH, tag="The Research", h2="Why Writing It Down Helps", anchor="why")
     body += prose([steps(STEPS)], tag="How To", h2="Pick One in Three Steps", anchor="how")
-    body += prose(OURS, tag="Ours for 2027", h2="Break 80 With One Ball", anchor="ours")
     body += prose([steps(BORROW)], tag="Take One", h2="Six to Borrow", anchor="borrow")
     body += prose(KEEP + [f'<div class="gi-src"><strong>Sources.</strong><br>{src}</div>'], tag="After the Round", h2="Keep It Going", anchor="keep")
-    out = head_top() + rest.replace("</head>", CSS + "</head>", 1) + body + JS.replace("@@API@@", json.dumps(ENDPOINT)) + tail
+    body += planb()
+    out = head_top() + rest.replace("</head>", GRID_CSS + CSS + "</head>", 1) + body + JS.replace("@@API@@", json.dumps(ENDPOINT)) + tail
     if not apply_: print("  dry run, pass --apply"); return
     out_p.parent.mkdir(exist_ok=True); out_p.write_text(out, encoding="utf-8")
     txt = re.sub(r"<[^>]+>", " ", re.sub(r"<style\b.*?</style>|<script\b.*?</script>|<!--.*?-->", "", out[:out.index('<!-- TGI-ONE-FOOTER -->')], flags=re.S))

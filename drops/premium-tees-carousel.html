@@ -1446,6 +1446,22 @@ function closeMenu(){var b=document.querySelector('.nav-toggle'),d=document.getE
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*TGI-ENT-V1*/
 @font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-regular.woff2') format('woff2'),url('/assets/fonts/editors-note-text-regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-italic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-italic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bold.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bold.woff') format('woff');font-weight:700;font-style:normal;font-display:swap}@font-face{font-family:'Editors Note Text';src:url('/assets/fonts/editors-note-text-bolditalic.woff2') format('woff2'),url('/assets/fonts/editors-note-text-bolditalic.woff') format('woff');font-weight:700;font-style:italic;font-display:swap}
 body{font-family:var(--serif)}
@@ -1480,7 +1496,7 @@ body{font-family:var(--serif)}
   </div>
 </div>
 <!-- /TGI-ONE-FOOTER -->
-<footer><div class="inner"><span>© 2026 The Grassy Issue</span><a href="/work-with-us">Work With Us</a><a href="/">Back to Feed</a></div></footer>
+<footer><div class="inner"><span>© 2027 The Grassy Issue</span><a href="/work-with-us">Work With Us</a><a href="/">Back to Feed</a></div></footer>
 <script src="/assets/js/more-rotate.js" defer></script>
 <script data-tgi="hsub-js">(function(){var w=document.querySelector('.tgi-hsub');if(!w)return;var b=w.querySelector('.tgi-hsub-btn'),p=w.querySelector('.tgi-hsub-panel');function set(o){p.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(o){var i=p.querySelector('input');if(i)setTimeout(function(){i.focus()},30);}}b.addEventListener('click',function(e){e.stopPropagation();set(p.hidden);});document.addEventListener('click',function(e){if(!p.hidden&&!w.contains(e.target))set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();</script>
 <script data-tgi="sub-inline">(function(){document.addEventListener('submit',function(e){var f=e.target;if(!f||!f.action||f.action.indexOf('substack.com/api/v1/free')<0||f.getAttribute('data-sent'))return;var i=f.querySelector('input[type=email]');if(!i||!i.value)return;e.preventDefault();f.setAttribute('data-sent','1');var b=f.querySelector('button');if(b){b.disabled=true;b.textContent='Sending\u2026';}var d=new URLSearchParams();d.append('email',i.value.trim());d.append('first_url',location.href);d.append('first_referrer',document.referrer||'');d.append('current_url',location.href);d.append('current_referrer',document.referrer||'');d.append('source','tgi-site');fetch(f.action,{method:'POST',mode:'no-cors',body:d}).then(function(){var m=document.createElement('div');m.className='tgi-sub-done';m.setAttribute('role','status');m.innerHTML='You\u2019re in. Check your inbox to confirm.<small>Sent by Substack, from The Grassy Issue</small>';f.parentNode.replaceChild(m,f);}).catch(function(){f.removeAttribute('data-sent');if(b){b.disabled=false;b.textContent='Subscribe \u2192';}f.setAttribute('target','_blank');HTMLFormElement.prototype.submit.call(f);});});})();</script>
